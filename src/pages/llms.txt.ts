@@ -1,0 +1,32 @@
+import type { APIRoute } from 'astro';
+import { projects } from '../lib/projects';
+import { publishedPosts } from '../lib/publicPages.mjs';
+import { getCollection } from 'astro:content';
+
+export const prerender = true;
+
+export const GET: APIRoute = async ({ site }) => {
+  const base = site!.origin;
+  const guides = (await getCollection('blog'))
+    .filter(post => publishedPosts.includes(post.id) && post.data.pubDate <= new Date())
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const sections = [
+    '# FOVIQ Tools',
+    '> Browser-based spreadsheet utilities and open-source developer tools. The developer tools run locally on the user’s machine.',
+    '## Spreadsheet utilities',
+    [
+      `- [Spreadsheet Health Checker](${base}/spreadsheet-health-checker): Scan a spreadsheet for formula, data and structural issues.`,
+      `- [Spreadsheet Diff Checker](${base}/diff): Compare spreadsheet versions cell by cell.`,
+      `- [Lead CSV Cleaner](${base}/lead-csv-cleaner): Clean and deduplicate contact lists before import.`,
+    ].join('\n'),
+    '## Open-source developer tools',
+    projects.map(p => `- [${p.name}](${base}/open-source/${p.slug}/): ${p.summary}`).join('\n'),
+    '## Guides',
+    guides.map(post => `- [${post.data.title}](${base}/blog/${post.id}): ${post.data.description}`).join('\n'),
+    '## Optional',
+    projects.map(p => `- [${p.name} source](https://github.com/tamurtariq/${p.slug}): ${p.language} project on GitHub.`).join('\n'),
+  ];
+  return new Response(sections.join('\n\n') + '\n', {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+};

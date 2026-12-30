@@ -1,0 +1,204 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { pageRoost as project, projects } from '../../lib/projects';
+
+const repo = 'https://github.com/tamurtariq/pageroost';
+const { version } = project;
+const release = `${repo}/releases/tag/${version}`;
+const docs = `${repo}/blob/${version}/docs`;
+const example = `export PATH="$HOME/.local/bin:$PATH"
+pageroost create demo --workspace "$HOME/.local/share/pageroost/${version.slice(1)}/examples/vector" &&
+pageroost build demo &&
+pageroost test demo &&
+pageroost destroy demo`;
+const steps = [
+  { name: 'Install', text: 'Run in Bash as your normal user. The installer checks your host, verifies the download and uses sudo for missing Ubuntu packages and VM checks.', command: project.command },
+  { name: 'Try the example', text: 'The included vector project links the math library. Look for PASS vector length. The last command removes the demo VM and its private disk.', command: example },
+  { name: 'Use your project', text: 'Run these commands from your project directory. With a Makefile, PageRoost runs the default target and make test. Without one, it compiles top-level C files into a C17 program. Run pageroost destroy app when you’re ready to discard the session.', command: 'pageroost create app --workspace . &&\npageroost build app &&\npageroost test app &&\npageroost stats app' },
+];
+const questions = [
+  ['Can I use WSL2?', 'Yes, with nested virtualization enabled. Inside Ubuntu, check that /dev/kvm exists, systemd is running and pageroost doctor passes. The Windows command prompt cannot run the Linux binary directly.'],
+  ['What happens if I edit the original project?', 'Import makes a one-time copy. Your host files stay separate. Recreate the session to pick up new host edits. Generated files disappear on destroy, and this preview has no export command.'],
+  ['Can I run untrusted code?', 'Use trusted local projects only. The guest runs Make recipes and your test program. Remove secrets before import. This preview is intended for one developer on one machine.'],
+  ['What are the limits?', 'Import up to 16 MiB and 2,048 entries. Each guest has a 64 MiB writable disk and 2 GiB of configured memory. Commands run for up to ten seconds. The guest has no network interface or interactive shell.'],
+];
+---
+<Layout title="PageRoost — Build and test C projects in Firecracker microVMs"
+  description={project.summary} icon="/pageroost/mark.svg" ogImage="/pageroost/social.png"
+  schema={{'@type':'SoftwareSourceCode', name:project.name, codeRepository:repo,
+    programmingLanguage:'Rust', version, license:'https://opensource.org/license/mit',
+    runtimePlatform:'Linux x86-64 with KVM and systemd', image:new URL('/pageroost/social.png', Astro.site).href,
+    targetProduct:{'@type':'SoftwareApplication', name:project.name, softwareVersion:version,
+      downloadUrl:release, operatingSystem:'Ubuntu Linux x86-64', applicationCategory:'DeveloperApplication',
+      softwareRequirements:'KVM and systemd', license:'https://opensource.org/license/mit'}
+  }}>
+  <Fragment slot="head">
+    <meta property="og:image:alt" content="PageRoost, an origami bird above a stack of microVM layers" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content={new URL('/pageroost/social.png', Astro.site)} />
+  </Fragment>
+  <main id="main-content">
+    <div class="mast">
+      <nav class="wrap" aria-label="PageRoost">
+        <a class="brand" href="/#open-source"><img src="/pageroost/mark.svg" width="37" height="37" alt="" /> FOVIQ <span>/ Open source</span></a>
+        <div class="links"><a href="#install">Install</a><a href="#results">Benchmarks</a><a href={repo}>GitHub ↗</a></div>
+      </nav>
+      <header class="wrap">
+        <div class="copy">
+          <div class="eyebrow tag"><span></span> {version} · Developer preview</div>
+          <h1>PageRoost</h1>
+          <p class="intro">Build and test C projects in a local Firecracker microVM.</p>
+          <p class="lede">Import a directory once. Keep object files between builds. Destroy the session to discard the guest disk without touching your source tree.</p>
+          <div class="actions"><a class="action" href="#install">Install for Ubuntu <span>↓</span></a><a href={release}>Release notes ↗</a></div>
+        </div>
+        <figure>
+          <img src="/pageroost/roost.svg" alt="An orange paper bird perched on the layers of a microVM" width="540" height="450" fetchpriority="high" />
+          <figcaption>01 / Workspace &nbsp; 02 / Linux &nbsp; 03 / Firecracker</figcaption>
+        </figure>
+      </header>
+      <ul class="wrap specs">
+        <li>Rust PID 1</li><li>Linux x86-64</li><li>Ubuntu 24.04 / 26.04</li><li>WSL2 with nested KVM</li><li>MIT license</li>
+      </ul>
+    </div>
+    <section class="wrap start" id="install">
+      <div class="label">01 / Quick start</div>
+      <h2>Your first session</h2>
+      <p class="summary">Start on Ubuntu with KVM, systemd, curl and sudo. The package includes a prebuilt guest kernel. You’ll need internet access for the initial setup.</p>
+      <div class="steps">
+        {steps.map(({ name,text,command }, i) => <div class="step">
+          <div class="explain">
+            <h3>{i+1}. {name}</h3><p>{text}</p>
+            {i === 0 && <a href={`${docs}/install.md`}>Inspect the installer first ↗</a>}
+            {i === 2 && <a href={`${docs}/m15.md`}>Workspace guide ↗</a>}
+          </div>
+          <div class="shell"><div class="bar"><span>Bash</span><button hidden type="button" data-copy aria-label={`Copy commands for ${name}`}>Copy</button></div><pre><code>{command}</code></pre></div>
+        </div>)}
+      </div>
+    </section>
+    <section class="wrap split" id="results">
+      <div>
+        <div class="label">02 / Benchmarks</div>
+        <h2>Memory and latency</h2>
+        <p>The M13 study ran 9,216 timed builds across 48 fleets on one WSL2 host. Adaptive admission used less memory. Its 99th-percentile build time met the target of at most 110% of native latency in five of twelve rounds.</p>
+        <p>PageRoost keeps native free-page reporting as the default. No policy showed a repeatable increase in session density.</p>
+        <a href={`${docs}/m13.md`}>Read the experiment and exclusions ↗</a>
+      </div>
+      <div class="data">
+        <table>
+          <caption>Earlier M13 builds vs native reporting</caption>
+          <thead><tr><th>Sessions</th><th>Memory<br />saved</th><th>M13<br />p99</th><th>Native<br />p99</th></tr></thead>
+          <tbody>{[[4,'6.02%','100.9','57.4'],[6,'7.39%','192.8','198.4'],[8,'6.09%','219.3','169.2']].map(row =>
+            <tr>{row.map(v => <td>{v}</td>)}</tr>)}</tbody>
+        </table>
+        <p>Latency in milliseconds, using the median of four trial p99s. Memory savings compare mean fleet charges. This study predates {version}.</p>
+      </div>
+    </section>
+    <section class="wrap split faq">
+      <div><div class="label">03 / Before you run</div><h2>Common questions</h2><p>Use trusted projects only. Remove credentials before importing your directory.</p><a href={`${docs}/m16.md`}>Recovery and resource limits ↗</a></div>
+      <div>{questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </section>
+    <footer>
+      <div class="wrap end"><a class="brand" href="/#open-source"><img src="/pageroost/mark.svg" width="34" height="34" alt="" /> FOVIQ Tools</a>
+        <div class="links">{projects.filter(p => p.slug !== project.slug).map(p => <a href={`/open-source/${p.slug}/`}>{p.name}</a>)}</div>
+        <a href="/pageroost/pageroost-brand.zip" download>Brand kit ↓</a>
+        <a href={`${repo}/issues`}>Report a problem ↗</a>
+      </div>
+    </footer>
+  </main>
+</Layout>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+    if (!navigator.clipboard?.writeText) continue;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const command = button.closest('.shell')!.querySelector('code')!.textContent!;
+      try {
+        await navigator.clipboard.writeText(command);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Select text to copy';
+      }
+      setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    });
+  }
+</script>
+<style>
+  main {--pine:#082e2a;--ink:#11312d;--text:#415752;--paper:#f9f8f0;--mint:#a3f4c9;--amber:#ffb66e;--rule:#c7d6ca;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;background:var(--paper);color:var(--ink);font:16px/1.55 'Segoe UI',Arial,sans-serif}
+  .wrap {width:min(1120px,89%);margin:auto}
+  .mast,footer {background:var(--pine);color:#faf9ed}
+  a {text-underline-offset:4px}
+  nav,.brand,.links,.actions,.specs,.end,.bar {display:flex;align-items:center}
+  nav,.end,.bar {justify-content:space-between}
+  nav {height:78px;border-bottom:1px solid #ffffff2e}
+  .brand,.links,.actions,.end {gap:1.6rem;font-size:.95rem;font-weight:600}
+  .brand {gap:.6rem;letter-spacing:.02em}
+  .brand span {font-weight:400;color:#bdd4cb}
+  nav a,.actions a,footer a {text-decoration:none}
+  nav a:hover,.actions a:hover,footer a:hover {text-decoration:underline}
+  header {display:grid;grid-template-columns:1.08fr 1fr;gap:2.5%;align-items:center;padding:clamp(3rem,5vw,5rem) 0}
+  .eyebrow,.specs,figcaption,.label,.bar {font:600 .78rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .tag {display:flex;align-items:center;gap:10px;color:var(--mint)}
+  .tag span {background:var(--amber);border-radius:50%;width:.55rem;height:.55rem}
+  h1,h2,h3,p,figure {margin:0}
+  h1 {font-size:clamp(4rem,7.55vw,6.8rem);font-weight:650;line-height:1.06;letter-spacing:-.069em;margin:.14em 0 .24em}
+  .intro {font-size:clamp(1.5rem,2.37vw,2.2rem);font-weight:500;max-width:27ch;line-height:1.22;letter-spacing:-.03em}
+  .lede {color:#c2dcd2;font-size:1.08rem;max-width:49ch;margin:1.1em 0 1.9em}
+  .action {display:inline-flex;align-items:center;gap:1rem;background:var(--amber);color:#122e2c;border-radius:.45rem;padding:.8rem 1.25rem;font-size:1.04rem;font-weight:700}
+  .action:hover {background:#ffd398;text-decoration:none!important}
+  .action span {font-size:1.3rem}
+  figure img {width:100%;height:auto}
+  figcaption {text-align:center;color:#94bcaf;font-size:.68rem;letter-spacing:.055em}
+  .specs {border-top:1px solid #ffffff2e;gap:1rem;flex-wrap:wrap;justify-content:space-between;list-style:none;color:#c2e4d6;padding:1.55rem 0;font-size:.76rem}
+  section {padding:clamp(3rem,6vw,5.6rem) 0;scroll-margin:0}
+  .label {color:#26715e}
+  h2 {font-size:clamp(2rem,3.7vw,3.2rem);font-weight:650;letter-spacing:-.055em;line-height:1.12;margin:.3em 0 .45em}
+  section p {color:var(--text);font-size:1.06rem;margin-bottom:1rem}
+  section a {color:#036552;font-weight:600}
+  .summary {max-width:66ch;font-size:1.18rem}
+  .steps {margin-top:2.25rem}
+  .step,.split {display:grid;align-items:start;grid-template-columns: minmax(0, .95fr) minmax(0, 1.45fr);gap:6%;border-top:1px solid var(--rule)}
+  .step {padding:1.7rem 0}
+  .step:last-child {padding-bottom:0}
+  h3 {font-size:1.43rem;letter-spacing:-.025em;line-height:1.2;margin-bottom:.6rem}
+  .shell {background:#102f2b;color:#e6ffed;border-radius:12px;overflow:hidden}
+  .bar {border-bottom:1px solid #ffffff25;padding:.55rem 1.2rem;color:#a9dfc7;min-height:3.1rem}
+  button {border:1px solid #608d7e;background:transparent;color:#e6ffed;font:500 .9rem 'Segoe UI',sans-serif;cursor:pointer;padding:.32rem .82rem;border-radius:.35rem}
+  button:hover {background:#27554a}
+  pre {padding:1.25rem;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  code {font: .93rem/1.8 var(--mono)}
+  .split {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8%}
+  .data {background:#e8efe5;padding:1.6rem;border-radius:14px}
+  table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  caption {text-align:left;font-size:1.06rem;font-weight:650;padding-bottom:1rem}
+  td,th {padding:.78rem .35rem;text-align:right;border-bottom:1px solid #bdcec0}
+  th {font-size:.86rem;color:var(--text);line-height:1.25}
+  td:first-child,th:first-child {text-align:left}
+  td:nth-child(2) {color:#05664b;font-weight:700}
+  .data p {font-size:.88rem;margin:1rem 0 0}
+  details {border-bottom:1px solid var(--rule)}
+  summary {padding:1.2rem 0;cursor:pointer;font-weight:600;font-size:1.1rem}
+  .end {padding:2.25rem 0;flex-wrap:wrap}
+  @media(max-width:860px){
+    header {grid-template-columns:1fr;gap:1rem}
+    .copy {max-width:560px}
+    h1 {font-size:clamp(3rem,13vw,6.25rem)}
+    figure {width:min(420px,100%);margin:auto}
+    .step,.split {grid-template-columns:100%;gap:1.5rem}
+    .specs {justify-content:flex-start}
+  }
+  @media(max-width:580px){
+    nav {height:64px}.brand span,nav .links a:nth-child(2) {display:none}
+    .links,.actions {gap:1rem;font-size:.89rem}
+    .actions {flex-wrap:wrap}
+    .action {font-size:.95rem;padding:.7rem .95rem;gap:.65rem}
+    header {padding:2.5rem 0 1.8rem}
+    .lede {font-size:1rem}
+    .specs {font-size:.67rem;gap:.65rem 1rem;padding:1.2rem 0}
+    figcaption {font-size:.56rem}
+    .data {padding:1rem}
+    td,th {font-size:.82rem;padding:.75rem .12rem}
+    .end {flex-direction:column;align-items:start}
+    .tag {font-size:.72rem}
+  }
+</style>

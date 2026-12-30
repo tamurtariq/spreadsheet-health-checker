@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PageRoost">
+<rect width="64" height="64" rx="14" fill="#0b302d"/>
+<path fill="#ffb467" d="M7 33 29 39 47 16 58 24 50 25 43 41 32 48Z"/>
+<path fill="#ffdc9b" d="M12 10 45 27 32 42Z"/>
+<path fill="#ed763f" d="m12 10 21 21-1 11Z"/>
+<circle cx="48" cy="21" r="1.5" fill="#0b302d"/>
+<path fill="none" stroke="#88e7bf" stroke-width="3" d="m16 44 16 8 16-8"/>
+</svg>

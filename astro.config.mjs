@@ -35,7 +35,7 @@ export default defineConfig({
         const path = canonicalPath(new URL(item.url).pathname);
         return { ...item, url: SITE + path, lastmod: articleDates.get(path) };
       },
-      customPages: [...blogPostUrls, ...['patchtrial','procbox','failrecall'].map(slug => `${SITE}/open-source/${slug}/`)],
+      customPages: [...blogPostUrls, ...['pageroost','patchtrial','procbox','failrecall'].map(slug => `${SITE}/open-source/${slug}/`)],
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '') || '/';
         return !EXCLUDED_FROM_SITEMAP.includes(path);

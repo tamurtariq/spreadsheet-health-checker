@@ -1,4 +1,15 @@
+export const pageRoost = {
+  slug: 'pageroost', name: 'PageRoost', language: 'Rust', version: 'v0.1.1',
+  icon: 'M3 4l13 6-5 7zM15 10l4-5 3 3-2 1-3 7-6 1M3 13l8 4M5 18l6 3 7-3',
+  title: 'Build and test C projects in local Firecracker microVMs',
+  summary: 'Run a trusted C project in a local Firecracker microVM. Keep build files between commands and discard the guest disk when you finish.',
+  example: 'Use Bash on x86-64 Ubuntu with KVM and systemd.',
+  command: 'curl -fsSL https://github.com/tamurtariq/pageroost/releases/download/v0.1.1/get-pageroost.sh | bash',
+  evidence: 'docs/m13.md', label: 'Read the memory and latency study',
+};
+
 export const projects = [
+  pageRoost,
   {
     slug: 'patchtrial', name: 'PatchTrial', language: 'Python', version: 'v0.1.0a1',
     icon: 'M5 4v16m0-9h8a5 5 0 0 0 5-5V4m-3 13 3 3 4-5',

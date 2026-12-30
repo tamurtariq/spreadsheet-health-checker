@@ -7,6 +7,7 @@ interface Props {
 	title: string;
 	description?: string;
 	ogImage?: string;
+	icon?: string;
 	article?: boolean;
 	schema?: Record<string, unknown>;
 }
@@ -15,6 +16,7 @@ const {
 	title,
 	description = 'Analyze uploaded spreadsheets for formula errors, data-quality issues, and structural problems - 100% client-side, zero data upload.',
 	ogImage = '/favicon.svg',
+	icon,
 	article = false,
 	schema,
 } = Astro.props;
@@ -26,11 +28,13 @@ const canonicalURL = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		{icon ? <link rel="icon" type="image/svg+xml" href={icon} /> : <>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		</>}
 		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="theme-color" content="#667eea" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />

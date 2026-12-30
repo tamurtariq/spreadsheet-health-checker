@@ -83,13 +83,14 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
     </section>
 
     <section class="tools-section" id="open-source" aria-labelledby="dev-heading">
-      <h2 id="dev-heading">Open-source tools for coding agents</h2>
+      <h2 id="dev-heading">Open-source tools for developers and coding agents</h2>
       <div class="tools-grid">
         {projects.map(project => (
           <a href={`/open-source/${project.slug}/`} class="tool-card card card-interactive">
             <div class="tool-card-top">
               <span class="tool-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={project.icon} /></svg>
+                {project.slug === 'pageroost' ? <img src="/pageroost/mark.svg" alt="" width="30" height="30" /> :
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={project.icon} /></svg>}
               </span>
               <span class="badge" data-tone="brand">{project.language} · MIT</span>
             </div>
@@ -200,6 +201,10 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: var(--space-5);
+    }
+
+    @media (min-width: 680px) {
+      #open-source .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .tool-card {

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 450" fill="none" role="img" aria-label="An origami bird perched on three layers of a microVM">
+  <defs>
+    <pattern id="grid" width="58" height="32" patternUnits="userSpaceOnUse"><path d="m0 0 58 32m0-32L0 32" stroke="#7cdac0" opacity=".2" stroke-width=".8"/></pattern>
+    <radialGradient id="fade"><stop offset=".46" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="inside"><ellipse cx="270" cy="249" rx="270" ry="200" fill="url(#fade)"/></mask>
+    <linearGradient id="tile"><stop stop-color="#0d4740"/><stop offset="1" stop-color="#15665a"/></linearGradient>
+    <linearGradient id="plane" x2="1" y2="1"><stop stop-color="#8af4c4"/><stop offset="1" stop-color="#40bda7"/></linearGradient>
+    <linearGradient id="sun" x2=".8" y2="1"><stop stop-color="#ffe0a6"/><stop offset="1" stop-color="#ff9d52"/></linearGradient>
+    <g id="layer" stroke="#71d3b3" stroke-width="1.3" stroke-linejoin="round">
+      <path d="m77 253 193-105 193 105v16L270 374 77 269Z" fill="#103b37"/>
+      <path d="M270 358v16l193-105v-16Z" fill="#176255"/>
+      <path d="m77 253 193-105 193 105-193 105Z" fill="url(#tile)"/>
+      <path d="m102 253 168-91 168 91-168 91Z" stroke-dasharray="3 5" opacity=".75"/>
+      <path d="m99 274 5 3m6 3 5 3m6 3 5 3" stroke="#a7ffdb" stroke-width="3"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" mask="url(#inside)" d="M0 0h540v450H0z"/>
+  <g stroke="#72cbb6" opacity=".6" stroke-width="1.3">
+    <path d="M59 163h12m-6-6v12m397-41h12m-6-6v12M96 356h12m-6-6v12m336-4h12m-6-6v12"/>
+    <path stroke-dasharray="4 6" d="M77 163v158M463 163v158M270 24v390M121 113l290 159"/>
+  </g>
+  <use href="#layer" y="37" opacity=".7"/>
+  <use href="#layer" y="-4"/>
+  <use href="#layer" y="-45"/>
+  <path d="m117 208 153-84 153 84-153 83Z" fill="url(#plane)"/>
+  <path d="m163 208 107-59 107 59-107 59Z" fill="#234c45" opacity=".23"/>
+  <path d="m158 208 69-38 57 32 41-5 43 12-98 53Z" fill="#123f3a" opacity=".4"/>
+  <path d="m131 205 137 10L212 87l93 70 45-74 46 25-34 12-32 84-66 37Z" fill="#ed793e"/>
+  <path d="m250 192 100-109-20 121-66 37Z" fill="url(#sun)"/>
+  <path d="m350 83 46 25-52 5Z" fill="#ffda92"/>
+  <path d="m367 106 29 2-34 12Z" fill="#e4663d"/>
+  <path d="m131 205 136 4-3 32Z" fill="#ffb869"/>
+  <path d="m131 205 42 24 91 12Z" fill="#f48f45"/>
+  <path d="m86 30 238 116-60 95Z" fill="url(#sun)"/>
+  <path d="m86 30 175 143 3 68Z" fill="#e76535"/>
+  <path d="m86 30 175 143 63-27Z" fill="#ffe2ab"/>
+  <path d="m264 241-3-68 63-27Z" fill="#ffac56"/>
+  <path d="m86 30 175 143 63-27" stroke="#fff4d4" stroke-width="1.5"/>
+  <circle cx="353" cy="101" r="4" fill="#12342e"/>
+  <g stroke="#a6f3d1" stroke-width="1.2">
+    <path d="M391 171h44l35-35h37M332 315h65l37 39h43M157 273H98l-35 35H23" opacity=".7"/>
+    <circle cx="391" cy="171" r="3" fill="#a6f3d1"/><circle cx="332" cy="315" r="3" fill="#a6f3d1"/><circle cx="157" cy="273" r="3" fill="#a6f3d1"/>
+  </g>
+</svg>
