@@ -39,7 +39,10 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
 ---
 
 <Layout title="FOVIQ Tools — Spreadsheet utilities and open-source developer tools" schema={{ '@type': 'WebSite', name: 'FOVIQ Tools' }} description="Check spreadsheets and clean CSV files in your browser. Explore open-source command-line tools for testing coding agents, managing servers and shortening test logs.">
-  <meta name="google-site-verification" content="lzgnJVpNBXxPeYzWCCJxUccV_8Znnw_Zry14PDS_jvg" slot="head" />
+  <Fragment slot="head">
+    <meta name="google-site-verification" content="lzgnJVpNBXxPeYzWCCJxUccV_8Znnw_Zry14PDS_jvg" />
+    <meta name="toolfound-verify" content="0978721bd3e11fdbd50952b5d14f735906d96bad79303791" />
+  </Fragment>
   <main class="main" id="main-content">
     <ToolsNav />
 
