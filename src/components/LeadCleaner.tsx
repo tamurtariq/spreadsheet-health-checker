@@ -15,9 +15,8 @@ interface CleaningState {
 }
 
 export default function LeadCleaner() {
-  const { limits, scansRemaining, subscription } = useAuthContext();
+  const { limits, scansRemaining, subscription, trackScan } = useAuthContext();
   const [state, setState] = useState<CleaningState | null>(null);
-  const [limitError, setLimitError] = useState<string | null>(null);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const isPaid = subscription.tier === 'pro' || subscription.tier === 'team';
@@ -29,26 +28,10 @@ export default function LeadCleaner() {
     setProgress({ stage: 'Cleaning records...', percent: 70 });
     const result = cleanFile(parsed, { advancedCleaning: isPaid });
 
+    await trackScan();
     setProgress({ stage: 'Complete', percent: 100 });
     setState({ fileName: file.name, parsed, result });
-
-    // Consumes the shared scan quota decided in Phase 0 - Lead Cleaner draws
-    // from the same monthly allowance as the health checker, not its own.
-    try {
-      const res = await fetch('/api/scans/track', {
-        method: 'POST',
-        credentials: 'include',
-      });
-
-      if (!res.ok) {
-        const data = await res.json();
-        setLimitError(data.error || 'Scan limit exceeded');
-        setState(null);
-      }
-    } catch (error) {
-      console.error('Failed to track scan:', error);
-    }
-  }, [isPaid]);
+  }, [isPaid, trackScan]);
 
   const handleOverrideRole = useCallback((col: number, role: FieldRole) => {
     setState(prev => {
@@ -66,25 +49,12 @@ export default function LeadCleaner() {
 
   const handleNewCleaning = useCallback(() => {
     setState(null);
-    setLimitError(null);
   }, []);
 
   const canScan = limits.scansPerMonth === -1 || scansRemaining > 0;
 
   return (
     <div className="lead-cleaner-container">
-      {limitError && (
-        <div className="limit-error">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="8" x2="12" y2="12" />
-            <line x1="12" y1="16" x2="12.01" y2="16" />
-          </svg>
-          <span>{limitError}</span>
-          <button onClick={handleNewCleaning} className="dismiss-btn">Dismiss</button>
-        </div>
-      )}
-
       {state ? (
         <LeadCleanerReport
           result={state.result}

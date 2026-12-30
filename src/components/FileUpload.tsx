@@ -5,7 +5,7 @@ import type { ParsedFile } from '../lib/parser';
 import type { HealthReport as HealthReportType } from '../lib/checks/types';
 
 interface FileUploadProps {
-  onAnalyzeComplete: (parsed: ParsedFile, report: HealthReportType) => void;
+  onAnalyzeComplete: (parsed: ParsedFile, report: HealthReportType) => Promise<void>;
   maxFileSize?: number;
 }
 
@@ -21,7 +21,7 @@ export default function FileUpload({ onAnalyzeComplete, maxFileSize = 50 * 1024 
     const report = await analyzeFile(parsed);
 
     setProgress({ stage: 'Complete', percent: 100 });
-    onAnalyzeComplete(parsed, report);
+    await onAnalyzeComplete(parsed, report);
   };
 
   return (

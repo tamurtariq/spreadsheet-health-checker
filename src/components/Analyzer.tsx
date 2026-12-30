@@ -7,38 +7,17 @@ import type { ParsedFile } from '../lib/parser';
 import type { HealthReport as HealthReportType } from '../lib/checks/types';
 
 export default function Analyzer() {
-  const { limits, scansRemaining } = useAuthContext();
+  const { limits, scansRemaining, trackScan } = useAuthContext();
   const [report, setReport] = useState<{ parsed: ParsedFile; report: HealthReportType } | null>(null);
-  const [limitError, setLimitError] = useState<string | null>(null);
-  const [isTracking, setIsTracking] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const handleAnalyzeComplete = useCallback(async (parsed: ParsedFile, healthReport: HealthReportType) => {
+    await trackScan();
     setReport({ parsed, report: healthReport });
-    
-    // Track the scan
-    setIsTracking(true);
-    try {
-      const res = await fetch('/api/scans/track', {
-        method: 'POST',
-        credentials: 'include',
-      });
-      
-      if (!res.ok) {
-        const data = await res.json();
-        setLimitError(data.error || 'Scan limit exceeded');
-        setReport(null);
-      }
-    } catch (error) {
-      console.error('Failed to track scan:', error);
-    } finally {
-      setIsTracking(false);
-    }
-  }, []);
+  }, [trackScan]);
 
   const handleNewAnalysis = () => {
     setReport(null);
-    setLimitError(null);
   };
 
   // Check if user can scan before showing upload
@@ -46,18 +25,6 @@ export default function Analyzer() {
 
   return (
     <div className="analyzer-container">
-      {limitError && (
-        <div className="limit-error">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="8" x2="12" y2="12" />
-            <line x1="12" y1="16" x2="12.01" y2="16" />
-          </svg>
-          <span>{limitError}</span>
-          <button onClick={handleNewAnalysis} className="dismiss-btn">Dismiss</button>
-        </div>
-      )}
-      
       {report ? (
         <HealthReport 
           report={report.report} 

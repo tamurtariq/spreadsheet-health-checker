@@ -63,7 +63,7 @@ import '../styles/components.css';
         const data = await res.json();
         
         if (res.ok) {
-          message.textContent = `Magic link sent! Check your email. (Dev: ${data.devLoginUrl})`;
+          message.textContent = 'Check your email for a sign-in link. It expires in 15 minutes.';
           message.className = 'message success';
         } else {
           message.textContent = data.error || 'Failed to send magic link';

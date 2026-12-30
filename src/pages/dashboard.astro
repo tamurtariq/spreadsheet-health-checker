@@ -1,4 +1,5 @@
 ---
+import Analyzer from '../components/Analyzer';
 import Layout from '../layouts/Layout.astro';
 import '../styles/components.css';
 ---
@@ -62,7 +63,7 @@ import '../styles/components.css';
       <section class="card analyzer-card">
         <h2>Spreadsheet Analyzer</h2>
         <p>Upload a spreadsheet to check its health</p>
-        <div id="analyzer-container"></div>
+        <Analyzer client:load />
       </section>
 
       <section class="card api-keys-card" id="api-keys-card" style="display: none;">
@@ -161,10 +162,9 @@ import '../styles/components.css';
         
         const used = data.usage.scansUsed;
         const limit = data.limits.scansPerMonth;
-        const remaining = data.usage.scansRemaining;
         
         document.getElementById('scans-used')!.textContent = used;
-        document.getElementById('scans-remaining')!.textContent = limit === -1 ? 'Unlimited' : remaining;
+        document.getElementById('scans-remaining')!.textContent = limit === -1 ? 'Unlimited' : String(limit);
         
         if (limit !== -1) {
           const percent = (used / limit) * 100;
@@ -178,31 +178,11 @@ import '../styles/components.css';
           document.getElementById('upgrade-btn')!.style.display = 'block';
         }
         
-        loadAnalyzer(data.limits, data.usage.scansUsed, data.usage.scansRemaining);
+
       } catch (error) {
         console.error('Auth load failed:', error);
         window.location.href = '/login';
       }
-    }
-    
-    function loadAnalyzer(limits: any, scansUsed: number, scansRemaining: number) {
-      const container = document.getElementById('analyzer-container');
-      if (!container) return;
-      
-      import('../components/Analyzer.tsx').then(module => {
-        const Analyzer = module.default;
-        const root = document.createElement('div');
-        container.appendChild(root);
-        
-        if (window.React && window.ReactDOM) {
-          window.ReactDOM.createRoot(root).render(window.React.createElement(Analyzer, { 
-            limits, 
-            scansUsed,
-            scansRemaining,
-            maxFileSize: limits.maxFileSizeMB * 1024 * 1024 
-          }));
-        }
-      });
     }
     
     document.getElementById('logout-btn')!.addEventListener('click', async () => {
@@ -252,7 +232,7 @@ import '../styles/components.css';
       });
     }
 
-    loadAuth();
+    window.addEventListener('scan-recorded', loadAuth);
     
     async function loadApiKeys() {
       try {

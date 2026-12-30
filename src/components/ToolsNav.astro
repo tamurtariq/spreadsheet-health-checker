@@ -105,11 +105,12 @@ const currentPath = normalize(Astro.url.pathname);
       if (data.user) {
         navAuth.innerHTML = `
           <div class="user-menu">
-            <span class="user-email">${data.user.email}</span>
+            <span class="user-email"></span>
             <a href="/dashboard" class="btn btn-primary btn-sm">Dashboard</a>
             <button id="logout-btn" class="btn btn-ghost btn-sm">Logout</button>
           </div>
         `;
+        navAuth.querySelector('.user-email')!.textContent = data.user.email;
         document.getElementById('logout-btn')?.addEventListener('click', async () => {
           await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
           window.location.reload();

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 export interface TierLimits {
   scansPerMonth: number;
@@ -60,14 +60,17 @@ const INITIAL_STATE: AuthContextState = {
  * `loading` is true rather than a spinner, since that's what most visitors
  * (anonymous or free) will actually see.
  */
-export function useAuthContext(): AuthContextState {
+export function useAuthContext() {
   const [state, setState] = useState<AuthContextState>(INITIAL_STATE);
 
   useEffect(() => {
     let cancelled = false;
 
     fetch('/api/auth/me', { credentials: 'include' })
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error('Could not load account');
+        return res.json();
+      })
       .then(data => {
         if (cancelled) return;
         setState({
@@ -90,5 +93,16 @@ export function useAuthContext(): AuthContextState {
     };
   }, []);
 
-  return state;
+  const trackScan = useCallback(async () => {
+    if (state.loading) throw new Error('Checking sign-in status. Please try again shortly.');
+    if (!state.user) return;
+    const res = await fetch('/api/scans/track', { method: 'POST' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Could not record scan.');
+    if (!data.tracked) throw new Error('Session expired. Reload to continue as a guest or sign in.');
+    setState(prev => ({ ...prev, scansUsed: data.usage.scansUsed, scansRemaining: data.usage.scansRemaining }));
+    window.dispatchEvent(new Event('scan-recorded'));
+  }, [state.loading, state.user]);
+
+  return { ...state, trackScan };
 }

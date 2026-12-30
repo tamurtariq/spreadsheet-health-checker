@@ -128,7 +128,7 @@ auth, billing scaffolding, and UI primitives. Decisions made so far:
   wrapper around `FileDropZone`.
 - **Scan quota is shared, not per-tool**: `scan_counters` in D1 is keyed only
   by `user_id` (see `migrations/0001_initial_schema.sql`), and
-  `functions/api/scans/track.ts` / `getTierLimits()` have no per-tool
+  `src/pages/api/[...endpoint].ts` / `getTierLimits()` have no per-tool
   dimension. New tools should call the same `/api/scans/track` endpoint and
   draw from the same monthly allowance rather than getting their own — this
   was a deliberate choice (ships faster, no migration, and is a stronger

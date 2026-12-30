@@ -1,4 +1,4 @@
-interface DigestData {
+export interface DigestData {
   userName: string;
   userEmail: string;
   scansThisWeek: number;

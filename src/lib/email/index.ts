@@ -1,5 +1,5 @@
 import { Resend } from 'resend';
-import { generateDigestHtml, generateDigestText, DigestData } from './templates';
+import { generateDigestHtml, generateDigestText, type DigestData } from './templates';
 
 export interface EmailConfig {
   apiKey: string;

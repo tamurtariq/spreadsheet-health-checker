@@ -1,4 +1,4 @@
-import { D1Database } from '@cloudflare/workers-types';
+import type { D1Database } from '@cloudflare/workers-types';
 
 export interface User {
   id: string;
@@ -56,10 +56,9 @@ export async function createUser(db: D1Database, email: string): Promise<User> {
   const now = Date.now();
   
   await db.prepare(
-    'INSERT INTO users (id, email, created_at) VALUES (?, ?, ?)'
+    'INSERT INTO users (id, email, created_at) VALUES (?, ?, ?) ON CONFLICT(email) DO NOTHING'
   ).bind(id, email.toLowerCase(), now).run();
-  
-  return { id, email: email.toLowerCase(), createdAt: now };
+  return (await getUserByEmail(db, email))!;
 }
 
 export async function getUserByEmail(db: D1Database, email: string): Promise<User | null> {
@@ -85,7 +84,7 @@ export async function createSession(db: D1Database, userId: string): Promise<Ses
   
   await db.prepare(
     'INSERT INTO sessions (id, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)'
-  ).bind(id, userId, expiresAt, now).run();
+  ).bind(await hashKey(id), userId, expiresAt, now).run();
   
   return { id, userId, expiresAt, createdAt: now };
 }
@@ -93,13 +92,13 @@ export async function createSession(db: D1Database, userId: string): Promise<Ses
 export async function getSession(db: D1Database, sessionId: string): Promise<Session | null> {
   const result = await db.prepare(
     'SELECT id, user_id as userId, expires_at as expiresAt, created_at as createdAt FROM sessions WHERE id = ? AND expires_at > ?'
-  ).bind(sessionId, Date.now()).first();
+  ).bind(await hashKey(sessionId), Date.now()).first();
   
   return result ? { id: result.id, userId: result.userId, expiresAt: result.expiresAt, createdAt: result.createdAt } : null;
 }
 
 export async function deleteSession(db: D1Database, sessionId: string): Promise<void> {
-  await db.prepare('DELETE FROM sessions WHERE id = ?').bind(sessionId).run();
+  await db.prepare('DELETE FROM sessions WHERE id = ?').bind(await hashKey(sessionId)).run();
 }
 
 export async function deleteExpiredSessions(db: D1Database): Promise<void> {
@@ -113,21 +112,19 @@ export async function createMagicLink(db: D1Database, email: string): Promise<Ma
   
   await db.prepare(
     'INSERT INTO magic_links (token, email, expires_at, created_at) VALUES (?, ?, ?, ?)'
-  ).bind(token, email.toLowerCase(), expiresAt, now).run();
+  ).bind(await hashKey(token), email.toLowerCase(), expiresAt, now).run();
   
   return { token, email: email.toLowerCase(), expiresAt, createdAt: now };
 }
 
 export async function verifyMagicLink(db: D1Database, token: string): Promise<MagicLink | null> {
   const result = await db.prepare(
-    'SELECT token, email, expires_at as expiresAt, created_at as createdAt FROM magic_links WHERE token = ? AND expires_at > ?'
-  ).bind(token, Date.now()).first();
+    'DELETE FROM magic_links WHERE token = ? AND expires_at > ? RETURNING email, expires_at as expiresAt, created_at as createdAt'
+  ).bind(await hashKey(token), Date.now()).first();
   
   if (!result) return null;
   
-  await db.prepare('DELETE FROM magic_links WHERE token = ?').bind(token).run();
-  
-  return { token: result.token, email: result.email, expiresAt: result.expiresAt, createdAt: result.createdAt };
+  return { token, email: result.email, expiresAt: result.expiresAt, createdAt: result.createdAt };
 }
 
 export async function deleteExpiredMagicLinks(db: D1Database): Promise<void> {
@@ -181,9 +178,13 @@ export async function createOrUpdateSubscription(
   }
 }
 
+function currentMonth() {
+  const now = new Date();
+  return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1);
+}
+
 export async function getScanCounter(db: D1Database, userId: string): Promise<ScanCounter> {
-  const now = Date.now();
-  const monthStart = new Date(now).setDate(1); // First day of current month
+  const monthStart = currentMonth();
   
   const result = await db.prepare(
     'SELECT user_id as userId, count, period_start as periodStart FROM scan_counters WHERE user_id = ? AND period_start = ?'
@@ -196,16 +197,17 @@ export async function getScanCounter(db: D1Database, userId: string): Promise<Sc
   return { userId, count: 0, periodStart: monthStart };
 }
 
-export async function incrementScanCounter(db: D1Database, userId: string): Promise<ScanCounter> {
-  const counter = await getScanCounter(db, userId);
-  const newCount = counter.count + 1;
-  
-  await db.prepare(
-    `INSERT INTO scan_counters (user_id, count, period_start) VALUES (?, ?, ?)
-     ON CONFLICT(user_id) DO UPDATE SET count = ?`
-  ).bind(userId, newCount, counter.periodStart, newCount).run();
-  
-  return { userId, count: newCount, periodStart: counter.periodStart };
+export async function incrementScanCounter(db: D1Database, userId: string, limit = FREE_SCANS_PER_MONTH): Promise<ScanCounter | null> {
+  // Check the cap and roll over the period in the same write, even for simultaneous tabs.
+  return db.prepare(
+    `INSERT INTO scan_counters (user_id, count, period_start) VALUES (?, 1, ?)
+     ON CONFLICT(user_id) DO UPDATE SET
+       count = CASE WHEN period_start < excluded.period_start THEN 1 ELSE count + 1 END,
+       period_start = excluded.period_start
+     WHERE period_start < excluded.period_start
+        OR (period_start = excluded.period_start AND (? = -1 OR count < ?))
+     RETURNING user_id as userId, count, period_start as periodStart`
+  ).bind(userId, currentMonth(), limit, limit).first<ScanCounter>();
 }
 
 export async function getRemainingScans(db: D1Database, userId: string, subscription?: Subscription | null): Promise<number> {
@@ -333,17 +335,6 @@ export async function deleteApiKey(db: D1Database, userId: string, keyId: string
   ).bind(keyId, userId).run();
 
   return (result.meta.changes || 0) > 0;
-}
-
-export async function checkRateLimit(kv: KVNamespace, prefix: string, limit: number, windowMs: number): Promise<boolean> {
-  const key = `ratelimit:${prefix}:${Math.floor(Date.now() / windowMs)}`;
-  const current = await kv.get(key);
-  const count = current ? parseInt(current, 10) + 1 : 1;
-
-  if (count > limit) return false;
-
-  await kv.put(key, String(count), { expirationTtl: Math.ceil(windowMs / 1000) + 60 });
-  return true;
 }
 
 async function hashKey(key: string): Promise<string> {

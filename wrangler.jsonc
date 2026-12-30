@@ -24,9 +24,12 @@
 			}
 		]
 	},
+	"ratelimits": [
+		{ "name": "LOGIN_LIMIT", "namespace_id": "713402", "simple": { "limit": 4, "period": 60 } }
+	],
 	"vars": {
-		"FROM_EMAIL": "digest@yourdomain.com",
-		"FROM_NAME": "Spreadsheet Health Checker"
+		"FROM_EMAIL": "login@foviq.com",
+		"FROM_NAME": "FOVIQ Tools"
 	},
 	"triggers": {
 		"crons": ["0 9 * * 1"]
