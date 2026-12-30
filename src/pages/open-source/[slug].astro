@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ToolsNav from '../../components/ToolsNav.astro';
+import { projects } from '../../lib/projects';
+import '../../styles/components.css';
+
+const p = projects.find(project => project.slug === Astro.params.slug);
+if (!p) return Astro.rewrite('/404');
+const repo = `https://github.com/tamurtariq/${p.slug}`;
+---
+<Layout title={`${p.name} — ${p.title}`} description={p.summary}>
+  <ToolsNav />
+  <main id="main-content">
+    <a href="/#open-source">← Open-source tools</a>
+    <header>
+      <span class="badge" data-tone="brand">{p.language} · MIT · {p.version}</span>
+      <h1>{p.name}</h1>
+      <p class="intro">{p.summary}</p>
+      <div class="links">
+        <a class="btn btn-primary" href={repo}>View on GitHub</a>
+        <a class="btn btn-secondary" href={`${repo}/releases/tag/${p.version}`}>Download {p.version}</a>
+      </div>
+    </header>
+    <h2>Try {p.name} locally</h2>
+    <p>{p.example}</p>
+    <pre><code>{p.command}</code></pre>
+    <a href={`${repo}/blob/${p.version}/${p.evidence}`}>{p.label} →</a>
+    <footer>More tools {projects.filter(q => q !== p).map(q => <a href={`/open-source/${q.slug}/`}>{q.name}</a>)}</footer>
+  </main>
+</Layout>
+<style>
+  main { max-width: 48rem; margin: auto; padding: 2rem 1.2rem 4rem; line-height: 1.65; }
+  header { padding: 2.5rem 0; }
+  h1 { font-size: clamp(2.4rem, 8vw, 4rem); margin: .6rem 0; line-height: 1.1; letter-spacing: -.04em; }
+  .intro { font-size: 1.25rem; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
+  .links, footer { display: flex; flex-wrap: wrap; gap: .85rem; }
+  pre { padding: 1.2rem; border-radius: var(--radius-lg); background: #121931; color: #e0ebff; overflow: auto; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ToolsNav from '../components/ToolsNav.astro';
+import { projects } from '../lib/projects';
 import '../styles/components.css';
 
 const TOOLS = [
@@ -34,26 +35,27 @@ const TRUST = [
 ];
 ---
 
-<Layout title="FOVIQ Tools — Practical tools for your spreadsheets">
+<Layout title="FOVIQ Tools — Spreadsheet utilities and open-source developer tools" description="Check spreadsheets and clean CSV files in your browser. Explore open-source command-line tools for testing coding agents, managing servers and shortening test logs.">
   <meta name="google-site-verification" content="lzgnJVpNBXxPeYzWCCJxUccV_8Znnw_Zry14PDS_jvg" slot="head" />
   <main class="main" id="main-content">
     <ToolsNav />
 
     <header class="hero">
       <p class="eyebrow">FOVIQ Tools</p>
-      <h1>Practical, privacy-first tools for your spreadsheets</h1>
-      <p class="tagline">Clean, validate, and compare your data — entirely in your browser. No uploads, no waiting, no signup required to start.</p>
+      <h1>Spreadsheet tools and open-source developer utilities</h1>
+      <p class="tagline">Check your data in the browser or run a coding agent experiment from your terminal.</p>
       <div class="hero-cta">
         <a href="/spreadsheet-health-checker" class="btn btn-primary btn-lg">
           Try Health Checker Free
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
+        <a href="#open-source" class="btn btn-secondary btn-lg">Explore open source</a>
         <a href="/blog" class="btn btn-secondary btn-lg">Read the blog</a>
       </div>
     </header>
 
     <section class="tools-section" aria-labelledby="tools-heading">
-      <h2 id="tools-heading">Tools</h2>
+      <h2 id="tools-heading">Spreadsheet tools</h2>
       <div class="tools-grid">
         {TOOLS.map(tool => (
           <a href={tool.href} class="tool-card card card-interactive">
@@ -73,8 +75,27 @@ const TRUST = [
       </div>
     </section>
 
+    <section class="tools-section" id="open-source" aria-labelledby="dev-heading">
+      <h2 id="dev-heading">Open-source tools for coding agents</h2>
+      <div class="tools-grid">
+        {projects.map(project => (
+          <a href={`/open-source/${project.slug}/`} class="tool-card card card-interactive">
+            <div class="tool-card-top">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={project.icon} /></svg>
+              </span>
+              <span class="badge" data-tone="brand">{project.language} · MIT</span>
+            </div>
+            <h3>{project.name}</h3>
+            <p>{project.summary}</p>
+            <span class="tool-card-link">View project →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
     <section class="trust-section" aria-labelledby="trust-heading">
-      <h2 id="trust-heading" class="sr-only">Why FOVIQ Tools</h2>
+      <h2 id="trust-heading">How the spreadsheet tools work</h2>
       <div class="trust-grid">
         {TRUST.map(item => (
           <div class="trust-item">
@@ -156,7 +177,7 @@ const TRUST = [
 
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: var(--space-5);
     }
 

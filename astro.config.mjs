@@ -29,7 +29,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      customPages: blogPostUrls,
+      customPages: [...blogPostUrls, ...['patchtrial','procbox','failrecall'].map(slug => `${SITE}/open-source/${slug}/`)],
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '') || '/';
         return !EXCLUDED_FROM_SITEMAP.includes(path);
