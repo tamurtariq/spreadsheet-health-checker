@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import HealthReport from '../src/components/HealthReport';
 import * as XLSX from 'xlsx';
 import { analyzeFile } from '../src/lib/engine';
 import { parseFile } from '../src/lib/parser';
@@ -38,4 +41,13 @@ test('workbook scan separates missing sheets, broken names and local cycles', as
     ['Summary', '#REF! Error', 6],
     ['Summary', 'Circular Reference Detected', undefined],
   ]);
+
+  for (const pdfExport of [false, true]) {
+    const html = renderToStaticMarkup(createElement(HealthReport, {
+      report, limits: { pdfExport }, onNewAnalysis: () => {},
+    }));
+    assert.match(html, /Health Report: test.xlsx/);
+    assert.match(html, /Broken Defined Name/);
+    assert.equal(html.includes('Export Report (PDF)'), pdfExport);
+  }
 });

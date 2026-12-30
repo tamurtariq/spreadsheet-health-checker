@@ -123,7 +123,7 @@ function FindingCard({ finding }: { finding: Finding }) {
   );
 }
 
-export default function HealthReport({ report, onNewAnalysis }: HealthReportProps) {
+export default function HealthReport({ report, onNewAnalysis, limits }: HealthReportProps) {
   const [filterSeverity, setFilterSeverity] = useState<Finding['severity'][]>(['critical', 'high', 'medium', 'low']);
   const [filterCategory, setFilterCategory] = useState<Finding['category'][]>(['formula', 'data', 'structure']);
   const [searchQuery, setSearchQuery] = useState('');
