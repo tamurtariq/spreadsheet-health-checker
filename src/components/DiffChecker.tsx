@@ -125,7 +125,7 @@ export default function DiffChecker() {
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-          <h3>Diff Checker - Pro Feature</h3>
+          <h1>Spreadsheet Diff Checker</h1>
           <p>Compare two spreadsheet versions side-by-side</p>
           <button className="upgrade-btn" onClick={() => setShowUpgradeModal(true)}>
             Upgrade to Pro to Unlock
@@ -139,7 +139,7 @@ export default function DiffChecker() {
   return (
     <div className="diff-checker">
       <div className="diff-header">
-        <h2>Spreadsheet Diff Checker</h2>
+        <h1>Spreadsheet Diff Checker</h1>
         <p>Compare two versions of a spreadsheet to see what changed</p>
       </div>
 

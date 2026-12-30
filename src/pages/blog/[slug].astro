@@ -23,16 +23,18 @@ import '../../styles/components.css';
 // blog/index.astro) always resolved to `undefined`.
 const { slug } = Astro.params;
 const posts = await getCollection('blog');
-const post = posts.find(p => p.id === slug);
+const post = posts.find(p => p.id === slug && p.data.pubDate <= new Date());
 
 if (!post) {
+  Astro.response.status = 404;
   return Astro.rewrite('/404');
 }
 
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const hasTitle = headings.some(heading => heading.depth === 1);
 ---
 
-<Layout title={post.data.title}>
+<Layout title={post.data.title} description={post.data.description}>
   <ToolsNav />
   <article class="main" id="main-content">
     <header class="post-header">
@@ -43,8 +45,8 @@ const { Content } = await render(post);
           {post.data.tags.map(tag => <span class="badge" data-tone="brand">{tag}</span>)}
         </div>
       </div>
-      <h1>{post.data.title}</h1>
-      <p class="post-description">{post.data.description}</p>
+      {!hasTitle && <h1>{post.data.title}</h1>}
+      {!hasTitle && <p class="post-description">{post.data.description}</p>}
     </header>
 
     <div class="post-content">
@@ -53,7 +55,6 @@ const { Content } = await render(post);
 
     <footer class="post-footer">
       <hr />
-      <p>Ready to validate your spreadsheets? <a href="/spreadsheet-health-checker">Try Spreadsheet Health Checker free</a>.</p>
       <p><a href="/blog">← Back to Blog</a></p>
     </footer>
   </article>
@@ -73,7 +74,7 @@ const { Content } = await render(post);
     .post-meta time { font-weight: 500; color: var(--color-text-muted); }
     .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-    h1 { font-size: 2.5rem; line-height: 1.2; margin: 0 0 1rem; color: var(--color-text); }
+    h1, .post-content :global(h1) { font-size: 2.5rem; line-height: 1.2; margin: 0 0 1rem; color: var(--color-text); }
     .post-description { font-size: 1.25rem; color: var(--color-text-muted); margin: 0; }
     
     .post-content { line-height: 1.8; color: var(--color-text-secondary); }

@@ -19,6 +19,7 @@ export interface SheetData {
 export interface ParsedFile {
   fileName: string;
   sheets: SheetData[];
+  definedNames?: XLSX.DefinedName[];
   fileType: 'csv' | 'xlsx';
   parsedAt: Date;
 }
@@ -103,13 +104,13 @@ export async function parseXLSX(file: File): Promise<ParsedFile> {
       maxRow = Math.max(maxRow, row);
       maxCol = Math.max(maxCol, col);
 
-      if (cell.v !== null && cell.v !== undefined && cell.v !== '') {
+      if (cell.f || (cell.v !== null && cell.v !== undefined && cell.v !== '')) {
         cells.push({
           row,
           col,
           value: cell.v,
           formula: cell.f,
-          formattedValue: cell.w || String(cell.v),
+          formattedValue: cell.w ?? String(cell.v ?? ''),
         });
       }
     });
@@ -125,6 +126,7 @@ export async function parseXLSX(file: File): Promise<ParsedFile> {
   return {
     fileName: file.name,
     fileType: 'xlsx',
+    definedNames: workbook.Workbook?.Names,
     parsedAt: new Date(),
     sheets,
   };

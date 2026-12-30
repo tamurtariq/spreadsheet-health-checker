@@ -4,7 +4,7 @@ import Analyzer from '../components/Analyzer.tsx';
 import ToolsNav from '../components/ToolsNav.astro';
 import '../styles/components.css';
 
-const description = 'Analyze uploaded spreadsheets for formula errors, data-quality issues, and structural problems - 100% client-side, zero data upload.';
+const description = 'Check Excel and CSV files in your browser for formula errors, inconsistent data and structural problems. Get a health report without uploading your file.';
 ---
 
 <Layout title="Spreadsheet Health Checker - FOVIQ Tools" description={description}>
@@ -50,6 +50,9 @@ const description = 'Analyze uploaded spreadsheets for formula errors, data-qual
         <p>Finds hidden rows/columns with data, oversized sheets, trailing empty rows/columns, and sparse data.</p>
       </div>
     </section>
+    <p style="text-align: center; padding: 1rem">
+      Compare the checker with <a href="/vs/manual-review">manual review</a> or <a href="/vs/sheetbrain">SheetBrain</a>.
+    </p>
   </main>
 
   <style>

@@ -1,5 +1,4 @@
-import { readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { canonicalPath, publishedPosts } from './src/lib/publicPages.mjs';
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 
@@ -15,12 +14,7 @@ const EXCLUDED_FROM_SITEMAP = ['/dashboard', '/login', '/email-prefs', '/auth/ve
 // blog/[slug].astro is a plain SSR dynamic route (see the comment in that
 // file for why it isn't prerendered), so @astrojs/sitemap can't discover
 // individual posts from the build manifest the way it does static pages.
-// List them explicitly via customPages instead, derived from the same
-// content directory the glob() loader in content.config.ts reads.
-const BLOG_CONTENT_DIR = fileURLToPath(new URL('./src/content/blog', import.meta.url));
-const blogPostUrls = readdirSync(BLOG_CONTENT_DIR)
-  .filter((file) => file.endsWith('.md'))
-  .map((file) => `${SITE}/blog/${file.replace(/\.md$/, '')}/`);
+const blogPostUrls = publishedPosts.map(slug => `${SITE}/blog/${slug}`);
 
 export default defineConfig({
   site: SITE,
@@ -29,6 +23,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
+      serialize: item => ({ ...item, url: SITE + canonicalPath(new URL(item.url).pathname) }),
       customPages: [...blogPostUrls, ...['patchtrial','procbox','failrecall'].map(slug => `${SITE}/open-source/${slug}/`)],
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '') || '/';

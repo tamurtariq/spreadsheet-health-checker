@@ -1,8 +1,9 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { publishedPosts } from './lib/publicPages.mjs';
 
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  loader: glob({ pattern: publishedPosts.map(slug => slug + '.md'), base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

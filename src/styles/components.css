@@ -740,7 +740,7 @@
 }
 
 .limit-reached h3,
-.feature-locked h3 {
+.feature-locked h1 {
   margin: 0 0 0.5rem;
   font-size: 1.25rem;
   color: var(--color-text);
@@ -1154,7 +1154,7 @@ a.card:hover {
   margin-bottom: 2rem;
 }
 
-.diff-checker .diff-header h2 {
+.diff-checker .diff-header h1 {
   margin: 0 0 0.5rem;
   font-size: var(--text-2xl);
   font-weight: 700;

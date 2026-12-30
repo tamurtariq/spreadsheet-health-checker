@@ -14,22 +14,22 @@ const ERROR_PATTERNS = [
   { pattern: /#SPILL!/g, title: '#SPILL! Error', severity: 'high' as Severity },
 ];
 
-function detectCircularReferences(cells: Cell[]): Finding[] {
-  const findings: Finding[] = [];
-  const formulaCells = cells.filter(c => c.formula);
-  
-  const graph = new Map<string, Set<string>>();
-  const cellMap = new Map<string, Cell>();
-
-  formulaCells.forEach(cell => {
-    const key = `${cell.row}:${cell.col}`;
-    cellMap.set(key, cell);
-    
-    if (cell.formula) {
-      const refs = extractCellReferences(cell.formula);
-      graph.set(key, new Set(refs.map(r => `${r.row}:${r.col}`)));
-    }
+// Ignore literal text and external workbooks. Only local A1 references
+// belong in a sheet's cycle graph, even if remote cells use the same address.
+function inspectReferences(source: string, sheets: Set<string>, sheet = '') {
+  const missing = new Set<string>();
+  const qualified = /(?:'((?:[^']|'')+)'|(?<![\p{L}\p{N}_.#])((?:\[[^\]]+\])?[\p{L}\p{N}_.]+))!(\$?[A-Z]{1,3}\$?\d+(?::\$?[A-Z]{1,3}\$?\d+)?)/giu;
+  const formula = source.replace(/"(?:""|[^"])*"/g, ' ').replace(qualified, (_, quoted, plain, address) => {
+    const name = quoted?.replaceAll("''", "'") ?? plain;
+    if (/[:\[]/.test(name)) return ' ';
+    if (!sheets.has(name.toLowerCase())) missing.add(name);
+    return name.toLowerCase() === sheet.toLowerCase() ? address : ' ';
   });
+  return { formula, missing, broken: missing.size > 0 || formula.includes('#REF!') };
+}
+
+function detectCircularReferences(graph: Map<string, Set<string>>, sheet: string): Finding[] {
+  const findings: Finding[] = [];
 
   const visited = new Set<string>();
   const recursionStack = new Set<string>();
@@ -43,7 +43,7 @@ function detectCircularReferences(cells: Cell[]): Finding[] {
         'formula',
         'Circular Reference Detected',
         `Circular reference found: ${cycle}`,
-        'Unknown',
+        sheet,
         { suggestion: 'Remove or restructure the circular formula chain' }
       ));
       return true;
@@ -94,7 +94,7 @@ function columnToIndex(col: string): number {
   return result - 1;
 }
 
-function checkInconsistentFormulas(cells: Cell[]): Finding[] {
+function checkInconsistentFormulas(cells: Cell[], sheet: string): Finding[] {
   const findings: Finding[] = [];
   const formulaCells = cells.filter(c => c.formula);
   
@@ -118,7 +118,7 @@ function checkInconsistentFormulas(cells: Cell[]): Finding[] {
         'formula',
         'Inconsistent Formulas in Row',
         `Row ${rowIndex + 1} has ${inconsistent.length} cells with formulas differing from the first cell`,
-        'Unknown',
+        sheet,
         { row: rowIndex, affectedCells: inconsistent.length, suggestion: 'Verify formula consistency across the row' }
       ));
     }
@@ -129,9 +129,18 @@ function checkInconsistentFormulas(cells: Cell[]): Finding[] {
 
 export function runFormulaChecks(parsed: ParsedFile): Finding[] {
   const findings: Finding[] = [];
+  const sheets = new Set(parsed.sheets.map(sheet => sheet.name.toLowerCase()));
+  for (const name of parsed.definedNames ?? []) {
+    if (name.Ref && inspectReferences(name.Ref, sheets).broken) {
+      findings.push(createFinding('high', 'formula', 'Broken Defined Name',
+        'Invalid reference in ' + name.Name, parsed.sheets[name.Sheet ?? -1]?.name ?? 'Workbook',
+        { suggestion: 'Check the reference in Excel Name Manager' }));
+    }
+  }
   
   parsed.sheets.forEach(sheet => {
     const sheetFindings: Finding[] = [];
+    const graph = new Map<string, Set<string>>();
     
     sheet.cells.forEach(cell => {
       const formatted = cell.formattedValue || String(cell.value || '');
@@ -151,7 +160,15 @@ export function runFormulaChecks(parsed: ParsedFile): Finding[] {
       });
 
       if (cell.formula) {
-        const formula = cell.formula;
+        const { formula, missing, broken } = inspectReferences(cell.formula, sheets, sheet.name);
+        const refs = extractCellReferences(formula);
+        graph.set(cell.row + ':' + cell.col, new Set(refs.map(r => r.row + ':' + r.col)));
+
+        if (broken && !formatted.includes('#REF!')) {
+          sheetFindings.push(createFinding('critical', 'formula', '#REF! Error',
+            missing.size ? 'Missing sheet ' + [...missing].join(', ') : 'Formula contains a broken reference',
+            sheet.name, { row: cell.row, col: cell.col, suggestion: 'Check the formula reference' }));
+        }
         
         if (formula.includes('INDIRECT') || formula.includes('OFFSET')) {
           sheetFindings.push(createFinding(
@@ -190,10 +207,8 @@ export function runFormulaChecks(parsed: ParsedFile): Finding[] {
       }
     });
 
-    sheetFindings.push(...detectCircularReferences(sheet.cells));
-    sheetFindings.push(...checkInconsistentFormulas(sheet.cells));
-    sheetFindings.push(...checkCrossSheetReferences(sheet, parsed));
-    sheetFindings.push(...checkNamedRanges(sheet, parsed));
+    sheetFindings.push(...detectCircularReferences(graph, sheet.name));
+    sheetFindings.push(...checkInconsistentFormulas(sheet.cells, sheet.name));
     
     findings.push(...sheetFindings);
   });
