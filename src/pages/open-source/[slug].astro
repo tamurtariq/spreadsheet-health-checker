@@ -2,13 +2,19 @@
 import Layout from '../../layouts/Layout.astro';
 import ToolsNav from '../../components/ToolsNav.astro';
 import { projects } from '../../lib/projects';
+import { getEntry } from 'astro:content';
+import { publishedPosts } from '../../lib/publicPages.mjs';
 import '../../styles/components.css';
 
 const p = projects.find(project => project.slug === Astro.params.slug);
 if (!p) return Astro.rewrite('/404');
 const repo = `https://github.com/tamurtariq/${p.slug}`;
+const guide = publishedPosts.includes(p.slug) ? await getEntry('blog', p.slug) : undefined;
 ---
-<Layout title={`${p.name} — ${p.title}`} description={p.summary}>
+<Layout title={`${p.name} — ${p.title}`} description={p.summary} schema={{
+  '@type': 'SoftwareSourceCode', name: p.name, codeRepository: repo,
+  programmingLanguage: p.language, version: p.version, license: 'https://opensource.org/license/mit',
+}}>
   <ToolsNav />
   <main id="main-content">
     <a href="/#open-source">← Open-source tools</a>
@@ -25,6 +31,11 @@ const repo = `https://github.com/tamurtariq/${p.slug}`;
     <p>{p.example}</p>
     <pre><code>{p.command}</code></pre>
     <a href={`${repo}/blob/${p.version}/${p.evidence}`}>{p.label} →</a>
+    {guide && guide.data.pubDate <= new Date() && <section>
+      <h2>Worked example</h2>
+      <a href={`/blog/${guide.id}`}>{guide.data.title}</a>
+      <p>{guide.data.description}</p>
+    </section>}
     <footer>More tools {projects.filter(q => q !== p).map(q => <a href={`/open-source/${q.slug}/`}>{q.name}</a>)}</footer>
   </main>
 </Layout>
@@ -34,6 +45,10 @@ const repo = `https://github.com/tamurtariq/${p.slug}`;
   h1 { font-size: clamp(2.4rem, 8vw, 4rem); margin: .6rem 0; line-height: 1.1; letter-spacing: -.04em; }
   .intro { font-size: 1.25rem; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
   .links, footer { display: flex; flex-wrap: wrap; gap: .85rem; }
+  section { margin-top: 2rem; padding: 1.25rem; background: var(--color-bg-subtle); border-radius: var(--radius-lg); }
+  section h2 { margin: 0 0 .5rem; font-size: .875rem; color: var(--color-text-muted); }
+  section a { font-size: 1.2rem; font-weight: 650; }
+  section p { margin: .5rem 0 0; color: var(--color-text-secondary); }
   pre { padding: 1.2rem; border-radius: var(--radius-lg); background: #121931; color: #e0ebff; overflow: auto; }
   footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); }
 </style>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ToolsNav from '../components/ToolsNav.astro';
 import { projects } from '../lib/projects';
+import { getCollection } from 'astro:content';
 import '../styles/components.css';
 
 const TOOLS = [
@@ -15,7 +16,7 @@ const TOOLS = [
   {
     href: '/diff',
     name: 'Diff Checker',
-    description: 'Compare two spreadsheet versions cell-by-cell, including formula changes, and see exactly what moved.',
+    description: 'Compare two workbooks by cell address to find changed values and formulas, even when the totals match.',
     tag: 'Pro',
     icon: 'M17 3v18M7 3v18M3 8h4M3 16h4M17 8h4M17 16h4',
   },
@@ -33,9 +34,11 @@ const TRUST = [
   { title: 'Instant results', body: 'No queues, no processing wait — analysis runs the moment you drop a file.' },
   { title: 'Works with your files', body: 'Native support for CSV and Excel (.xlsx) workbooks, no conversion needed.' },
 ];
+const guides = (await getCollection('blog', post => post.data.pubDate <= new Date()))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
 ---
 
-<Layout title="FOVIQ Tools — Spreadsheet utilities and open-source developer tools" description="Check spreadsheets and clean CSV files in your browser. Explore open-source command-line tools for testing coding agents, managing servers and shortening test logs.">
+<Layout title="FOVIQ Tools — Spreadsheet utilities and open-source developer tools" schema={{ '@type': 'WebSite', name: 'FOVIQ Tools' }} description="Check spreadsheets and clean CSV files in your browser. Explore open-source command-line tools for testing coding agents, managing servers and shortening test logs.">
   <meta name="google-site-verification" content="lzgnJVpNBXxPeYzWCCJxUccV_8Znnw_Zry14PDS_jvg" slot="head" />
   <main class="main" id="main-content">
     <ToolsNav />
@@ -50,7 +53,7 @@ const TRUST = [
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
         <a href="#open-source" class="btn btn-secondary btn-lg">Explore open source</a>
-        <a href="/blog" class="btn btn-secondary btn-lg">Read the blog</a>
+        <a href="/blog" class="btn btn-secondary btn-lg">Browse guides</a>
       </div>
     </header>
 
@@ -89,6 +92,19 @@ const TRUST = [
             <h3>{project.name}</h3>
             <p>{project.summary}</p>
             <span class="tool-card-link">View project →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="tools-section" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Latest guides</h2>
+      <div class="tools-grid">
+        {guides.map(guide => (
+          <a href={`/blog/${guide.id}`} class="tool-card card card-interactive">
+            <h3>{guide.data.title}</h3>
+            <p>{guide.data.description}</p>
+            <span class="tool-card-link">Read guide →</span>
           </a>
         ))}
       </div>
@@ -160,6 +176,7 @@ const TRUST = [
     }
 
     .tools-section {
+      scroll-margin-top: 9rem;
       max-width: 1080px;
       margin: 0 auto;
       width: 100%;

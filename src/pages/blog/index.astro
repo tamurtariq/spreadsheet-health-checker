@@ -11,14 +11,14 @@ const posts = await getCollection('blog', ({ data }) => {
 const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<Layout title="Spreadsheet guides - FOVIQ Tools" description="Learn how to compare Excel workbooks, check your data before a CSV import and trace common spreadsheet formula errors.">
+<Layout title="Spreadsheet and developer guides | FOVIQ Tools" description="Work through Excel formula errors, compare spreadsheets, check CSV data, test coding agent instructions and wait for a dev server before running tests.">
   <main class="main" id="main-content">
     <ToolsNav />
     <header class="blog-header">
       <div class="blog-header-content">
-        <p class="eyebrow">Blog</p>
-        <h1>Spreadsheet Health Checker Blog</h1>
-        <p class="lede">Tips, guides, and best practices for spreadsheet validation, data quality, and error prevention.</p>
+        <p class="eyebrow">FOVIQ Tools</p>
+        <h1>Spreadsheet and developer guides</h1>
+        <p class="lede">Try a worked example in Excel or run a test in your terminal. Compare your results with the ones in the guide.</p>
       </div>
     </header>
 
@@ -26,12 +26,12 @@ const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDa
       {sortedPosts.map(post => (
         <article class="blog-card card card-interactive">
           <div class="blog-meta">
-            <time>{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</time>
+            <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</time>
             <span class="tags">{post.data.tags.join(' · ')}</span>
           </div>
           <h2><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
           <p>{post.data.description}</p>
-          <a href={`/blog/${post.id}`} class="read-more">Read more
+          <a href={`/blog/${post.id}`} class="read-more" aria-label={post.data.title}>Read guide
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </a>
         </article>
@@ -39,7 +39,7 @@ const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDa
     </section>
 
     <footer class="blog-footer">
-      <p>Want to validate your spreadsheets? <a href="/spreadsheet-health-checker">Try Spreadsheet Health Checker free</a>.</p>
+      <p>Explore the <a href="/#tools-heading">spreadsheet tools</a> or <a href="/#open-source">open-source projects</a>.</p>
     </footer>
   </main>
 

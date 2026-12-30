@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import ToolsNav from '../../components/ToolsNav.astro';
+import { guideTools } from '../../lib/publicPages.mjs';
 import '../../styles/components.css';
 
 // This project renders in `output: "server"` mode (see CLAUDE.md), where
@@ -32,21 +33,32 @@ if (!post) {
 
 const { Content, headings } = await render(post);
 const hasTitle = headings.some(heading => heading.depth === 1);
+const tool = guideTools[post.id as keyof typeof guideTools];
+const { author, pubDate, updatedDate } = post.data;
+const authorProfile = author === 'Tamur Tariq'
+  ? { '@type': 'Person', name: author, url: 'https://github.com/tamurtariq' }
+  : { '@type': 'Organization', name: author };
+const dateLabel = (date: Date) => date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
+<Layout title={post.data.title} description={post.data.description} article schema={{
+  '@type': 'BlogPosting', headline: post.data.title, author: authorProfile,
+  datePublished: pubDate.toISOString(), dateModified: updatedDate?.toISOString(),
+  mainEntityOfPage: new URL(`/blog/${post.id}`, Astro.site).href,
+  publisher: { '@type': 'Organization', name: 'FOVIQ Tools', url: Astro.site?.href },
+}}>
   <ToolsNav />
   <article class="main" id="main-content">
     <header class="post-header">
       <div class="post-meta">
-        <time>{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
-        {post.data.updatedDate && <span>Updated {post.data.updatedDate.toLocaleDateString()}</span>}
+        <span>By {authorProfile.url ? <a href={authorProfile.url}>{author}</a> : author}</span>
+        <time datetime={pubDate.toISOString()}>{dateLabel(pubDate)}</time>
+        {updatedDate && <span>Updated <time datetime={updatedDate.toISOString()}>{dateLabel(updatedDate)}</time></span>}
         <div class="tags">
           {post.data.tags.map(tag => <span class="badge" data-tone="brand">{tag}</span>)}
         </div>
       </div>
       {!hasTitle && <h1>{post.data.title}</h1>}
-      {!hasTitle && <p class="post-description">{post.data.description}</p>}
     </header>
 
     <div class="post-content">
@@ -54,53 +66,55 @@ const hasTitle = headings.some(heading => heading.depth === 1);
     </div>
 
     <footer class="post-footer">
-      <hr />
-      <p><a href="/blog">← Back to Blog</a></p>
+      {tool && <a href={tool.href}>Explore {tool.name} →</a>}
+      <a href="/blog">All guides</a>
     </footer>
   </article>
 
   <style>
     .main { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; }
-    
-    .post-header { margin-bottom: 3rem; }
+
+    .post-header { margin-bottom: 1.5rem; }
     .post-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
       font-size: 0.875rem;
-      color: var(--color-text-faint);
+      color: var(--color-text-muted);
       margin-bottom: 1rem;
     }
     .post-meta time { font-weight: 500; color: var(--color-text-muted); }
     .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     h1, .post-content :global(h1) { font-size: 2.5rem; line-height: 1.2; margin: 0 0 1rem; color: var(--color-text); }
-    .post-description { font-size: 1.25rem; color: var(--color-text-muted); margin: 0; }
-    
-    .post-content { line-height: 1.8; color: var(--color-text-secondary); }
-    .post-content h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; color: var(--color-text); }
-    .post-content h3 { font-size: 1.25rem; margin: 2rem 0 0.75rem; color: var(--color-text); }
-    .post-content p { margin: 1rem 0; }
-    .post-content ul, .post-content ol { margin: 1rem 0; padding-left: 1.5rem; }
-    .post-content li { margin: 0.5rem 0; }
-    .post-content a { color: var(--brand-500); text-decoration: none; }
-    .post-content a:hover { text-decoration: underline; }
-    .post-content code { background: var(--gray-100); padding: 0.125rem 0.375rem; border-radius: 4px; font-size: 0.9em; }
-    .post-content pre { background: var(--gray-900); color: var(--gray-200); padding: 1.5rem; border-radius: 8px; overflow-x: auto; margin: 1.5rem 0; }
-    .post-content pre code { background: none; padding: 0; font-size: 0.875rem; }
-    .post-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
-    .post-content th, .post-content td { border: 1px solid var(--color-border); padding: 0.75rem; text-align: left; }
-    .post-content th { background: var(--color-bg-subtle); font-weight: 600; }
-    .post-content tr:nth-child(even) { background: var(--color-bg-subtle); }
-    .post-content blockquote { border-left: 4px solid var(--brand-500); padding-left: 1rem; margin: 1.5rem 0; color: var(--color-text-muted); font-style: italic; }
-    
+
+    .post-content { line-height: 1.8; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+    .post-content > :global(p:first-child) { font-size: 1.125rem; color: var(--color-text); }
+    .post-content :global(h2) { font-size: 1.5rem; margin: 2.5rem 0 1rem; color: var(--color-text); }
+    .post-content :global(h3) { font-size: 1.25rem; margin: 2rem 0 0.75rem; color: var(--color-text); }
+    .post-content :global(p) { margin: 1rem 0; }
+    .post-content :global(ul), .post-content :global(ol) { margin: 1rem 0; padding-left: 1.5rem; }
+    .post-content :global(li) { margin: 0.5rem 0; }
+    .post-content :global(a) { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--brand-500); text-underline-offset: .16em; }
+    .post-content :global(a:hover) { text-decoration-thickness: 2px; }
+    .post-content :global(code) { background: var(--color-bg-subtle); padding: 0.125rem 0.375rem; border-radius: 4px; font-size: 0.9em; }
+    .post-content :global(pre) { background: var(--gray-900); color: var(--gray-200); padding: 1.5rem; border-radius: 8px; overflow-x: auto; margin: 1.5rem 0; }
+    .post-content :global(pre code) { background: none; padding: 0; font-size: 0.875rem; }
+    .post-content :global(table) { width: 100%; display: block; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; }
+    .post-content :global(th), .post-content :global(td) { border: 1px solid var(--color-border); padding: 0.75rem; min-width: 6rem; text-align: left; }
+    .post-content :global(th) { background: var(--color-bg-subtle); font-weight: 600; }
+    .post-content :global(tr:nth-child(even)) { background: var(--color-bg-subtle); }
+    .post-content :global(blockquote) { border-left: 4px solid var(--brand-500); padding-left: 1rem; margin: 1.5rem 0; color: var(--color-text-muted); font-style: italic; }
+
     .post-footer {
+      border-top: 1px solid var(--color-border);
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between;
       margin-top: 3rem;
       padding-top: 2rem;
       color: var(--color-text-muted);
     }
     .post-footer a { color: var(--brand-500); font-weight: 500; }
-    
+
     @media (max-width: 768px) {
       .main { padding: 2rem 1rem; }
       h1 { font-size: 1.75rem; }

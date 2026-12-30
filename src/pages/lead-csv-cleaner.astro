@@ -10,12 +10,13 @@ import LeadCleaner from '../components/LeadCleaner.tsx';
       <ToolsNav theme="light" />
       <div class="tool-intro">
         <h1>Lead CSV Cleaner</h1>
-        <p class="tagline">Validate, normalize, and deduplicate lead lists so they're ready to import into your CRM — 100% client-side, zero data upload.</p>
+        <p class="tagline">Check email addresses, standardize phone numbers and find duplicate leads before a CRM import. Your CSV stays in your browser.</p>
       </div>
     </header>
 
     <div class="cleaner-page">
       <LeadCleaner client:load />
+      <p>Before importing, <a href="/blog/data-quality-checks">check the rest of your spreadsheet for data quality issues</a>.</p>
     </div>
   </main>
 
