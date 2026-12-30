@@ -36,6 +36,8 @@ export class EmailService {
       });
 
       if (result.error) {
+        // Log only the provider category, never recipients, message bodies or sign-in links.
+        console.error('FOVIQ mail delivery failed', result.error.name, result.error.statusCode);
         return { success: false, error: result.error.message };
       }
 
