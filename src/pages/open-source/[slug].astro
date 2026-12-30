@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ToolfoundVerification from '../../components/ToolfoundVerification.astro';
 import ToolsNav from '../../components/ToolsNav.astro';
 import { projects } from '../../lib/projects';
 import { getEntry } from 'astro:content';
@@ -15,6 +16,7 @@ const guide = publishedPosts.includes(p.slug) ? await getEntry('blog', p.slug) :
   '@type': 'SoftwareSourceCode', name: p.name, codeRepository: repo,
   programmingLanguage: p.language, version: p.version, license: 'https://opensource.org/license/mit',
 }}>
+  <ToolfoundVerification slot="head" project={p.slug} />
   <ToolsNav />
   <main id="main-content">
     <a href="/#open-source">← Open-source tools</a>

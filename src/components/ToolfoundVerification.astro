@@ -1,0 +1,12 @@
+---
+// Toolfound checks the homepage. Each project also carries its own tag.
+const tags: Record<string, string> = {
+  patchtrial: '0978721bd3e11fdbd50952b5d14f735906d96bad79303791',
+  procbox: 'c6330df99ecd75caedc9497466b9b8e8da04771f3ad398b6',
+  failrecall: 'f9c112d9450406ccc7b2cd3fa8ad8256155be8df21892455',
+};
+const { project } = Astro.props;
+---
+{Object.entries(tags).map(([slug, token]) =>
+  (!project || project === slug) && <meta name="toolfound-verify" content={token} />
+)}
