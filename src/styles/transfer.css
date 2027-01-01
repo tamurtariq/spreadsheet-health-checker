@@ -1,6 +1,11 @@
 .transfer-buttons, .transfer-fields, .transfer-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
 .transfer .batch-top .transfer-buttons button:first-child { background: var(--brand-tag-bg); color: var(--brand-tag-text); border-color: transparent; }
 .transfer .batch-grid .batch-choose { margin: 0; }
+.transfer .transfer-key { display:block; }
+.transfer .batch-file + .batch-file { min-width:0; }
+@media (min-width: 801px) {
+  .transfer .snapshots { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
 .transfer .single-list { margin-top: 1rem; }
 .transfer .batch-choose input { cursor: pointer; padding: .4rem; }
 .transfer .pack-link { background: none; border: 0; padding: 0; color: var(--color-info-text); text-decoration: underline; text-underline-offset: .2em; }

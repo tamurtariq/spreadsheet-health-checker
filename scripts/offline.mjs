@@ -10,8 +10,12 @@ const app = await build({...options, format:'esm', jsx:'automatic', outfile:'lis
     import {createRoot} from 'react-dom/client';
     import './src/styles/tokens.css';
     import './src/styles/base.css';
+    import RecordChanges from './src/components/RecordChanges';
     import ListCleaner from './src/components/ListCleaner';
     const url=URL.createObjectURL(new Blob([${JSON.stringify(worker.outputFiles[0].text)}],{type:'text/javascript'}));
+    for (const mode of ['update','rollback']) {
+      createRoot(document.getElementById(mode)).render(<RecordChanges mode={mode} createWorker={()=>new Worker(url)}/>);
+    }
     for (const mode of ['merge','subtract']) {
       createRoot(document.getElementById(mode)).render(<ListCleaner mode={mode} createWorker={()=>new Worker(url)}/>);
     }
@@ -26,16 +30,18 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <style>${css}
 main{max-width:960px;padding:1rem;margin:auto} h1{line-height:1.1} h2{margin-top:2rem}
 p{max-width:72ch} strong{color:var(--color-info-text)}</style></head><body>
-<main><strong>FOVIQ Tools · Offline</strong><h1>Clean up CSV lists</h1>
+<main><strong>FOVIQ Tools · Offline</strong><h1>CSV updates and list cleanup</h1>
 <p>Use UTF-8, comma-separated files with unique column names. Each tool accepts up to 50 MiB, 200,000 records, 100 columns and one million cells in total. Downloads prefix formula-like values with an apostrophe.</p>
+<h2>Update a CSV by ID</h2><p>Use shared headers and a unique key. Blank updates are skipped. New IDs appear only in the report.</p><div id="update"></div>
+<h2>Plan an import rollback</h2><p>Compare three snapshots of the same records. Review any conflicts against your system history before using a correction. Refresh the current export if records have changed.</p><div id="rollback"></div>
 <h2>Merge duplicate rows</h2><p>Choose a stable ID. Conflicting values put the entire group aside. The report numbers columns from 1.</p><div id="merge"></div>
 <h2>Subtract one list from another</h2><p>Remove all matching records. Check opt-outs and consent in the original system before using the remaining list.</p><div id="subtract"></div>
-<p>Each tool runs independently. Clear both tools or close this file to end the session. Downloads stay on your device.</p></main>
+<p>Each tool runs independently. Clear the tools or close this file to end the session. Downloads stay on your device.</p></main>
 <script type="module">${script}</script></body></html>`;
 const zip = {'index.html':strToU8(html),'LICENSE.txt':await readFile('LICENSE')};
 for (const pkg of ['react','react-dom','scheduler','fflate','papaparse']) {
   zip['licenses/'+pkg+'.txt'] = await readFile('node_modules/'+pkg+'/LICENSE');
 }
 await mkdir('dist',{recursive:true});
-await writeFile('dist/foviq-lists-offline.zip',zipSync(zip,{mtime:new Date(2027,0,1)}));
-console.log('Created dist/foviq-lists-offline.zip');
+await writeFile('dist/foviq-csv-offline.zip',zipSync(zip,{mtime:new Date(2027,0,1)}));
+console.log('Created dist/foviq-csv-offline.zip');

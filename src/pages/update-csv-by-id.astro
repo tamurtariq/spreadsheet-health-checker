@@ -1,0 +1,20 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import RecordChanges from '../components/RecordChanges';
+---
+<SellerPage kind="update" title="Update a Master CSV by ID from Another File | FOVIQ Tools"
+  headline="Update a CSV from another CSV by ID"
+  intro="Choose which columns to update. Preview the changed rows and keep the master file’s order, even when the updates are sorted differently.">
+  <RecordChanges mode="update" slot="checker" client:load />
+  <h2>How do I update only matching rows?</h2>
+  <ol>
+    <li>Choose the proposed updates first and the full master file second. Give the key and each field to update the same header in both files.</li>
+    <li>Choose a unique identifier and select the fields you want to change. IDs match exactly. For example, 001 and 1 are different records.</li>
+    <li>Preview the result. Check the row report for missing IDs and skipped blanks. Save a copy of the original before using the full CSV or changed rows.</li>
+  </ol>
+  <h2>Will empty cells overwrite existing values?</h2>
+  <p>Empty or whitespace-only updates leave the existing field alone. In the <a href="/examples/update.zip" download>three-update example</a>, ID 002 moves from South to West. Its owner stays Jo because the update leaves Owner blank. ID 001 also changes region. ID 004 has no master record and appears only in the report.</p>
+  <h2>What does the changes file include?</h2>
+  <p>It contains only existing records with at least one change. Each row includes the key and all selected fields. The full file preserves every master row and column. No new records are created or deleted. Refresh the master export if anyone has edited the data since you downloaded it.</p>
+  <p>Missing, padded, formula-like or repeated keys stop processing. <a href="/merge-duplicate-rows">Review duplicates</a> or <a href="/csv-column-mapper">align the column names</a> first. After importing, <a href="/diff">verify the result against your approved changes</a>.</p>
+</SellerPage>

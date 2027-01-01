@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.9.0 · January 1, 2027
+
+- [Update a master CSV by ID](https://tools.foviq.com/update-csv-by-id) with selected fields from another file. Blank updates leave existing values in place.
+- [Plan a CSV import rollback](https://tools.foviq.com/csv-import-rollback) with before, after and current exports. Review conflicts before applying corrections.
+- Try both workflows with [example files and expected outputs](https://tools.foviq.com/csv-examples). Each tool exports changed rows, a full proposed CSV and a decision report.
+- Extract foviq-csv-offline.zip and open index.html for four local CSV tools, including both list cleaners.
+- Extended network recovery to interrupted small asset and example transfers. A first connection can still fail before the site loads.
+
 ## 0.8.0 · January 1, 2027
 
 - [Merge duplicate CSV rows](https://tools.foviq.com/merge-duplicate-rows) using one or two keys. Fill blank fields and keep conflicting groups for review.

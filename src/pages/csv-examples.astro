@@ -3,6 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import ToolsNav from '../components/ToolsNav.astro';
 import { guideTools } from '../lib/publicPages.mjs';
 const cases = [
+  {slug:'',pack:'update',title:'Which rows in the master file will change?',
+    files:'Three updates and a three-row master',metric:'2 changed',result:'Keep the current owner when an update is blank. Leave ID 004 out of the file because it has no match.',
+    tool:{name:'Update CSV by ID',href:'/update-csv-by-id'}},
+  {slug:'',pack:'rollback',title:'Can I undo an import and keep later edits?',
+    files:'Before, after and current exports',metric:'1 conflict',result:'Restore two regions and preserve a later owner edit. Hold ID 002 because its imported owner changed again.',
+    tool:{name:'CSV Import Rollback',href:'/csv-import-rollback'}},
   {slug:'',pack:'merge',title:'Can I fill the blanks without losing conflicting values?',
     files:'Six contacts with repeated IDs',metric:'3 to review',result:'Two rows combine into one. Keep a third record as it is. Set aside two conflicting cities and a missing ID.',
     tool:{name:'Merge Duplicate Rows',href:'/merge-duplicate-rows'}},
@@ -18,7 +24,7 @@ const cases = [
 ];
 ---
 <Layout title="Free CSV Sample Files with Expected Results | FOVIQ Tools"
-  description="Download five CSV examples for imports, joins, mapping, merging duplicates and list subtraction. Each ZIP contains synthetic inputs and an expected result."
+  description="Download seven CSV examples for updates, rollbacks, imports, joins, mapping and list cleanup. Each ZIP contains synthetic inputs and an expected result."
   schema={{'@type':'CollectionPage',name:'CSV examples with expected results',mainEntity:{'@type':'ItemList',
     itemListElement:cases.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.title,url:new URL(c.tool?.href ?? '/blog/'+c.slug,Astro.site).href}))}}}>
   <ToolsNav />

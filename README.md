@@ -26,6 +26,7 @@ The [comparison guide](https://tools.foviq.com/blog/comparing-spreadsheet-versio
 | --- | --- |
 | Compare and match | [CSV diff by ID](https://tools.foviq.com/diff) · [CSV lookup](https://tools.foviq.com/csv-lookup) · [Join row forecast](https://tools.foviq.com/csv-join-checker) · [Reconcile totals by group](https://tools.foviq.com/csv-reconciliation) |
 | Prepare CSV files | [Map columns to a template](https://tools.foviq.com/csv-column-mapper) · [Combine exports](https://tools.foviq.com/combine-csv-files) · [Split by bytes, rows and groups](https://tools.foviq.com/csv-splitter) |
+| Update and restore | [Update a master CSV by ID](https://tools.foviq.com/update-csv-by-id) · [Plan a CSV import rollback](https://tools.foviq.com/csv-import-rollback) |
 | Clean lists | [Merge duplicate rows by ID](https://tools.foviq.com/merge-duplicate-rows) · [Subtract opt-outs and exclusions](https://tools.foviq.com/csv-list-subtraction) |
 | Check data quality | [Spreadsheet Health Checker](https://tools.foviq.com/spreadsheet-health-checker) · [Lead CSV Cleaner](https://tools.foviq.com/lead-csv-cleaner) · [HubSpot Import Checker](https://tools.foviq.com/hubspot-import-checker) |
 | Reconcile seller exports | [Etsy payouts](https://tools.foviq.com/etsy-payout-reconciliation) · [Shopify prices](https://tools.foviq.com/shopify-price-checker) · [Shopify inventory](https://tools.foviq.com/shopify-inventory-reconciliation) |
@@ -36,7 +37,7 @@ Try the [duplicate contact sample](https://tools.foviq.com/examples/merge.zip) o
 
 ## Work offline
 
-[Download the offline ZIP](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.8.0/foviq-lists-offline.zip), extract it and open index.html in a modern browser. Both list tools and their examples run without a server or network connection. To build the archive from source, run `npm run offline` after installing dependencies.
+[Download the offline ZIP](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.9.0/foviq-csv-offline.zip), extract it and open index.html in a modern browser. The updater, rollback planner, duplicate merger, list subtraction tool and their examples run without a server or network connection. To build the archive from source, run `npm run offline` after installing dependencies.
 
 ## Run locally
 

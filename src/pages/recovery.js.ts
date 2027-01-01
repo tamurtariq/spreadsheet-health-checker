@@ -7,7 +7,7 @@ import recovery from '../lib/recovery.mjs?raw';
 export const prerender = true;
 export const GET: APIRoute = () => {
   const paths = [
-    '/', '/blog', '/csv-examples', ...utilities.map(tool=>tool.path),
+    '/', '/blog', '/csv-examples', '/open-source/pageroost/wsl2/', ...utilities.map(tool=>tool.path),
     ...publishedPosts.map(slug=>'/blog/'+slug),
     ...projects.map(project=>'/open-source/'+project.slug+'/'),
   ];

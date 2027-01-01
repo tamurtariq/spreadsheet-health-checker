@@ -20,6 +20,11 @@ export const batchTools = {
   combine: { path:'/combine-csv-files', name:'Combine CSV Files', description:'Stack CSV files by column name, map renamed fields and preview missing values. Optionally trace each row back to its source file.' },
 };
 
+export const changeTools = {
+  update: { path:'/update-csv-by-id', name:'Update CSV by ID', description:'Update selected columns in a master CSV from a second file. Skip blank updates, preview changed rows and download the revised file and an audit report.' },
+  rollback: { path:'/csv-import-rollback', name:'CSV Import Rollback', description:'Compare before, after and current CSV exports to plan an import rollback. Flag later edits and download proposed corrections without connecting to your CRM.' },
+};
+
 export const listTools = {
   merge: { path:'/merge-duplicate-rows', name:'Merge Duplicate Rows', description:'Merge duplicate CSV rows by ID or two columns. Fill missing fields, keep conflicting records separate and trace every row in a downloadable report.' },
   subtract: { path:'/csv-list-subtraction', name:'CSV List Subtraction', description:'Remove rows in one CSV that appear in another. Match opt-outs by email or ID, save excluded rows and review missing keys locally in your browser.' },
@@ -39,7 +44,7 @@ const [compare, health, cleaner] = [
 // The homepage and every navigation menu share this order and membership.
 export const categories = [
   { id:'office-tools', label:'Compare', title:'Compare and match records', tools:[compare, transferTools.lookup, groupTools.join, groupTools.totals] },
-  { id:'prepare-csv', label:'Prepare CSV', title:'Prepare CSV files for import', tools:[transferTools.mapper, batchTools.combine, batchTools.split] },
+  { id:'prepare-csv', label:'Prepare CSV', title:'Prepare CSV files for import', tools:[transferTools.mapper, changeTools.update, changeTools.rollback, batchTools.combine, batchTools.split] },
   { id:'data-quality', label:'Data quality', title:'Check data quality', tools:[listTools.merge, listTools.subtract, operationTools.contacts, health, cleaner] },
   { id:'seller-tools', label:'Sellers', title:'For online sellers', tools:[operationTools.stock, sellerTools.etsy, sellerTools.shopify] },
 ];

@@ -1,6 +1,21 @@
 import { strToU8, zipSync } from 'fflate';
 
 export const examples = {
+  update: {
+    names:['updates.csv','master.csv'],
+    csv:['ID,Region,Owner\n002,West,\n001,North,Ali\n004,East,Lee',
+      'ID,Name,Owner,Region\n001,Jay,Ali,East\n002,Kim,Jo,South\n003,Sam,Mia,North'],
+    instructions:'Match by ID and select Owner and Region. Keep Jo when the new owner is blank. ID 004 needs review.',
+    expected:'ID,Name,Owner,Region\n001,Jay,Ali,North\n002,Kim,Jo,West\n003,Sam,Mia,North',
+  },
+  rollback: {
+    names:['before.csv','after.csv','current.csv'],
+    csv:['ID,Owner,Region\n001,Ali,East\n002,Jo,South\n003,Mia,North',
+      'ID,Owner,Region\n003,Mia,West\n001,Ali,North\n002,Lee,West',
+      'ID,Owner,Region\n001,Tess,North\n002,Max,West\n003,Mia,West'],
+    instructions:'Match by ID and select Owner and Region. Restore 001 and 003. The later owner change for 002 holds that entire row for review.',
+    expected:'ID,Owner,Region\n001,Tess,East\n002,Max,West\n003,Mia,North',
+  },
   merge: {
     names:['contacts.csv'],
     csv:['ID,Name,City,Team\n001,Alex,,Blue\n002,Jo,Lyon,Red\n001,,Leeds,Blue\n002,Jo,Paris,Red\n003,Kim,York,Green\n,Sam,Rome,Blue'],

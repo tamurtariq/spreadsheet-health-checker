@@ -1,3 +1,4 @@
+import './recordChanges.test';
 import './lists.test';
 import './recovery.test';
 import './transfer.test';

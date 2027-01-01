@@ -1,0 +1,21 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import RecordChanges from '../components/RecordChanges';
+---
+<SellerPage kind="rollback" title="CSV Import Rollback Planner | Check Later Edits Before Restoring"
+  headline="Plan a CSV import rollback"
+  intro="Compare three exports to see which values you can restore and which records need a closer look. Download a proposed correction before touching your CRM.">
+  <RecordChanges mode="rollback" slot="checker" client:load />
+  <h2>Can I undo a CSV import without losing later edits?</h2>
+  <p>For a selected field, propose the original value only if the import changed it and the current value still matches the post-import export. Leave fields alone if they already match the original or stayed the same during the import.</p>
+  <ol>
+    <li>Choose exports of the same records from before the import, immediately afterward and now. Use a unique ID and identical field headings.</li>
+    <li>Select only the fields the import was meant to change. Match text exactly, including case and leading zeros. Blank, padded, repeated or formula-like IDs stop the comparison.</li>
+    <li>Check the proposed changes against your system history. Download the report to investigate missing records, empty restore targets or later edits. Any such exception holds the whole record out of the changes file.</li>
+  </ol>
+  <h2>Why does one later edit block a row and another survive?</h2>
+  <p>In the <a href="/examples/rollback.zip" download>three-snapshot example</a>, ID 001 kept the same owner during import. Tess became the owner later, so restoring the region to East leaves Tess in place. ID 002 changed from Jo to Lee during import and then to Max. Both selected fields on that row stay untouched. Two of the three rows receive proposed corrections.</p>
+  <h2>What can the snapshots prove?</h2>
+  <p>They show differences between files. They cannot identify who changed a field, separate simultaneous edits or detect changes that returned to the same value. The tool cannot restore deleted records or remove new ones. With only two exports, <a href="/diff">compare the files</a> first.</p>
+  <p>Check importer rules for blanks and make a backup before applying anything. Obtain a fresh current export if the data changes. For HubSpot accounts, review the <a href="https://knowledge.hubspot.com/object-settings/restore-crm-changes">native restore options</a> as well.</p>
+</SellerPage>

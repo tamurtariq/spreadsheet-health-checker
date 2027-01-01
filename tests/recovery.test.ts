@@ -8,6 +8,8 @@ test('network retry covers public documents and built assets only',()=>{
     url:new URL(path,origin).href, mode:'navigate', method:'GET', headers:new Headers(), ...overrides,
   },origin,new Set(['/','/diff']));
   assert.ok(testRequest('/examples/merge.zip',{mode:'no-cors',destination:''}));
+  assert.ok(testRequest('/examples/rollback.zip'));
+  assert.ok(testRequest('/examples/update.zip'));
   assert.equal(testRequest('/examples/unlisted.zip'),false);
   assert.equal(testRequest('/examples/subtract.zip',{method:'POST'}),false);
   assert.ok(testRequest('/diff?utm_source=docs'));
@@ -45,4 +47,19 @@ test('no loops, retry of HTTP errors or replay after a cancelled load',async()=>
   assert.equal(response.status,429);
   await assert.rejects(recover(req,fail,async()=>signal.abort()),/offline/);
   assert.equal(calls,4);
+});
+
+test('detect a reset after headers and return an intact original response',async()=>{
+  const req=new Request('https://tools.foviq.com/examples/rollback.zip');
+  let calls=0;
+  const headers={'Content-Length':'4','Content-Disposition':'attachment'};
+  const expected=new Response('done',{headers});
+  const response=await recover(req,async()=>{
+    if (++calls===2) return expected;
+    const body=new ReadableStream({start(c){c.error(new TypeError('network reset'));}});
+    return new Response(body,{headers});
+  },async()=>{});
+  assert.equal(calls,2);
+  assert.equal(response,expected);
+  assert.equal(await response.text(),'done');
 });

@@ -19,6 +19,7 @@ import ToolsNav from '../../components/ToolsNav.astro';
     <ImportReview client:load />
     <p class="limits">Files stay in this tab. Use comma-separated UTF-8 files up to 5 MiB, 20,000 records, 100 columns and 250,000 cells each.</p>
     <section>
+      <p>Before importing, <a href="/update-csv-by-id">preview an update by ID</a>. To reverse unwanted changes, <a href="/csv-import-rollback">plan a rollback against a fresh export</a>.</p>
       <h2>How do I check whether an import worked?</h2>
       <p><a href="/blog/comparing-spreadsheet-versions">Follow the three-file walkthrough</a> or <a href="/csv-examples">compare all example results</a>.</p>
       <p><a href="/examples/csv-import-review.zip" download>Download the example pack (ZIP)</a> with before, after, approved changes and the expected report.</p>
