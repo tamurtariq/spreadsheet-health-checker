@@ -16,6 +16,7 @@ import GroupCheck from '../components/GroupCheck';
   <h2>What should I do about split shipments?</h2>
   <p>In the example, adding the item code reduces seven output rows to five. Order 002 still has two shipments for Green. Both may be valid. <a href="/csv-reconciliation">Compare quantities by order and item</a> before deciding whether to combine them.</p>
   <h2>How does the row forecast work?</h2>
+  <p><a href="/blog/left-join-duplicate-rows">Work through the duplicate SKU example</a> with downloadable data and expected counts.</p>
   <p>For each key, multiply its left count by its right count, using one when there are no matches. Right-only keys contribute zero rows. A single right match per left row is marked “Matched”. This checks the shape of the join and cannot confirm the meaning of a match.</p>
   <p>The checker compares exact text, including case and leading zeros. It stops on blank or space-padded keys. It counts matches without generating a potentially huge merged file. For a code-based workflow, see the <a href="https://pandas.pydata.org/docs/user_guide/merging.html">pandas merge guide</a>.</p>
   <p>Adding more rows from monthly exports? <a href="/combine-csv-files">Combine CSV files by header</a> to stack those records without matching IDs.</p>

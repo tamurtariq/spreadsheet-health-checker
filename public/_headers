@@ -1,3 +1,14 @@
 /tools.jsonl
   Content-Type: application/x-ndjson; charset=utf-8
   X-Content-Type-Options: nosniff
+
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
+/recovery.js
+  Cache-Control: no-cache
+  Content-Type: text/javascript; charset=utf-8
+
+/examples/*
+  Content-Disposition: attachment
+  X-Content-Type-Options: nosniff

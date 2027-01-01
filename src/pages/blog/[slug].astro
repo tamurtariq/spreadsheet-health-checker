@@ -11,12 +11,7 @@ import '../../styles/components.css';
 // the request's slug param instead of relying on getStaticPaths' props,
 // which were silently undefined at request time and 500'd every post.
 //
-// Individual posts are listed in the sitemap via `customPages` in
-// astro.config.mjs rather than by prerendering this route: setting
-// `prerender = true` here makes @astrojs/cloudflare's build-time
-// prerenderer spin up a real remote connection for the KV/D1 bindings
-// (`remote: true` in wrangler.jsonc), which needs a CLOUDFLARE_API_TOKEN
-// and fails in plain `astro build` without one.
+// Individual posts are listed via customPages in astro.config.mjs.
 //
 // Entries come from the `glob()` content-layer loader (src/content.config.ts),
 // which keys collections by `.id` (the slugified filename) - there is no
@@ -41,14 +36,16 @@ const authorProfile = author === 'Tamur Tariq'
 const dateLabel = (date: Date) => date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 
-<Layout title={post.data.title} description={post.data.description} article schema={{
+<Layout title={post.data.title} description={post.data.description} article ogImage={post.data.heroImage} schema={{
   '@type': 'BlogPosting', headline: post.data.title, author: authorProfile,
+  image: new URL(post.data.heroImage ?? '/share/foviq.png', Astro.site).href,
   datePublished: pubDate.toISOString(), dateModified: updatedDate?.toISOString(),
   mainEntityOfPage: new URL(`/blog/${post.id}`, Astro.site).href,
   publisher: { '@type': 'Organization', name: 'FOVIQ Tools', url: Astro.site?.href },
 }}>
   <ToolsNav />
   <article class="main" id="main-content">
+    <nav aria-label="Breadcrumb"><a href="/">FOVIQ Tools</a> / <a href="/blog">Guides</a></nav>
     <header class="post-header">
       <div class="post-meta">
         <span>By {authorProfile.url ? <a href={authorProfile.url}>{author}</a> : author}</span>
@@ -74,6 +71,8 @@ const dateLabel = (date: Date) => date.toLocaleDateString('en-US', { year: 'nume
   <style>
     .main { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; }
 
+    nav { margin-bottom: 1rem; font-size: .9rem; }
+    nav a { color: var(--color-info-text); }
     .post-header { margin-bottom: 1.5rem; }
     .post-meta {
       display: flex;

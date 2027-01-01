@@ -15,7 +15,7 @@ interface Props {
 const {
 	title,
 	description = 'Analyze uploaded spreadsheets for formula errors, data-quality issues, and structural problems - 100% client-side, zero data upload.',
-	ogImage = '/favicon.svg',
+	ogImage = '/share/foviq.png',
 	icon,
 	article = false,
 	schema,
@@ -40,6 +40,7 @@ const canonicalURL = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 		<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="canonical" href={canonicalURL} />
+		<link rel="alternate" type="application/rss+xml" title="FOVIQ Tools guides" href={new URL('/feed.xml', Astro.site)} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta property="og:type" content={article ? 'article' : 'website'} />
@@ -51,6 +52,7 @@ const canonicalURL = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:image" content={new URL(ogImage, Astro.site)} />
+		<meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
@@ -59,6 +61,13 @@ const canonicalURL = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 	<body>
 		<a href="#main-content" class="skip-link">Skip to content</a>
 		<slot />
+		{import.meta.env.PROD && <script is:inline>
+			if ('serviceWorker' in navigator && window.isSecureContext && window === window.top) {
+				navigator.serviceWorker.register('/recovery.js', {type:'module'}).catch(() => {
+					// Browsers without a service worker still use ordinary network requests.
+				});
+			}
+		</script>}
 	</body>
 </html>
 

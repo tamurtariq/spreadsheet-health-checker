@@ -1,5 +1,7 @@
 // Only approved posts enter the content collection or sitemap.
 export const guideTools = {
+  'left-join-duplicate-rows': { name: 'CSV Lookup', href: '/csv-lookup' },
+  'map-csv-import-template': { name: 'CSV Column Mapper', href: '/csv-column-mapper' },
   'comparing-spreadsheet-versions': { name: 'CSV Import Checker', href: '/diff' },
   'data-quality-checks': { name: 'Lead CSV Cleaner', href: '/lead-csv-cleaner' },
   'excel-formula-errors': { name: 'Spreadsheet Health Checker', href: '/spreadsheet-health-checker' },

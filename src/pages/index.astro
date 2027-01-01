@@ -32,7 +32,7 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
 ---
 
-<Layout title="FOVIQ Tools — Spreadsheet utilities and open-source developer tools" schema={{ '@type': 'WebSite', name: 'FOVIQ Tools' }} description="Check HubSpot imports, Shopify inventory and prices, Etsy payouts and spreadsheet changes in your browser. Explore open-source developer tools.">
+<Layout title="Compare CSV Files, Check Imports and Map Columns | FOVIQ Tools" schema={{ '@type': 'WebSite', name: 'FOVIQ Tools', publisher: { '@type':'Organization', name:'FOVIQ Tools', url:Astro.site?.href } }} description="Compare CSV files by ID, check for missed updates, map columns and reconcile orders in your browser. Try free examples with downloadable results.">
   <Fragment slot="head">
     <meta name="google-site-verification" content="lzgnJVpNBXxPeYzWCCJxUccV_8Znnw_Zry14PDS_jvg" />
     <ToolfoundVerification />
@@ -49,7 +49,7 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
           Compare CSV files
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
-        <a href="#seller-tools" class="btn btn-secondary btn-lg">Explore seller tools</a>
+        <a href="/csv-examples" class="btn btn-secondary btn-lg">Try the example files</a>
 
       </div>
     </header>
@@ -121,7 +121,7 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
         ))}
       </div>
     </section>
-    <footer><a href="/llms.txt">Site directory</a> · <a href="/tools.jsonl">Tool catalog (JSONL)</a></footer>
+    <footer><a href="/blog">All guides</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/tamurtariq/spreadsheet-health-checker">Source on GitHub</a> · <a href="/llms.txt">Site directory</a> · <a href="/tools.jsonl">Tool catalog (JSONL)</a></footer>
   </main>
 
   <style>

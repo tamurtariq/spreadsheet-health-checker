@@ -1,7 +1,14 @@
 {
   "name": "spreadsheet-health-checker",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.7.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Browser-based CSV comparison, import verification, column mapping and spreadsheet health checks.",
+  "homepage": "https://tools.foviq.com/",
+  "repository": "github:tamurtariq/spreadsheet-health-checker",
+  "bugs": "https://github.com/tamurtariq/spreadsheet-health-checker/issues",
+  "keywords": ["csv", "csv-diff", "excel", "csv-tools", "data-quality", "spreadsheet", "astro", "typescript"],
   "engines": {
     "node": ">=22.12.0"
   },
@@ -32,6 +39,8 @@
     "esbuild": true
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
+    "sharp": "0.35.4",
     "@types/papaparse": "^5.5.2"
   }
 }

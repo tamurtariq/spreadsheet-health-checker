@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { eligible, recover } from '../src/lib/recovery.mjs';
+
+test('network retry covers public documents and built assets only',()=>{
+  const origin='https://tools.foviq.com';
+  const testRequest = (path:string, overrides={})=>eligible({
+    url:new URL(path,origin).href, mode:'navigate', method:'GET', headers:new Headers(), ...overrides,
+  },origin,new Set(['/','/diff']));
+  assert.ok(testRequest('/diff?utm_source=docs'));
+  assert.ok(testRequest('/_astro/file.js',{mode:'cors',destination:'script'}));
+  for (const path of ['/api/auth/me','/login','/auth/verify','/dashboard','/email-prefs','https://example.net/']) {
+    assert.equal(testRequest(path),false);
+  }
+  assert.equal(testRequest('/',{method:'POST'}),false);
+  assert.equal(testRequest('/',{headers:new Headers({Range:'bytes=1-2'})}),false);
+  assert.equal(testRequest('/',{mode:'cors'}),false);
+});
+
+test('retry two interrupted fetches and preserve the original response',async()=>{
+  const waits:number[]=[];
+  const request = new Request('https://tools.foviq.com/');
+  const expected = new Response('ok');
+  let calls = 0;
+  const response = await recover(request, async (req:Request)=>{
+    assert.equal(req,request);
+    if (++calls<3) throw new TypeError('network reset');
+    return expected;
+  },async (ms:number)=>{waits.push(ms);});
+  assert.equal(response,expected);
+  assert.deepEqual(waits,[250,900]);
+});
+test('no loops, retry of HTTP errors or replay after a cancelled load',async()=>{
+  const signal = new AbortController();
+  const req = new Request('https://tools.foviq.com/',{signal:signal.signal});
+  let calls=0;
+  const fail = async ()=>{calls++; throw new TypeError('offline');};
+  const immediate=async()=>{};
+  await assert.rejects(recover(req,fail,immediate),/offline/);
+  assert.equal(calls,3);
+  const response=await recover(req,async()=>new Response(null,{status:429}),()=>assert.fail());
+  assert.equal(response.status,429);
+  await assert.rejects(recover(req,fail,async()=>signal.abort()),/offline/);
+  assert.equal(calls,4);
+});

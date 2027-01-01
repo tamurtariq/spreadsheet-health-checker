@@ -13,6 +13,7 @@ import TransferCsv from '../components/TransferCsv';
     <li>Mark mandatory fields as required, then prepare the import. Check which source columns were left out and download the row report alongside the import CSV.</li>
   </ol>
   <h2>Where do incomplete records go?</h2>
+  <p><a href="/blog/map-csv-import-template">Follow the field mapping walkthrough</a> or <a href="/examples/mapper.zip" download>download the example and expected output</a>.</p>
   <p>In the example, Email is required, Name becomes Full name and every Stage is set to Lead. Kim has no email, so the import includes Jay and Alex. The report points to source record 2 and names the missing field. Keep the source file to correct the record.</p>
   <p>Empty and whitespace-only values fail required checks. An entirely blank output record is also excluded. If no records qualify, only the report is available. The tool checks presence and layout. It cannot confirm email validity, field types or acceptance by your destination.</p>
   <h2>Can I use the output for a CRM import?</h2>

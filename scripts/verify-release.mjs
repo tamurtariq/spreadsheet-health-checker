@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {unzipSync, strFromU8} from 'fflate';
+import {publishedPosts} from '../src/lib/publicPages.mjs';
+
+const read = path=>readFile(new URL('../dist/client/'+path,import.meta.url));
+const origin = 'https://tools.foviq.com';
+const sitemap = String(await read('sitemap-0.xml'));
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+const feed = String(await read('feed.xml'));
+const directory = String(await read('llms.txt'));
+const tools = String(await read('tools.jsonl')).trim().split('\n').map(line=>JSON.parse(line));
+assert.equal(urls.length,new Set(urls).size);
+for (const url of urls) {
+  const parsed = new URL(url);
+  assert.equal(parsed.origin,origin);
+  assert.equal(parsed.search,'');
+  assert.doesNotMatch(parsed.pathname,/^\/(api|auth|login|dashboard|email-prefs)(\/|$)/);
+}
+for (const tool of tools) {
+  assert.ok(urls.includes(tool.url),tool.url);
+  assert.ok(directory.includes(tool.url),tool.url);
+}
+for (const slug of publishedPosts) {
+  const url = origin+'/blog/'+slug;
+  assert.ok(urls.includes(url) && directory.includes(url) && feed.includes('<link>'+url+'</link>'),url);
+}
+assert.ok(urls.includes(origin+'/csv-examples'));
+for (const name of ['csv-import-review','lookup','mapper']) {
+  const pack = unzipSync(await read('examples/'+name+'.zip'));
+  assert.ok(strFromU8(pack['expected.csv']).trim().split('\n').length>=3);
+  assert.ok(pack['README.txt']);
+}
+for (const id of ['foviq','join','mapping','import']) {
+  const png = await read('share/'+id+'.png');
+  assert.equal(png.readUInt32BE(16),1200);
+  assert.equal(png.readUInt32BE(20),630);
+}
+console.log('Verified',urls.length,'pages,',tools.length,'tools,',publishedPosts.length,'guides, 3 ZIP files and 4 share cards.');

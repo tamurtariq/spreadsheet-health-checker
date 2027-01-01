@@ -13,6 +13,7 @@ import TransferCsv from '../components/TransferCsv';
     <li>Choose the columns to add. Match rows and check the report before using the CSV. The report lists the number of matches and the first two matching record numbers.</li>
   </ol>
   <h2>What if the same SKU has two prices?</h2>
+  <p><a href="/blog/left-join-duplicate-rows">See the four-row join worked out by hand</a> or <a href="/examples/lookup.zip" download>download the test files</a>.</p>
   <p>In the example, SKU 001 costs 12 in East and 14 in West. Matching by SKU leaves both prices blank. Add Store as the second key on each side to fill the two prices. SKU 003 still has no match. All four source rows remain in their original order.</p>
   <p>A repeated source key can use the same unique lookup row many times. Multiple lookup rows for the same key always require review, even if their values agree. A matched row can itself contain a blank value. Check the status in the row report to tell the difference.</p>
   <h2>Which values count as a match?</h2>

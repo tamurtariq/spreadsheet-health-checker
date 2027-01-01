@@ -4,6 +4,8 @@ description: "Match rows by ID when a spreadsheet has been sorted. See when cell
 pubDate: 2026-09-15
 updatedDate: 2027-01-01
 tags: ["excel", "csv", "import-review"]
+author: "FOVIQ Tools"
+heroImage: "/share/import.png"
 ---
 
 # How to compare two Excel files when rows move
@@ -11,6 +13,8 @@ tags: ["excel", "csv", "import-review"]
 If someone sorted the rows, match records by a stable ID first. Comparing cell B2 in each version only makes sense when B2 still belongs to the same record. For a workbook with a fixed layout, compare cells and formulas directly.
 
 ## Did the import make the right changes?
+
+[Download the three source CSVs and expected report](/examples/csv-import-review.zip). The example contains three records, two approved field changes, one missed update and one unexpected edit.
 
 Start with a copy of each workbook. Save the relevant sheets as UTF-8 CSV files with the same headers. Keep IDs as text so that `001` stays distinct from `1`. Open the [CSV import checker](/diff) and select **Try an example** to reproduce this case.
 
@@ -29,6 +33,8 @@ ID,Region
 ```
 
 Only include columns you want to update. A blank region in the approved file means the target is blank. If two invoices share a customer ID, choose an invoice ID instead. If no column is unique, resolve that ambiguity before comparing.
+
+If several rows share an ID, [check why joining the files could multiply rows](/blog/left-join-duplicate-rows). When the destination uses different headers, [map the CSV to its template](/blog/map-csv-import-template) before importing.
 
 ## Did a formula change even though the number stayed the same?
 

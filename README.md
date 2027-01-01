@@ -1,46 +1,63 @@
-# Astro Starter Kit: Basics
+# FOVIQ Tools · CSV comparison, import checks and spreadsheet health
+
+[Use the tools](https://tools.foviq.com/) · [Example CSVs](https://tools.foviq.com/csv-examples) · [Guides](https://tools.foviq.com/blog) · [RSS](https://tools.foviq.com/feed.xml) · [MIT license](LICENSE)
+
+FOVIQ Tools is an open-source Astro and TypeScript application for comparing spreadsheets, preparing CSV imports and reconciling seller exports. The browser tools process selected files locally. You can try the workflows below without an account.
+
+![FOVIQ Tools browser workflows for CSV imports, two-key lookup and column mapping](public/share/foviq.png)
+
+## Verify a CSV import in three steps
+
+1. [Download the example ZIP](https://tools.foviq.com/examples/csv-import-review.zip) and unzip the three synthetic inputs and expected report.
+2. Open [CSV Import Checker](https://tools.foviq.com/diff). Select before.csv, after.csv and approved.csv. Choose ID as the key.
+3. Compare the files and check the report against expected.csv. Record 002 is still in East even though the approved value was North. The change from Sam to Samuel was never requested.
+
+| ID | Field | Before | Target | After | Result |
+| --- | --- | --- | --- | --- | --- |
+| 001 | Region | East | West | West | Expected |
+| 002 | Name | Sam | Sam | Samuel | Unexpected |
+| 002 | Region | East | North | East | Missed |
+
+The [comparison guide](https://tools.foviq.com/blog/comparing-spreadsheet-versions) explains why comparing row positions would miss the point when someone sorts a file.
+
+## Choose a browser tool
+
+| Task | Working examples and utilities |
+| --- | --- |
+| Compare and match | [CSV diff by ID](https://tools.foviq.com/diff) · [CSV lookup](https://tools.foviq.com/csv-lookup) · [Join row forecast](https://tools.foviq.com/csv-join-checker) · [Reconcile totals by group](https://tools.foviq.com/csv-reconciliation) |
+| Prepare CSV files | [Map columns to a template](https://tools.foviq.com/csv-column-mapper) · [Combine exports](https://tools.foviq.com/combine-csv-files) · [Split by bytes, rows and groups](https://tools.foviq.com/csv-splitter) |
+| Check data quality | [Spreadsheet Health Checker](https://tools.foviq.com/spreadsheet-health-checker) · [Lead CSV Cleaner](https://tools.foviq.com/lead-csv-cleaner) · [HubSpot Import Checker](https://tools.foviq.com/hubspot-import-checker) |
+| Reconcile seller exports | [Etsy payouts](https://tools.foviq.com/etsy-payout-reconciliation) · [Shopify prices](https://tools.foviq.com/shopify-price-checker) · [Shopify inventory](https://tools.foviq.com/shopify-inventory-reconciliation) |
+
+Two more reproducible cases show [why a left join turns four rows into six](https://tools.foviq.com/blog/left-join-duplicate-rows) and [how a missing email changes an import](https://tools.foviq.com/blog/map-csv-import-template). Each walkthrough includes downloadable inputs and an expected result.
+
+## Run locally
+
+Use Node.js 22.12 or later and npm. No Cloudflare login is needed to build the browser workflows.
 
 ```sh
-npm create astro@latest -- --template basics
+git clone https://github.com/tamurtariq/spreadsheet-health-checker.git
+cd spreadsheet-health-checker
+npm ci
+npm test
+npm run build
+node scripts/verify-release.mjs
+npm run dev -- --background
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Use `npm run dev -- status`, `npm run dev -- logs` and `npm run dev -- stop` to manage the development server. To preview the compiled Cloudflare Worker, run `npx wrangler dev --local` after the build. Local authentication testing also requires an initialized local D1 database. Do not connect a fork to the hosted resources. See [contributor setup](CONTRIBUTING.md).
 
-## 🚀 Project Structure
+## How it works
 
-Inside of your Astro project, you'll see the following folders and files:
+- [Import verification](src/lib/importReview.ts) matches by exact key and compares intended updates against observed values.
+- [CSV processing](src/lib/batchCsv.ts) and [lookup and mapping](src/lib/transferCsv.ts) handle quoted cells, output limits, missing fields and formula protection. Larger transformations run in a [worker](src/lib/batch.worker.ts).
+- [Test cases](tests) cover duplicate keys, malformed files, missing updates, preservation of leading zeros and retry limits.
+- [Discovery](src/lib/catalog.ts) connects the homepage, navigation and [JSONL directory](https://tools.foviq.com/tools.jsonl). The site also links to four independent developer projects with their own repositories.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+CSV exports cannot preserve workbook formulas or formatting. Review warnings before importing a file. The hosted service offers free CSV workflows and has plan restrictions for workbook comparisons and advanced lead cleaning. Account and sign-in requests reach the backend separately from the browser file processing.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Contribute
 
-## 🧞 Commands
+Read the [contributing guide](CONTRIBUTING.md), [release notes](CHANGELOG.md) and [security reporting process](SECURITY.md). Reproduce a problem with small fictional inputs. Never include customer spreadsheets, private exports or credentials in a GitHub issue.
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Original code and associated documentation are available under the [MIT License](LICENSE). Third-party packages retain their own licenses.
