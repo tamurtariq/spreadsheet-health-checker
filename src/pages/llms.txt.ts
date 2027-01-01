@@ -24,6 +24,8 @@ export const GET: APIRoute = async ({ site }) => {
     '## Guides',
     guides.map(post => `- [${post.data.title}](${base}/blog/${post.id}): ${post.data.description}`).join('\n'),
     '## Optional',
+    ...projects.filter(p => p.slug === 'pageroost').map(p =>
+      `- [PageRoost ${p.version} developer preview](https://github.com/tamurtariq/pageroost/releases/tag/${p.version}): Ubuntu x86-64 installation, release checksums and KVM test results.`),
     projects.map(p => `- [${p.name} source](https://github.com/tamurtariq/${p.slug}): ${p.language} project on GitHub.`).join('\n'),
   ];
   return new Response(sections.join('\n\n') + '\n', {
