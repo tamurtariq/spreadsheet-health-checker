@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { pageRoost as project, projects } from '../../lib/projects';
 
 const repo = 'https://github.com/tamurtariq/pageroost';
+const adapter = 'https://github.com/tamurtariq/pageroost-mcp';
 const { version } = project;
 const release = `${repo}/releases/tag/${version}`;
 const docs = `${repo}/blob/main/docs`;
@@ -31,15 +32,17 @@ const questions = [
   ['How much disk space do checkpoints need?', 'Use local ext4 under /srv. Allow up to 4 GiB per session for overlapping snapshots. Each concurrent save requires 2,128 MiB and 64 free inodes for admission. A full volume can also prevent wake. Check pageroost stats NAME --json for the deferral reason.'],
   ['Can a session survive a crash?', 'A verified parked checkpoint can reattach on the same Linux boot while its lease is valid. Inspect it with pageroost recover NAME before using pageroost recover NAME --resume. Checkpoint files can contain plaintext memory and code.'],
   ['Can I use WSL2?', 'Yes, with nested virtualization enabled. Inside Ubuntu, check that /dev/kvm exists, systemd is running and pageroost doctor passes. The Windows command prompt cannot run the Linux binary directly.'],
-  ['What happens if I edit the original project?', 'Import makes a one-time copy. Your host files stay separate. Recreate the session to pick up new host edits. Generated files disappear on destroy, and this preview has no export command.'],
+  ['What happens if I edit the original project?', 'Import makes a private copy. Recreate the session to pick up host edits. The v0.1.3 download supports one-way import. Current source builds can export a patch or a selected file before you destroy the session.'],
   ['Can I run untrusted code?', 'Use trusted local projects only. The guest runs Make recipes and your test program. Remove secrets before import. This preview is intended for one developer on one machine.'],
-  ['What are the limits?', 'Import up to 16 MiB and 2,048 entries. Each guest has a 64 MiB writable disk and 2 GiB of configured memory. Commands run for up to ten seconds. The guest has no network interface or interactive shell.'],
+  ['What are the limits?', 'Import up to 16 MiB and 2,048 entries. Each guest has a 64 MiB writable disk and 2 GiB of configured memory. Build and test jobs run for up to ten seconds in v0.1.3 or two minutes in current source builds. The guest has no network interface or interactive shell.'],
 ];
 ---
 <Layout title={`PageRoost ${version} | ${project.title}`}
   description={project.summary} icon="/pageroost/mark.svg" ogImage={social}
   schema={{'@type':'SoftwareSourceCode', name:project.name, codeRepository:repo,
     programmingLanguage:'Rust', version, license:'https://opensource.org/license/mit',
+    mentions:{'@type':'SoftwareSourceCode', name:'PageRoost MCP', codeRepository:adapter,
+      programmingLanguage:'Python', license:'https://opensource.org/license/mit'},
     runtimePlatform:'Linux x86-64 with KVM and systemd', image:social,
     targetProduct:{'@type':'SoftwareApplication', name:project.name, softwareVersion:version,
       downloadUrl:release, operatingSystem:'Ubuntu Linux x86-64', applicationCategory:'DeveloperApplication',
@@ -66,6 +69,7 @@ const questions = [
           <p class="intro">Keep your coding agent’s workspace alive between tool calls.</p>
           <p class="lede">Build and test trusted projects in local Firecracker microVMs. While your AI agent waits for a model response or code review, PageRoost can return memory to the host.</p>
           <div class="actions"><a class="action" href="#install">Install for Ubuntu <span>↓</span></a><a href="#demo">Watch the demo ↓</a></div>
+          <a href="#mcp">Connect Claude Code with MCP ↓</a>
         </div>
         <figure>
           <img src="/pageroost/roost.svg" alt="An orange paper bird perched on the layers of a microVM" width="540" height="450" fetchpriority="high" />
@@ -116,6 +120,22 @@ const questions = [
           </div>
           <div class="shell"><div class="bar"><span>Bash</span><button hidden type="button" data-copy aria-label={`Copy commands for ${name}`}>Copy</button></div><pre><code>{command}</code></pre></div>
         </div>)}
+      </div>
+    </section>
+    <section class="wrap split" id="mcp">
+      <div>
+        <div class="label">Source build / Optional integration</div>
+        <h2>Pick up where Claude Code left off</h2>
+        <p>The standalone PageRoost MCP server runs as your Linux user. It connects Claude Code to one approved project over the local API. Nothing extra runs inside the guest.</p>
+        <p>Use the <a href={`${docs}/m32.md`}>workspace-enabled source build</a>. The {version} installer above predates file editing and export.</p>
+        <a href={adapter}>Get the MIT-licensed MCP adapter ↗</a>
+      </div>
+      <div>
+        <h3>Try a checkpoint and reconnect</h3>
+        <p>In our WSL2 test, Claude Code found two failing Python tests, edited the guest copy and built the project. We closed the client and let the microVM checkpoint.</p>
+        <p>A second client resumed the same session and both tests passed. We applied the exported patch to a clean copy and ran the tests again. The original project stayed unchanged.</p>
+        <p>Use trusted projects and review exports. Your AI client may send tool results to its model provider.</p>
+        <a href={`${adapter}/tree/main/examples/mcp`}>See Linux and Windows with WSL2 configurations ↗</a>
       </div>
     </section>
     <section class="wrap split" id="results">
