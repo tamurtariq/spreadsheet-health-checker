@@ -1,0 +1,20 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import TransferCsv from '../components/TransferCsv';
+---
+<SellerPage kind="mapper" title="Free CSV Column Mapper | Match an Import Template Online"
+  headline="Map CSV columns to an import template"
+  intro="Put fields in the required order, rename columns and set fixed values. Separate incomplete records before you import.">
+  <TransferCsv slot="checker" mode="mapper" client:load />
+  <h2>How do I convert a CSV to a different layout?</h2>
+  <ol>
+    <li>Choose your export and the destination’s CSV template. A single row of column headers is enough. Any example records in the template count towards file limits and stay out of the output.</li>
+    <li>Review exact header matches. For every other field, choose a source column, a fixed value or an intentional blank. A source column can feed multiple fields.</li>
+    <li>Mark mandatory fields as required, then prepare the import. Check which source columns were left out and download the row report alongside the import CSV.</li>
+  </ol>
+  <h2>Where do incomplete records go?</h2>
+  <p>In the example, Email is required, Name becomes Full name and every Stage is set to Lead. Kim has no email, so the import includes Jay and Alex. The report points to source record 2 and names the missing field. Keep the source file to correct the record.</p>
+  <p>Empty and whitespace-only values fail required checks. An entirely blank output record is also excluded. If no records qualify, only the report is available. The tool checks presence and layout. It cannot confirm email validity, field types or acceptance by your destination.</p>
+  <h2>Can I use the output for a CRM import?</h2>
+  <p>Check the destination’s rules for blank values before updating existing records. Formula protection can change a header or value that starts with a formula character. Preview the output and <a href="/hubspot-import-checker">check for potential contact overwrites</a> before importing. For size limits, <a href="/csv-splitter">split the mapped CSV</a>.</p>
+</SellerPage>

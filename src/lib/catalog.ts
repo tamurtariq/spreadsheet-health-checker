@@ -20,15 +20,25 @@ export const batchTools = {
   combine: { path:'/combine-csv-files', name:'Combine CSV Files', description:'Stack CSV files by column name, map renamed fields and preview missing values. Optionally trace each row back to its source file.' },
 };
 
-export const utilities = [
-  ...Object.values(batchTools),
-  ...Object.values(groupTools),
-  ...Object.values(operationTools),
-  ...Object.values(sellerTools),
+export const transferTools = {
+  lookup: { path:'/csv-lookup', name:'CSV Lookup', description:'Match two CSV files by one or two columns. Add values without multiplying rows, and download a report of duplicate keys and missing matches.' },
+  mapper: { path:'/csv-column-mapper', name:'CSV Column Mapper', description:'Map CSV columns to an import template, set fixed values and check required fields. Download the mapped file and a separate row report.' },
+};
+
+const [compare, health, cleaner] = [
   { path: '/diff', name: 'CSV Import Checker', description: 'Compare two CSV exports by ID for free. Optionally check approved updates for missed and unexpected edits. Excel cell and formula comparison requires Pro or Team.' },
   { path: '/spreadsheet-health-checker', name: 'Spreadsheet Health Checker', description: 'Scan Excel or CSV files locally for formula, data and structural issues. Export findings as CSV.' },
   { path: '/lead-csv-cleaner', name: 'Lead CSV Cleaner', description: 'Preview email format and whitespace issues for free. Advanced cleaning and CSV download require Pro or Team.' },
 ];
+
+// The homepage and every navigation menu share this order and membership.
+export const categories = [
+  { id:'office-tools', label:'Compare', title:'Compare and match records', tools:[compare, transferTools.lookup, groupTools.join, groupTools.totals] },
+  { id:'prepare-csv', label:'Prepare CSV', title:'Prepare CSV files for import', tools:[transferTools.mapper, batchTools.combine, batchTools.split] },
+  { id:'data-quality', label:'Data quality', title:'Check data quality', tools:[health, cleaner, operationTools.contacts] },
+  { id:'seller-tools', label:'Sellers', title:'For online sellers', tools:[operationTools.stock, sellerTools.etsy, sellerTools.shopify] },
+];
+export const utilities = categories.flatMap(category=>category.tools);
 
 export function toolCatalog(origin: string) {
   return [

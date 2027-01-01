@@ -1,0 +1,20 @@
+.transfer-buttons, .transfer-fields, .transfer-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.transfer .batch-top .transfer-buttons button:first-child { background: var(--brand-tag-bg); color: var(--brand-tag-text); border-color: transparent; }
+.transfer .batch-grid .batch-choose { margin: 0; }
+.transfer .batch-choose input { cursor: pointer; padding: .4rem; }
+.transfer .pack-link { background: none; border: 0; padding: 0; color: var(--color-info-text); text-decoration: underline; text-underline-offset: .2em; }
+.transfer .transfer-hint { background: var(--brand-tag-bg); color: var(--brand-tag-text); padding: .9rem; border-radius: .6rem; }
+.transfer h3 { font-size: 1rem; margin: 1.3rem 0 .5rem; }
+.transfer-key { margin-top: .9rem; }
+.transfer .transfer-fields .batch-option { padding: .65rem .8rem; border: 1px solid var(--color-border); margin: 0; border-radius: .6rem; }
+.transfer .transfer-fields .batch-option:has(:checked) { background: var(--brand-tag-bg); color: var(--brand-tag-text); }
+.transfer-row { padding: .8rem 0; border-bottom: 1px solid var(--color-border); }
+.transfer-row strong { flex: 0 0 21%; }
+.transfer-row label:first-of-type, .transfer-row input[type=text] { flex: 1 1 10rem; min-width: 0; }
+.transfer .transfer-row select, .transfer .transfer-row input, .transfer .transfer-row label { margin: 0; }
+.transfer-row input[type=text] { cursor: text; }
+@media (max-width: 620px) {
+  .transfer-row strong { flex-basis: 100%; }
+  .transfer-row label:first-of-type { flex-basis: 100%; }
+  .transfer .transfer-buttons button { width: 100%; }
+}

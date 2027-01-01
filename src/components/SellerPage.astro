@@ -2,15 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import ToolsNav from './ToolsNav.astro';
 import SellerCheck from './SellerCheck';
-import { operationTools, sellerTools, groupTools, batchTools } from '../lib/catalog';
+import { operationTools, sellerTools, groupTools, batchTools, transferTools } from '../lib/catalog';
 
-interface Props { kind: keyof typeof sellerTools | keyof typeof operationTools | keyof typeof groupTools | keyof typeof batchTools; title: string; headline: string; intro: string }
+interface Props { kind: keyof typeof sellerTools | keyof typeof operationTools | keyof typeof groupTools | keyof typeof batchTools | keyof typeof transferTools; title: string; headline: string; intro: string }
 const {kind, title, headline, intro} = Astro.props;
-const tool = { ...sellerTools, ...operationTools, ...groupTools, ...batchTools }[kind];
-const batch = kind === 'split' || kind === 'combine';
+const tool = { ...sellerTools, ...operationTools, ...groupTools, ...batchTools, ...transferTools }[kind];
+const transfer = kind === 'lookup' || kind === 'mapper';
+const batch = transfer || kind === 'split' || kind === 'combine';
 const grouped = kind === 'join' || kind === 'totals';
 const seller = kind === 'etsy' || kind === 'shopify';
-const other = batch ? batchTools[kind === 'split' ? 'combine' : 'split']
+const other = transfer ? transferTools[kind === 'mapper' ? 'lookup' : 'mapper']
+  : batch ? batchTools[kind === 'split' ? 'combine' : 'split']
   : grouped ? groupTools[kind === 'join' ? 'totals' : 'join']
   : kind === 'contacts' ? {path:'/lead-csv-cleaner',name:'Lead CSV Cleaner'} : sellerTools[kind === 'shopify' ? 'etsy' : 'shopify'];
 ---

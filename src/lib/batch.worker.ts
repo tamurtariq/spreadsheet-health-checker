@@ -1,7 +1,9 @@
 import { batchOutput, maxInput, parseBatch, type Options, type Sheet } from './batchCsv';
 
+import { transferCsv, type Plan } from './transferCsv';
+
 let sheets: Sheet[] = [];
-self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; options?: Options; clear?: boolean }>) => {
+self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; template?: boolean; plan?: Plan; options?: Options; clear?: boolean }>) => {
   if (data.clear) { sheets = []; return; }
   try {
     if (data.files) {
@@ -14,12 +16,15 @@ self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; options?: Optio
         self.postMessage({ status:'Reading file ' + (sheets.length+1) + ' of ' + files.length });
         try {
           const text = new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
-          sheets.push(parseBatch(file.name,text,budget));
+          sheets.push(parseBatch(file.name,text,budget,data.template && sheets.length === 1));
         } catch (error) {
           throw Error(file.name + ' — ' + (error instanceof TypeError ? 'Save as UTF-8 CSV.' : error instanceof Error ? error.message : 'Could not read CSV.'));
         }
       }
       self.postMessage({ files:sheets.map(({ name,headers,rows })=>({name,headers,count:rows.length})) });
+    } else if (data.plan) {
+      const result = transferCsv(sheets,data.plan,ratio=>self.postMessage({status:'Preparing export · ' + Math.round(ratio*100) + '%'}));
+      self.postMessage({ result });
     } else if (data.options) {
       const result = batchOutput(sheets,data.options,ratio=>self.postMessage({status:'Preparing files · ' + Math.round(ratio*100) + '%'}));
       self.postMessage({ result });

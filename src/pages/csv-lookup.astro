@@ -1,0 +1,21 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import TransferCsv from '../components/TransferCsv';
+---
+<SellerPage kind="lookup" title="CSV Lookup Online | Match Two Files by One or Two Columns"
+  headline="CSV lookup without duplicate rows"
+  intro="Add prices, names or IDs from another CSV. Keep one row per source record and see which lookups need a decision.">
+  <TransferCsv slot="checker" mode="lookup" client:load />
+  <h2>How do I run a VLOOKUP across two CSV files?</h2>
+  <ol>
+    <li>Choose the source file with the rows to keep. Use the lookup file for the values to add.</li>
+    <li>Check the suggested key. It uses the first shared column name. You can pair different names, such as Item ID and SKU.</li>
+    <li>Choose the columns to add. Match rows and check the report before using the CSV. The report lists the number of matches and the first two matching record numbers.</li>
+  </ol>
+  <h2>What if the same SKU has two prices?</h2>
+  <p>In the example, SKU 001 costs 12 in East and 14 in West. Matching by SKU leaves both prices blank. Add Store as the second key on each side to fill the two prices. SKU 003 still has no match. All four source rows remain in their original order.</p>
+  <p>A repeated source key can use the same unique lookup row many times. Multiple lookup rows for the same key always require review, even if their values agree. A matched row can itself contain a blank value. Check the status in the row report to tell the difference.</p>
+  <h2>Which values count as a match?</h2>
+  <p>Keys are case-sensitive text, so 001 differs from 1. A missing key or a space at either end prevents a match. The tool skips lookup records with those problems and shows the count. New columns with conflicting names receive a numbered Lookup prefix.</p>
+  <p>To estimate the size of a join that includes every match, use the <a href="/csv-join-checker">CSV Join Checker</a>. To stack similar exports, <a href="/combine-csv-files">combine CSV files by header</a>.</p>
+</SellerPage>

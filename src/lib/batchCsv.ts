@@ -25,7 +25,7 @@ function validHeaders(headers: string[]) {
   }
 }
 
-export function parseBatch(name: string, csv: string, budget = { cells: 0, rows: 0 }): Sheet {
+export function parseBatch(name: string, csv: string, budget = { cells: 0, rows: 0 }, headerOnlyAllowed = false): Sheet {
   let headers: string[] | undefined;
   const rows: string[][] = [];
   if (csv.includes('\0')) throw Error('Use a UTF-8 CSV with no null characters.');
@@ -45,7 +45,7 @@ export function parseBatch(name: string, csv: string, budget = { cells: 0, rows:
       rows.push(data);
     },
   });
-  if (!headers || !rows.length) throw Error('Include a header and at least one data record.');
+  if (!headers || (!rows.length && !headerOnlyAllowed)) throw Error('Include a header and at least one data record.');
   return { name, headers, rows };
 }
 
@@ -82,6 +82,14 @@ function blockEnds(sheet: Sheet, keys: string[]) {
   return ends;
 }
 
+export function formulaLike(v: string) {
+  return (/^\s*[=+@-]|^[\r\n\t]/.test(v) && !/^-\d+(?:\.\d+)?$/.test(v));
+}
+
+export function quoteCsv(v: string) {
+  return /[",\r\n]|^ | $/.test(v) ? '"' + v.replaceAll('"','""') + '"' : v;
+}
+
 export function batchOutput(files: Sheet[], options: Options, progress = (_n: number) => {}): Output {
   const { split, combine } = options;
   if (!!split === !!combine || (split && files.length !== 1) || (combine && (files.length < 2 || files.length > 20))) {
@@ -90,14 +98,14 @@ export function batchOutput(files: Sheet[], options: Options, progress = (_n: nu
   const records = files.reduce((n,f) => n+f.rows.length,0);
   let protectedCells = 0;
   const preview: string[][] = [];
-  const protect = (v: string) => options.safe && (/^\s*[=+@-]|^[\r\n\t]/.test(v) && !/^-\d+(?:\.\d+)?$/.test(v));
+  const protect = (v: string) => options.safe && formulaLike(v);
   function line(values: string[]) {
     const show = preview.length < 5;
     const sample: string[] = [];
     const encoded = values.map(v => {
       if (protect(v)) { v = "'" + v; protectedCells++; }
       if (show) sample.push(v.length > 120 ? v.slice(0,117)+'…' : v);
-      return /[",\r\n]|^ | $/.test(v) ? '"' + v.replaceAll('"','""') + '"' : v;
+      return quoteCsv(v);
     }).join(',') + '\r\n';
     if (show) preview.push(sample);
     return encoder.encode(encoded);

@@ -1,3 +1,4 @@
+import './transfer.test';
 import './batch.test';
 import './groups.test';
 import './operations.test';

@@ -1,6 +1,7 @@
 ---
 import '../styles/components.css';
-import { sellerTools, operationTools, groupTools, batchTools } from '../lib/catalog';
+import { categories } from '../lib/catalog';
+import { projects } from '../lib/projects';
 
 interface Props {
   /** Accepted for backward compatibility with existing call sites; the nav
@@ -11,51 +12,35 @@ interface Props {
 
 const { logoText = 'FOVIQ Tools' } = Astro.props;
 
-const TOOLS = [
-  { href: '/spreadsheet-health-checker', label: 'Health Checker' },
-  { href: '/diff', label: 'Compare CSV' },
-  { href: batchTools.combine.path, label: 'Combine CSV' },
-  { href: batchTools.split.path, label: 'Split CSV' },
-  { href: groupTools.join.path, label: 'Check joins' },
-  { href: groupTools.totals.path, label: 'Reconcile totals' },
-  { href: '/lead-csv-cleaner', label: 'Lead cleaner' },
-  { href: sellerTools.etsy.path, label: 'Etsy payouts' },
-  { href: sellerTools.shopify.path, label: 'Shopify prices' },
-  { href: operationTools.stock.path, label: 'Stocktake' },
-  { href: operationTools.contacts.path, label: 'HubSpot import' },
-  { href: '/#open-source', label: 'Open source' },
-  { href: '/blog', label: 'Guides' },
-];
+const groups = [...categories, {
+  id:'open-source', label:'Developers', title:'Open-source projects',
+  tools:projects.map(p=>({path:'/open-source/'+p.slug+'/', name:p.name})),
+}];
 
 const normalize = (path: string) => path.replace(/\/$/, '') || '/';
 const currentPath = normalize(Astro.url.pathname);
 ---
 
-<nav class="nav-bar">
+<nav class="nav-bar" aria-label="Main">
   <a href="/" class="logo">
     <img src="/favicon.svg" alt="" width="26" height="26" />
     <span>{logoText}</span>
   </a>
-  <div class="quick-links">
-    {TOOLS.filter(t=>['/diff',batchTools.combine.path,batchTools.split.path,'/#open-source','/blog'].includes(t.href)).map(t=>
-      <a class:list={['tools-link',{active:currentPath===t.href}]} href={t.href} aria-current={currentPath===t.href ? 'page' : undefined}>{t.label}</a>
-    )}
-  </div>
-  <button type="button" id="tools-menu" aria-controls="tool-links" aria-expanded="false" hidden>
-    Tools <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
-  </button>
-  <div class="tools-links" id="tool-links">
-    {TOOLS.map(tool => (
-      <a
-        href={tool.href}
-        aria-current={normalize(tool.href) === currentPath ? 'page' : undefined}
-        class:list={['tools-link', { active: normalize(tool.href) === currentPath ||
-          (tool.href === '/blog' && currentPath.startsWith('/blog/')) ||
-          (tool.href === '/#open-source' && currentPath.startsWith('/open-source/')) }]}
-      >
-        {tool.label}
-      </a>
+  <div class="categories">
+    {groups.map(group=>(
+      <details name="category" class:list={['category',{current:group.tools.some(t=>normalize(t.path)===currentPath)}]}>
+        <summary>{group.label}
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </summary>
+        <div class="category-panel">
+          <a class="category-index" href={'/#'+group.id}>{group.title} <span aria-hidden="true">→</span></a>
+          {group.tools.map(tool=>(
+            <a href={tool.path} aria-current={normalize(tool.path)===currentPath ? 'page' : undefined}>{tool.name}</a>
+          ))}
+        </div>
+      </details>
     ))}
+    <a class:list={['guides',{current:currentPath==='/blog' || currentPath.startsWith('/blog/')}]} href="/blog">Guides</a>
   </div>
   <div class="nav-right">
     <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
@@ -74,24 +59,22 @@ const currentPath = normalize(Astro.url.pathname);
 </nav>
 
 <script>
-  const menu = document.querySelector<HTMLButtonElement>('#tools-menu');
-  if (menu) {
-    menu.hidden = false;
-    const setExpanded = (value: boolean) => menu.setAttribute('aria-expanded', String(value));
-    menu.addEventListener('click', () => setExpanded(menu.getAttribute('aria-expanded') !== 'true'));
-    const panel = document.getElementById('tool-links');
-    for (const event of ['click', 'focusin']) {
-      document.addEventListener(event, e => {
-        if (e.target instanceof Node && !menu.contains(e.target) && !panel?.contains(e.target)) setExpanded(false);
-      });
+  const groups = document.querySelectorAll<HTMLDetailsElement>('.categories details');
+  function closeOtherGroups(event: Event) {
+    for (const group of groups) {
+      if (group.open && event.target instanceof Node && !group.contains(event.target)) group.open = false;
     }
-    panel?.addEventListener('click', () => setExpanded(false));
-    menu.closest('nav')?.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-        setExpanded(false);
-        menu.focus();
+  }
+  document.addEventListener('click', closeOtherGroups);
+  document.addEventListener('focusin', closeOtherGroups);
+  for (const group of groups) {
+    group.addEventListener('keydown', event=>{
+      if (event.key === 'Escape' && group.open) {
+        group.open = false;
+        group.querySelector('summary')?.focus();
       }
     });
+    group.querySelector('.category-panel')?.addEventListener('click',()=>{ group.open = false; });
   }
   const THEME_KEY = 'foviq-theme';
 
@@ -164,7 +147,6 @@ const currentPath = normalize(Astro.url.pathname);
 </script>
 
 <style>
-  #tools-menu { display: none; }
   .nav-bar {
     position: sticky;
     top: 0;
@@ -211,41 +193,6 @@ const currentPath = normalize(Astro.url.pathname);
     gap: 0.625rem;
   }
 
-  .tools-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem .8rem;
-    justify-content: center;
-  }
-
-  .tools-link {
-    position: relative;
-    color: var(--color-text-secondary);
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-decoration: none;
-    padding: 0.25rem 0;
-    transition: color var(--transition-base);
-  }
-
-  .tools-link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--brand-500);
-    border-radius: var(--radius-full);
-    transform: scaleX(0);
-    transition: transform var(--transition-base);
-  }
-
-  .tools-link:hover { color: var(--color-text); }
-  .tools-link:hover::after { transform: scaleX(0.6); }
-  .tools-link.active { color: var(--color-text); font-weight: 600; }
-  .tools-link.active::after { transform: scaleX(1); }
-
   .theme-toggle {
     display: inline-flex;
     align-items: center;
@@ -284,36 +231,46 @@ const currentPath = normalize(Astro.url.pathname);
   .user-menu { display: flex; align-items: center; gap: 0.875rem; }
   .user-email { color: var(--color-text-muted); font-size: 0.8125rem; }
 
-  .quick-links { display: flex; gap: clamp(.75rem,2vw,2rem); align-items: center; margin-left: auto; }
-  .nav-bar { flex-wrap: wrap; }
-  .tools-links { order: 3; flex-basis: 100%; }
-  #tools-menu:not([hidden]) {
-    display: inline-flex; align-items: center; gap: .25rem; cursor: pointer; font-size: .9rem;
-    color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--radius-md);
-    background: var(--color-surface); padding: .4rem .6rem; min-height: var(--control-h-sm);
+  .nav-bar { flex-wrap: wrap; gap: .75rem; }
+  .categories { display: flex; gap: clamp(.2rem,.7vw,.9rem); align-items: center; margin-left: auto; }
+  .category { position: relative; }
+  .category summary, .guides {
+    display: flex; align-items: center; justify-content: center; gap: .35rem; cursor: pointer;
+    font-size: .89rem; font-weight: 550; min-height: 40px; padding: 0 .55rem;
+    color: var(--color-text-secondary); border-radius: .5rem; list-style: none; text-decoration: none;
   }
-  #tools-menu[aria-expanded="true"] svg { transform: rotate(180deg); }
-  #tools-menu:not([hidden])[aria-expanded="false"] + .tools-links { display: none; }
-  @media (min-width: 769px) {
-    #tools-menu[aria-expanded="true"] + .tools-links {
-      position: absolute; right: 2rem; top: 100%; width: min(42rem, 95vw);
-      display: grid; grid-template-columns: repeat(3,1fr); gap: .3rem 1.3rem;
-      border: 1px solid var(--color-border); background: var(--color-surface); padding: 1rem 1.5rem;
-      border-radius: 1rem; box-shadow: 0 15px 30px #0a23461c; max-height: 70vh; overflow: auto;
-    }
-    .tools-links .tools-link { padding: .6rem 0; }
+  summary::-webkit-details-marker { display: none; }
+  .category[open] summary, .categories summary:hover, .categories .current summary,
+  .categories a:hover, .categories .current, .categories [aria-current=page] {
+    background: var(--brand-tag-bg); color: var(--brand-tag-text);
   }
-  @media (max-width: 990px) {
-    .quick-links { display: none; }
+  .category[open] svg { transform: rotate(180deg); }
+  .category-panel {
+    position: absolute; z-index: 5; top: calc(100% + .45rem); left: 0; width: 18rem; max-height: 65vh; overflow: auto;
+    padding: .5rem; background: var(--color-surface); border: 1px solid var(--color-border);
+    border-radius: .9rem; box-shadow: 0 12px 28px #0a234621;
   }
-
-  @media (max-width: 768px) {
-    .nav-bar { position: static; padding: .75rem 1rem; gap: .5rem; }
-    .nav-right { justify-content: center; }
-    .tools-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; padding: .5rem 0; }
-    .tools-link { min-height: 44px; border-top: 1px solid var(--color-border); }
+  .category:nth-last-of-type(-n+2) .category-panel { left: auto; right: 0; }
+  .category-panel a {
+    display: flex; gap: .5rem; justify-content: space-between; align-items: center; padding: .7rem .8rem;
+    color: var(--color-text); font-size: .91rem; font-weight: 500; text-decoration: none;
+    min-height: 44px; border-radius: .55rem;
+  }
+  .category-panel .category-index { color: var(--color-info-text); font-size: .84rem; font-weight: 650; }
+  .category-index span { font-size: 1.1rem; }
+  .nav-auth :global(.user-menu) { display: flex; gap: .4rem; align-items: center; }
+  .nav-auth :global(.user-email) { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .82rem; }
+  @media (max-width: 1320px) { .nav-auth :global(.user-email) { display: none; } }
+  @media (max-width: 1130px) {
+    .nav-bar { padding: .7rem 1rem; gap: .45rem; }
+    .categories { order: 3; flex: 1 0 100%; justify-content: space-between; }
+  }
+  @media (max-width: 710px) {
+    .nav-bar { position: relative; padding: .65rem .75rem .45rem; }
     .nav-right { gap: .4rem; }
-    .nav-auth :global(.user-email) { display: none; }
-    .nav-auth :global(.user-menu) { display: flex; gap: .25rem; }
+    .categories { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); position: relative; gap: .15rem; }
+    .category { position: static; }
+    .category summary, .guides { font-size: clamp(.72rem,3.45vw,.86rem); padding: 0; gap: .2rem; min-height: 42px; }
+    .category-panel { width: 100%; top: calc(100% + .35rem); max-height: min(60vh,22rem); }
   }
 </style>
