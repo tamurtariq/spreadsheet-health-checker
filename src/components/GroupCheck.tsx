@@ -96,7 +96,8 @@ export default function GroupCheck({ mode }: { mode: Mode }) {
     {error && <p role="alert">{error}</p>}
     {result && <Results report={result.report} filename={(demo ? 'example-' : '') + mode} demo={demo}>
       <dl>{result.summary.map(([name,value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
-      {result.baseline && <p>With the first key alone, the left join would produce <b>{result.baseline.output} rows</b> and leave <b>{result.baseline.unmatched}</b> left rows unmatched.</p>}
+      {result.baseline && <p>With the first key alone, the left join would produce <b>{result.baseline.output} {result.baseline.output === 1 ? 'row' : 'rows'}</b> and
+        leave <b>{result.baseline.unmatched}</b> left {result.baseline.unmatched === 1 ? 'row' : 'rows'} unmatched.</p>}
       <p className="seller-hint">{totals
         ? 'Net change is right minus left. A missing group has no net change value.'
         : 'Each result represents a distinct key. Multiple left records can safely share one right record.'}
