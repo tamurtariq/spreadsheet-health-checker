@@ -1,3 +1,4 @@
+import './groups.test';
 import './operations.test';
 import './seller.test';
 import assert from 'node:assert/strict';

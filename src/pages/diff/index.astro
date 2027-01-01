@@ -20,6 +20,7 @@ import ToolsNav from '../../components/ToolsNav.astro';
     <p class="limits">Files stay in this tab. Use comma-separated UTF-8 files up to 5 MiB, 20,000 records, 100 columns and 250,000 cells each.</p>
     <section>
       <h2>How do I check whether an import worked?</h2>
+      <p><a href="/examples/csv-import-review.zip" download>Download the example pack (ZIP)</a> with before, after, approved changes and the expected report.</p>
       <ol>
         <li>Export the same records and columns before and after the import. Choose a unique key such as Record ID. Blank, padded or repeated keys stop the check.</li>
         <li>For an update to existing records, add a third CSV with the key and just the fields you approved. A blank target means you expect an empty value. Omit a column to check that it stayed unchanged.</li>
@@ -28,6 +29,7 @@ import ToolsNav from '../../components/ToolsNav.astro';
       <p><b>Example.</b> Record 002 should move from East to North. The export still says East and Sam has become Samuel. The report flags a missed region update and an unexpected name change. It cannot identify who made an edit.</p>
       <p>Added and removed IDs always need review. An approved ID missing from the original is marked unknown. Compare only the columns you care about, and exclude automatic timestamps.</p>
     </section>
+    <p>Do IDs repeat? <a href="/csv-join-checker">Check whether a join will multiply rows</a> or <a href="/csv-reconciliation">compare totals by group</a>.</p>
     <details>
       <summary>Compare Excel cells and formulas · Pro and Team</summary>
       <DiffChecker client:visible />

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ToolfoundVerification from '../components/ToolfoundVerification.astro';
 import ToolsNav from '../components/ToolsNav.astro';
-import { sellerTools, operationTools } from '../lib/catalog';
+import { sellerTools, operationTools, groupTools } from '../lib/catalog';
 import { projects } from '../lib/projects';
 import { getCollection } from 'astro:content';
 import '../styles/components.css';
@@ -13,6 +13,8 @@ const SELLER_TOOLS = [
   { ...sellerTools.shopify, icon: 'M3 3h9l9 9-9 9-9-9zM8 8h.1' },
 ];
 const TOOLS = [
+  { ...groupTools.join, href: groupTools.join.path, tag: 'Free', icon: 'M3 4h6v6H3zM3 14h6v6H3zM15 9h6v6h-6zM9 7l6 5-6 5' },
+  { ...groupTools.totals, href: groupTools.totals.path, tag: 'Free', icon: 'M3 5h7M3 10h7M3 15h7M3 20h7M21 5h-7l5 7-5 7h7' },
   {
     href: operationTools.contacts.path,
     name: operationTools.contacts.name,
@@ -63,7 +65,7 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
     <header class="hero">
       <p class="eyebrow">FOVIQ Tools</p>
       <h1>Check what changed in your spreadsheet</h1>
-      <p class="tagline">Preview contact updates, reconcile stock counts or compare exports by ID. Your files stay in your browser.</p>
+      <p class="tagline">Check a merge, reconcile totals or compare exports by ID. Your files stay in your browser.</p>
       <div class="hero-cta">
         <a href="/diff" class="btn btn-primary btn-lg">
           Compare CSV files

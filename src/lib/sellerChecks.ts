@@ -1,4 +1,5 @@
-import Papa from 'papaparse';
+import type { Report } from './csvReport';
+export { exportReport, isIssue, type Report } from './csvReport';
 import { readTable } from './importReview';
 
 export type Kind = 'etsy' | 'shopify';
@@ -10,7 +11,6 @@ export type Source = {
   currency: string;
   dateFormat: 'ISO' | 'MDY' | 'DMY';
 };
-export type Report = { headers: string[]; rows: string[][] };
 export const currencies = ['USD', 'GBP', 'EUR', 'CAD', 'AUD', 'NZD', 'INR', 'SGD', 'HKD', 'PKR', 'ZAR', 'PLN', 'SEK', 'DKK', 'NOK', 'CHF', 'MXN', 'BRL', 'TRY'];
 export const examples = {
   etsy: [
@@ -173,13 +173,4 @@ export function prices(list: Source, shops: Source[], unit: string): Report {
     }
   }
   return { headers: ['Result', 'Source', 'SKU', 'Handle', 'Variant ID', 'Store price', 'Target', 'Difference', 'Currency', 'List row'], rows };
-}
-
-export const isIssue = (row: string[]) => row[0] !== 'Matched' && row[0] !== 'Image row' && row[0] !== 'Fill blank';
-export function exportReport(report: Report) {
-  // Negative differences are computed by this tool. Keep them numeric for totals.
-  const delta = report.headers.findIndex(h => h === 'Difference' || h === 'Variance');
-  const rows = report.rows.map(row => row.map((cell, i) =>
-    i === delta && /^-\d+(?:\.\d{2})?$/.test(cell) ? Number(cell) : cell));
-  return Papa.unparse([report.headers, ...rows], { escapeFormulae: /^\s*[=+@-]|^[\t\r\n]/ });
 }

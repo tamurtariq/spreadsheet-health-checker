@@ -10,7 +10,13 @@ export const operationTools = {
   stock: { path: '/shopify-inventory-reconciliation', name: 'Shopify Inventory Reconciliation', description: 'Compare physical counts with Shopify inventory by SKU and location. Flag shortages, missed counts and stock changes since the original export.' },
 };
 
+export const groupTools = {
+  join: { path: '/csv-join-checker', name: 'CSV Join Checker', description: 'Preview left join row counts before merging CSV files. Find duplicate matches and missing keys, then test whether a second key prevents extra rows.' },
+  totals: { path: '/csv-reconciliation', name: 'CSV Reconciliation by Group', description: 'Compare totals by order, SKU or another shared key across two CSV files. Find split shipments, missing groups and differences hidden by equal totals.' },
+};
+
 export const utilities = [
+  ...Object.values(groupTools),
   ...Object.values(operationTools),
   ...Object.values(sellerTools),
   { path: '/diff', name: 'CSV Import Checker', description: 'Compare two CSV exports by ID for free. Optionally check approved updates for missed and unexpected edits. Excel cell and formula comparison requires Pro or Team.' },

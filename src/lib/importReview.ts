@@ -7,12 +7,17 @@ export const sample = [
 ];
 
 export function readTable(text: string) {
+  return parseTable(text, false);
+}
+
+export function parseTable(text: string, allowSingleColumn: boolean) {
   const { data, errors } = Papa.parse<string[]>(text, {
     delimiter: ',', skipEmptyLines: true, preview: 20002,
   });
   if (errors.length || text.includes('\0')) throw Error('Use a valid UTF-8 CSV with balanced quotes.');
   const columns = data.shift()?.map(s => s.trim()) ?? [];
-  if (columns.length < 2 || columns.some(c => !c) || new Set(columns).size !== columns.length) {
+  if (columns.length < (allowSingleColumn ? 1 : 2) || columns.some(c => !c) || new Set(columns).size !== columns.length) {
+    if (allowSingleColumn) throw Error('Include unique, nonblank column names.');
     throw Error('Include a header row with at least two unique, nonblank column names.');
   }
   if (data.length > 20000 || columns.length > 100 || data.length * columns.length > 250000) {

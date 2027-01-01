@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { commonFields, contactCheck, fixtures, input, properties, stockCheck, type Field, type Input, type Workflow } from '../lib/operations';
 import type { Report } from '../lib/sellerChecks';
-import { download, Results } from './SellerCheck';
+import { Column, download, Results } from './CsvReview';
 import '../styles/operations.css';
 
 const names = {
@@ -12,17 +12,6 @@ const hints = {
   contacts: ['Current contacts with Record ID or email', 'New values and the same identifier'],
   stock: ['On hand when counting started', 'One total per SKU and location', 'Optional · check for later changes'],
 };
-
-function Column({label, columns, value, change, optional = false}: {
-  label: string; columns: string[]; value: string; change: (s: string) => void; optional?: boolean;
-}) {
-  return <label>{label}
-    <select value={value} onChange={e => change(e.target.value)}>
-      <option value="">{optional ? 'Ignore' : 'Select column'}</option>
-      {columns.map(c => <option key={c}>{c}</option>)}
-    </select>
-  </label>;
-}
 
 export default function OperationsCheck({kind}: {kind: Workflow}) {
   const crm = kind === 'contacts';

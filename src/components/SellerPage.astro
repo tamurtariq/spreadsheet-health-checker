@@ -2,13 +2,15 @@
 import Layout from '../layouts/Layout.astro';
 import ToolsNav from './ToolsNav.astro';
 import SellerCheck from './SellerCheck';
-import { operationTools, sellerTools } from '../lib/catalog';
+import { operationTools, sellerTools, groupTools } from '../lib/catalog';
 
-interface Props { kind: keyof typeof sellerTools | keyof typeof operationTools; title: string; headline: string; intro: string }
+interface Props { kind: keyof typeof sellerTools | keyof typeof operationTools | keyof typeof groupTools; title: string; headline: string; intro: string }
 const {kind, title, headline, intro} = Astro.props;
-const tool = { ...sellerTools, ...operationTools }[kind];
+const tool = { ...sellerTools, ...operationTools, ...groupTools }[kind];
+const grouped = kind === 'join' || kind === 'totals';
 const seller = kind === 'etsy' || kind === 'shopify';
-const other = kind === 'contacts' ? {path:'/lead-csv-cleaner',name:'Lead CSV Cleaner'} : sellerTools[kind === 'shopify' ? 'etsy' : 'shopify'];
+const other = grouped ? groupTools[kind === 'join' ? 'totals' : 'join']
+  : kind === 'contacts' ? {path:'/lead-csv-cleaner',name:'Lead CSV Cleaner'} : sellerTools[kind === 'shopify' ? 'etsy' : 'shopify'];
 ---
 <Layout title={title} description={tool.description} schema={{
   '@type': 'WebApplication', name: tool.name, applicationCategory: 'BusinessApplication',
@@ -18,7 +20,7 @@ const other = kind === 'contacts' ? {path:'/lead-csv-cleaner',name:'Lead CSV Cle
   <ToolsNav />
   <main id="main-content">
     <header>
-      <strong>{kind === 'contacts' ? 'Free CRM tools' : 'Free seller tools'} <span> / </span> {tool.name}</strong>
+      <strong>{grouped ? 'Free spreadsheet tools' : kind === 'contacts' ? 'Free CRM tools' : 'Free seller tools'} <span> / </span> {tool.name}</strong>
       <h1>{headline}</h1>
       <p>{intro}</p>
       <div class="privacy">

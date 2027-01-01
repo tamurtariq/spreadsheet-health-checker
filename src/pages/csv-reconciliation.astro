@@ -1,0 +1,21 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import GroupCheck from '../components/GroupCheck';
+---
+<SellerPage kind="totals" title="Free CSV Reconciliation Tool | Compare Totals by Group"
+  headline="Compare totals across two CSV files"
+  intro="Reconcile orders against split shipments or compare summary rows with line items. Find missing groups and see which differences cancel each other out.">
+  <GroupCheck slot="checker" mode="totals" client:load />
+  <h2>How can two files balance and still be wrong?</h2>
+  <p>The sample files both total 11 units. Order 001 totals five on each side, yet Red is short by one and Blue is over by one. The second key reveals both differences. Order 002 matches because its two shipments together cover all four units.</p>
+  <ol>
+    <li>Choose the expected file on the left and the actual file on the right. Select a shared key such as order number and a numeric column in each.</li>
+    <li>Add a second key such as SKU to see individual items within each order. The report flags exceptions hidden by matching first-key totals.</li>
+    <li>Check the source record numbers for each mismatch. A positive change means the right side has more. A missing group stays separate from a group with a zero total.</li>
+  </ol>
+  <h2>Can one row match several rows?</h2>
+  <p>Yes. The tool sums each side independently for every exact key before comparing. Repeated lines all contribute, including accidental copies. Equal totals alone cannot prove each line is correct. To investigate duplicate matches before merging, <a href="/csv-join-checker">check the join by key</a>.</p>
+  <h2>What values can I compare?</h2>
+  <p>Use the same unit throughout both files. Use plain numbers such as 12.50 or -0.125 with up to 24 whole digits and six decimal places. Blank values, currency symbols and thousands separators stop the comparison. The tool uses exact decimal arithmetic. Import long numbers as text in spreadsheet software to keep all digits.</p>
+  <p>Keys are case-sensitive and preserve leading zeros. Blank or padded keys stop the check. To reproduce the sums in Excel, <a href="https://learn.microsoft.com/en-us/power-query/group-by">group rows in Power Query</a> by the same columns and sum the selected values separately.</p>
+</SellerPage>
