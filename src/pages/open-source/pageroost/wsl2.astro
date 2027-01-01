@@ -1,0 +1,63 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+const docs = 'https://github.com/tamurtariq/pageroost/blob/main/docs';
+const title = 'Run PageRoost on WSL2 with KVM | Ubuntu troubleshooting';
+const description = 'Check KVM and systemd, fix a missing PageRoost command, run a Firecracker guest and diagnose a busy VM slot on Ubuntu under WSL2.';
+const checks = `uname -m
+ls -l /dev/kvm
+ps -p 1 -o comm=
+stat -fc %T /sys/fs/cgroup
+df -hT /srv
+df -i /srv`;
+const doctor = `export PATH="$HOME/.local/bin:$PATH"
+pageroost --version
+pageroost doctor --json`;
+---
+<Layout title={title} description={description} icon="/pageroost/mark.svg" ogImage="/pageroost/share-v020.png" article
+  schema={{'@type':'TechArticle',headline:title,description,url:new URL(Astro.url.pathname, Astro.site).href}}>
+  <main id="main-content">
+    <nav><a href="/open-source/pageroost/">PageRoost</a> / Developer guides</nav>
+    <p class="tag">v0.2.0 developer preview</p>
+    <h1>Run a Firecracker microVM on WSL2</h1>
+    <p>Before connecting an AI coding agent, prove that Ubuntu can start a guest and run a test. These checks trace a failure from the Windows host to a single PageRoost session.</p>
+    <div class="links"><a href="#hosts">Tested hosts</a><a href="#doctor">Read doctor</a><a href="#slot">Busy slot</a></div>
+    <h2 id="hosts">What worked on our test machine?</h2>
+    <p>We installed the public archive under fresh Linux accounts in two existing x86-64 distros on one WSL2 host. Both used nested KVM, kernel 6.18.33.2-microsoft-standard-WSL2 and local ext4.</p>
+    <div class="hosts">
+      <section><h3>Ubuntu 24.04.5</h3><p>systemd 255</p><strong>C, C++, Python and shell passed</strong></section>
+      <section><h3>Ubuntu 26.04.1</h3><p>systemd 259</p><strong>C, C++, Python and shell passed</strong></section>
+    </div>
+    <p>Both distros hit a transient service error on rapid reuse. All four agent examples passed after we waited between sessions. See the <a href={`${docs}/wiki/Host-requirements.md`}>compatibility matrix and limits</a>.</p>
+    <h2>1. Select the Ubuntu distro</h2>
+    <p>In PowerShell, run <code>wsl.exe -l -v</code>. Choose a version 2 distro. Open it with <code>wsl.exe -d Ubuntu</code>, replacing Ubuntu with its registered name. Run the remaining commands inside Linux.</p>
+    <pre><code>{checks}</code></pre>
+    <p>Look for x86_64, a KVM device, systemd and cgroup2fs. Missing /dev/kvm? Check <a href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config">nested virtualization</a>. If PID 1 differs, follow the <a href="https://learn.microsoft.com/en-us/windows/wsl/systemd">WSL systemd guide</a>. Export work before restarting WSL. Checkpoints require the same Linux boot.</p>
+    <h2 id="doctor">2. Read the doctor result</h2>
+    <p>Use the <a href="/open-source/pageroost/#install">v0.2.0 installer</a> as your regular sudo-enabled user. We reproduced <code>pageroost: command not found</code> in a fresh shell. Restoring the launcher directory to PATH fixed it.</p>
+    <pre><code>{doctor}</code></pre>
+    <dl>
+      <dt>KVM API 12</dt><dd>Doctor created and closed an empty VM. You still need to test the guest.</dd>
+      <dt>Background services supported</dt><dd>systemd can manage the session.</dd>
+      <dt>8 of 8 available</dt><dd>All slots were free at the time of this check.</dd>
+      <dt>Verified guest and VMM</dt><dd>The runtime image and Firecracker passed verification.</dd>
+    </dl>
+    <p>Run the <a href={`${docs}/install.md#first-build`}>first C build</a> and look for <code>PASS vector length</code>. Use trusted projects only. Each guest works on a private copy.</p>
+    <h2 id="slot">3. A unit was already loaded</h2>
+    <p>If a new session fails immediately after destroy, check the unit named in the error. The session list can clear before systemd releases the name.</p>
+    <pre><code>{`pageroost list --json
+systemctl show pageroost-m1.service -p LoadState -p ActiveState`}</code></pre>
+    <p>For a finished demo with no remaining session, wait for <code>not-found</code> and <code>inactive</code> before retrying once. If the session still exists, inspect it first. Avoid deleting unit files or replaying edits.</p>
+    <p>For checkpoints, allow 2,128 MiB and 64 free inodes per concurrent save under /srv. Budget up to 4 GiB per session for overlapping snapshots.</p>
+    <div class="links"><a href={`${docs}/wiki/Claude-Code-and-MCP.md`}>Try Claude Code</a><a href={`${docs}/wiki/WSL2-troubleshooting.md`}>Full diagnostics</a><a href="https://github.com/tamurtariq/pageroost/issues/1">Report a result</a></div>
+  </main>
+</Layout>
+<style>
+  main{max-width:52rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 5rem;line-height:1.7;overflow-wrap:anywhere;color:var(--color-text)}
+  nav,.tag{font-weight:600} .tag{margin-top:3rem;color:var(--color-text-secondary)}
+  h1,h2,h3{line-height:1.14;letter-spacing:-.03em} h1{font-size:clamp(2.4rem,6vw,4rem);margin:.6rem 0 1rem}
+  h2{font-size:1.8rem;margin:2.8rem 0 1rem} p,dd{margin:.8rem 0 1rem}
+  .hosts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+  section,dl{padding:1.25rem;border-radius:1rem;background:var(--color-surface);border:1px solid var(--color-border)}
+  dt{font-weight:700} dd:last-child{margin-bottom:0} pre{padding:1rem;background:#101d30;color:#e7f4ff;border-radius:.8rem;overflow:auto;font-size:.91rem}
+  .links{display:flex;gap:.7rem 1.4rem;flex-wrap:wrap;margin:1.6rem 0} a{text-decoration:underline;text-underline-offset:3px}
+</style>

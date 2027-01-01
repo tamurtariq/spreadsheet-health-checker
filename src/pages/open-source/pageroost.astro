@@ -124,6 +124,7 @@ const questions = [
       <h2>Install PageRoost on Ubuntu</h2>
       <p class="summary">Use x86-64 Ubuntu 24.04 or 26.04 with KVM, systemd, cgroup v2, curl and sudo. Setup needs internet access and includes a prebuilt kernel. Add $HOME/.local/bin to PATH in each new terminal. Finish any older sessions and stop API servers before upgrading.</p>
       <div class="guides">
+        <a href="/open-source/pageroost/wsl2/">WSL2 troubleshooting and tested hosts</a>
         <a href={`${docs}/README.md`}>Developer handbook</a>
         <a href={`${repo}/blob/${version}/docs/install.md#first-build`}>{version} first build</a>
         <a href={adapter}>Standalone MCP server</a>
@@ -148,7 +149,7 @@ const questions = [
         <div class="label">Optional integration</div>
         <h2>Pick up where Claude Code left off</h2>
         <p>The standalone PageRoost Model Context Protocol (MCP) server runs as your Linux user. It connects Claude Code to one approved project over the local API. Nothing extra runs inside the guest.</p>
-        <p>The {version} installer includes <a href={`${docs}/m32.md`}>workspace editing and export</a>. Follow the <a href={`${docs}/m33.md`}>adapter setup guide</a> to connect an agent.</p>
+        <p>The {version} installer includes <a href={`${docs}/m32.md`}>workspace editing and export</a>. Follow the <a href={`${docs}/wiki/Claude-Code-and-MCP.md`}>Claude Code walkthrough</a> to connect an agent.</p>
         <a href={adapter}>Get the MIT-licensed MCP adapter ↗</a>
         <p>One orchestrator can share a process across sessions for the same trusted project and export permissions. In a <a href={`${docs}/m36.md`}>four-session WSL2 study</a>, one shared process used about 33 MiB less anonymous host-helper memory than four separate processes. Restore times varied between runs.</p>
       </div>

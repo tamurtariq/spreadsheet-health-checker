@@ -25,6 +25,8 @@ export const GET: APIRoute = async ({ site }) => {
     guides.map(post => `- [${post.data.title}](${base}/blog/${post.id}): ${post.data.description}`).join('\n'),
     '## Optional',
     `- [Tool catalog](${base}/tools.jsonl): One public tool per JSON line.`,
+    '- [PageRoost on WSL2](https://tools.foviq.com/open-source/pageroost/wsl2/) covers Ubuntu host checks, KVM, systemd and troubleshooting transient unit reuse.',
+    '- [Claude Code with PageRoost](https://github.com/tamurtariq/pageroost/blob/main/docs/wiki/Claude-Code-and-MCP.md) demonstrates checkpoint, reconnect and patch export.',
     '- [PageRoost developer handbook](https://github.com/tamurtariq/pageroost/blob/main/docs/README.md) covers agent sessions, runtime profiles and recovery.',
     '- [PageRoost first build](https://github.com/tamurtariq/pageroost/blob/v0.2.0/docs/install.md#first-build) walks through the bundled vector test on Ubuntu with KVM.',
     '- [PageRoost MCP](https://github.com/tamurtariq/pageroost-mcp): Standalone MIT adapter for Claude Code on Linux or WSL2. PageRoost v0.2.0 includes workspace editing and patch or artifact export.',

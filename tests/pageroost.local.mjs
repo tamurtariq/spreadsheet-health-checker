@@ -70,3 +70,13 @@ assert.ok((await read('/')).includes(project.description));
 assert.equal(llms.split(`[PageRoost](${canonical})`).length, 2);
 assert.doesNotMatch(llms, /foviq\.com\/(?:login|api|dashboard|auth|email-prefs)/);
 console.log('Verified PageRoost metadata, installer, image, four inbound links, sitemap and llms.txt.');
+
+const wslPath = route + 'wsl2/';
+const wsl = await read(wslPath);
+assert.ok(html.includes('href="' + wslPath + '"'));
+assert.ok(wsl.includes('rel="canonical" href="' + canonical + 'wsl2/"'));
+assert.equal(sitemap.split('<loc>' + canonical + 'wsl2/</loc>').length, 2);
+assert.ok(llms.includes(canonical + 'wsl2/'));
+for (const token of ['Ubuntu 24.04.5','Ubuntu 26.04.1','KVM API 12','LoadState','Claude-Code-and-MCP.md','PASS vector length']) assert.ok(wsl.includes(token),token);
+assert.equal(wsl.split('<h1').length,2);
+console.log('Verified WSL2 guide and host matrix links.');
