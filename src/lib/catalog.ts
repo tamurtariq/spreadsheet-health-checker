@@ -1,6 +1,12 @@
 import { projects } from './projects';
 
+export const sellerTools = {
+  etsy: { path: '/etsy-payout-reconciliation', name: 'Etsy Payout Reconciliation', description: 'Match Etsy Payments deposits to bank credits by amount and date. Find unsettled payouts, repeated amounts and unmatched credits across two months.' },
+  shopify: { path: '/shopify-price-checker', name: 'Shopify Price Checker', description: 'Compare supplier target prices with up to three Shopify product exports by SKU. Download price differences, missing SKUs and duplicates.' },
+};
+
 export const utilities = [
+  ...Object.values(sellerTools),
   { path: '/diff', name: 'CSV Import Checker', description: 'Compare two CSV exports by ID for free. Optionally check approved updates for missed and unexpected edits. Excel cell and formula comparison requires Pro or Team.' },
   { path: '/spreadsheet-health-checker', name: 'Spreadsheet Health Checker', description: 'Scan Excel or CSV files locally for formula, data and structural issues. Export findings as CSV.' },
   { path: '/lead-csv-cleaner', name: 'Lead CSV Cleaner', description: 'Preview email format and whitespace issues for free. Advanced cleaning and CSV download require Pro or Team.' },

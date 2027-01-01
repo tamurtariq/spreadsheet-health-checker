@@ -90,6 +90,9 @@ export default function ImportReview() {
         ? <button disabled={busy} onClick={() => reset(false)}>Clear files</button>
         : <button disabled={busy} onClick={() => reset(true)}>Try an example</button>}
     </div>
+    {demo && <p>Download the example files · {files.map((name,i) =>
+      <a key={name} download={name + '.csv'} href={'data:text/csv;charset=utf-8,' + encodeURIComponent(sample[i])}> {name} </a>
+    )}</p>}
     {error && <p role="alert">{error}</p>}
     <div role="status">
       {result && <p><b>{demo ? 'Example · ' : ''}{issues.length} {issues.length === 1 ? 'item' : 'items'} to review</b>

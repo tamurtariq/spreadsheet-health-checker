@@ -1,0 +1,19 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+---
+<SellerPage kind="etsy" title="Free Etsy Payout Reconciliation | Match Deposits to Bank CSVs"
+  headline="Match Etsy payouts to bank deposits"
+  intro="See which payouts reached your bank, which credits have no match and which amounts need a closer look. Compare two months together to catch deposits that cross month-end.">
+  <h2>Which Etsy and bank files do I need?</h2>
+  <ol>
+    <li>Download <a href="https://help.etsy.com/hc/en-us/articles/360000343328-How-to-Download-a-Spreadsheet-of-Your-Sold-Transactions">Etsy Payments deposits</a> from Shop Manager under Settings → Options → Download Data. Use one shop’s paid deposits with their sent dates and final payout amounts. Exclude pending and failed transfers.</li>
+    <li>Export incoming Etsy credits for the same bank account. Include the days after month-end. Remove unrelated payments, debits and sensitive columns. Keep the posted date and amount.</li>
+    <li>Match the columns and choose each file’s date format. Use YYYY-MM-DD or select the correct order for dates with slashes. Choose how many calendar days to allow after each payout, including day zero.</li>
+  </ol>
+  <h2>What counts as a match?</h2>
+  <p>A match requires a unique amount on each side and a credit in the selected window. E1 and E2 identify deposit files. B1 and B2 identify bank files. A matched pair appears once. An exception appears once per unresolved source row, with up to five candidate references.</p>
+  <p>In the example, the October 31 payout of 120.50 pairs with a November 2 credit. The 84.00 payout has two possible credits. Both stay open. The 42.00 payout remains unsettled in the supplied files.</p>
+  <h2>Why does a payout need review?</h2>
+  <p>Repeated amounts stay open even if only one credit falls inside the window. Same-day repeats are possible duplicates. “Unsettled” means no credit fits the selected window. “Bank only” means no supplied payout fits. Verify suggested matches against your bank records.</p>
+  <p>The checker cannot split or combine payments or infer reserves, fees or taxes from sales. See <a href="https://help.etsy.com/hc/en-us/articles/360016389113-How-to-Calculate-Your-Etsy-Payments-Deposit-Amount">Etsy’s deposit calculation guide</a> for those details.</p>
+</SellerPage>

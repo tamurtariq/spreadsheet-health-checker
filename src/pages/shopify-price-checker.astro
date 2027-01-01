@@ -1,0 +1,19 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+---
+<SellerPage kind="shopify" title="Shopify Price Checker | Compare Supplier Prices by SKU for Free"
+  headline="Check Shopify prices against a supplier list"
+  intro="Find wrong prices, duplicate SKUs and missing variants across up to three stores. Download the exceptions with the source rows and exact price differences.">
+  <h2>How do I verify Shopify prices by SKU?</h2>
+  <ol>
+    <li>Prepare a supplier list with one SKU and one approved selling price per variant. Use your intended retail price. A wholesale cost or suggested markup alone cannot establish the target.</li>
+    <li>Choose a <a href="https://help.shopify.com/en/manual/products/import-export/using-csv">Shopify product CSV</a> for each store. Keep the SKU and Price columns or their older Variant SKU and Variant Price equivalents. Confirm your mappings. Use the same currency and price basis in every store.</li>
+    <li>Review each store separately. A positive difference means the store price is higher than the target. A negative difference means it is lower. Import SKU and variant ID fields as text in spreadsheet software.</li>
+  </ol>
+  <h2>Can two variants share a product handle?</h2>
+  <p>Yes. A handle can appear on several rows. This check uses exact, case-sensitive SKUs, including leading zeros. In the example, two mug variants share a handle. MUG-02 sells for 19.00 against a target of 21.00, a difference of −2.00.</p>
+  <p>Duplicate SKUs within one file are flagged. The same SKU in separate stores is checked independently. “List only” means a target is absent from that store. “Store only” means the supplier list has no target for that SKU.</p>
+  <h2>What happens to images and variant IDs?</h2>
+  <p>The full report retains a reference to image-only rows and shows handles and variant IDs when available. Missing or padded SKUs on variant rows need review. Only base prices are compared. Discounts, taxes and market overrides are outside the check.</p>
+  <p>Keep the original product CSV intact. The report is for review and cannot be imported as a price update. After an update, <a href="/diff">compare two exports</a> to check for unrelated edits.</p>
+</SellerPage>

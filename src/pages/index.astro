@@ -2,10 +2,15 @@
 import Layout from '../layouts/Layout.astro';
 import ToolfoundVerification from '../components/ToolfoundVerification.astro';
 import ToolsNav from '../components/ToolsNav.astro';
+import { sellerTools } from '../lib/catalog';
 import { projects } from '../lib/projects';
 import { getCollection } from 'astro:content';
 import '../styles/components.css';
 
+const SELLER_TOOLS = [
+  { ...sellerTools.etsy, icon: 'M3 9h18L12 3 3 9Zm3 3v6m6-6v6m6-6v6M3 21h18' },
+  { ...sellerTools.shopify, icon: 'M3 3h9l9 9-9 9-9-9zM8 8h.1' },
+];
 const TOOLS = [
   {
     href: '/spreadsheet-health-checker',
@@ -39,7 +44,7 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
 ---
 
-<Layout title="FOVIQ Tools — Spreadsheet utilities and open-source developer tools" schema={{ '@type': 'WebSite', name: 'FOVIQ Tools' }} description="Compare CSV imports and check spreadsheets in your browser. Explore open-source command-line tools for testing coding agents, managing servers and shortening test logs.">
+<Layout title="FOVIQ Tools — Spreadsheet utilities and open-source developer tools" schema={{ '@type': 'WebSite', name: 'FOVIQ Tools' }} description="Check Etsy payouts, Shopify prices, CSV imports and spreadsheets in your browser. Explore open-source command-line tools for testing coding agents, managing servers and shortening test logs.">
   <Fragment slot="head">
     <meta name="google-site-verification" content="lzgnJVpNBXxPeYzWCCJxUccV_8Znnw_Zry14PDS_jvg" />
     <ToolfoundVerification />
@@ -50,16 +55,35 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
     <header class="hero">
       <p class="eyebrow">FOVIQ Tools</p>
       <h1>Check what changed in your spreadsheet</h1>
-      <p class="tagline">Compare exports by ID, check Excel formulas or review a lead list. Your files stay in your browser.</p>
+      <p class="tagline">Match Etsy payouts, check Shopify prices or compare exports by ID. Your files stay in your browser.</p>
       <div class="hero-cta">
         <a href="/diff" class="btn btn-primary btn-lg">
           Compare CSV files
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
-        <a href="#open-source" class="btn btn-secondary btn-lg">Explore open source</a>
+        <a href="#seller-tools" class="btn btn-secondary btn-lg">Explore seller tools</a>
 
       </div>
     </header>
+
+    <section class="tools-section" id="seller-tools" aria-labelledby="seller-heading">
+      <h2 id="seller-heading">For online sellers</h2>
+      <div class="tools-grid">
+        {SELLER_TOOLS.map(tool => (
+          <a href={tool.path} class="tool-card card card-interactive">
+            <div class="tool-card-top">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d={tool.icon} /></svg>
+              </span>
+              <span class="badge" data-tone="success">Free</span>
+            </div>
+            <h3>{tool.name}</h3>
+            <p>{tool.description}</p>
+            <span class="tool-card-link">Open tool →</span>
+          </a>
+        ))}
+      </div>
+    </section>
 
     <section class="tools-section" aria-labelledby="tools-heading">
       <h2 id="tools-heading">Spreadsheet tools</h2>

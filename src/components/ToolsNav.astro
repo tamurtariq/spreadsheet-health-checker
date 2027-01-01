@@ -1,5 +1,6 @@
 ---
 import '../styles/components.css';
+import { sellerTools } from '../lib/catalog';
 
 interface Props {
   /** Accepted for backward compatibility with existing call sites; the nav
@@ -14,6 +15,8 @@ const TOOLS = [
   { href: '/spreadsheet-health-checker', label: 'Health Checker' },
   { href: '/diff', label: 'Compare CSV' },
   { href: '/lead-csv-cleaner', label: 'Lead CSV Cleaner' },
+  { href: sellerTools.etsy.path, label: 'Etsy payouts' },
+  { href: sellerTools.shopify.path, label: 'Shopify prices' },
   { href: '/#open-source', label: 'Open source' },
   { href: '/blog', label: 'Guides' },
 ];
@@ -245,7 +248,7 @@ const currentPath = normalize(Astro.url.pathname);
   .user-menu { display: flex; align-items: center; gap: 0.875rem; }
   .user-email { color: var(--color-text-muted); font-size: 0.8125rem; }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1170px) {
     .nav-bar {
       flex-wrap: wrap;
       row-gap: 0.75rem;
