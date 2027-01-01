@@ -1,0 +1,36 @@
+.batch { overflow-wrap: anywhere; }
+.batch-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.batch-top strong { font-size: 1.08rem; }
+.batch-top button { color: var(--brand-tag-text); background: var(--brand-tag-bg); border-color: transparent; }
+.batch-choose, .batch-file {
+  background: var(--color-bg-subtle); border-radius: .8rem; border: 1px dashed var(--color-border-strong);
+  padding: clamp(.9rem,3vw,1.5rem); display: block; margin-top: 1rem;
+}
+.batch-choose { cursor: pointer; }
+.batch-choose input { background: var(--color-surface); margin: .75rem 0; }
+.batch fieldset { margin: 1rem 0 0; padding: 0; border: 0; min-width: 0; }
+.batch legend, .batch small, .batch p { color: var(--color-text-secondary); font-size: .9rem; }
+.batch .batch-file { padding: .85rem 1rem; border-style: solid; border-color: var(--color-border); }
+.batch-file p { margin: .4rem 0 0; }
+.batch-file strong { font-size: .95rem; }
+.batch-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1rem; }
+.batch-grid input { background: var(--color-surface); cursor: text; padding-inline: .75rem; }
+.batch .batch-option { display: flex; align-items: center; gap: .65rem; margin: 1rem 0; font-weight: 500; cursor: pointer; }
+.batch-option input { width: 1.1rem; height: 1.1rem; min-height: 0; flex-shrink: 0; margin: 0; accent-color: #424db9; }
+.batch-top:has([role=status]) { margin-top: 1rem; }
+.batch .batch-result { border-top: 1px solid var(--color-border); margin-top: 1.5rem; }
+.batch-result h2 { font-size: 1.25rem; scroll-margin-top: 7rem; margin: 1.25rem 0 .5rem; }
+.batch .scroll-table { border: 1px solid var(--color-border); border-radius: .5rem; max-height: 19rem; margin: 1rem 0 0; }
+.batch table { font-size: .87rem; font-variant-numeric: tabular-nums; display: table; }
+.batch table thead { position: static; clip-path: none; }
+.batch table tbody { display: table-row-group; }
+.batch table tr { display: table-row; background: transparent; }
+.batch table td { display: table-cell; padding: .7rem; border-bottom: 1px solid var(--color-border); }
+.batch table td::before { content: none; }
+.batch table th { position: sticky; top: 0; background: var(--color-bg-subtle); }
+@media (max-width: 620px) {
+  .batch-grid { grid-template-columns: minmax(0,1fr); }
+  .batch .batch-top strong { font-size: 1rem; }
+  .batch .primary { width: 100%; }
+  .batch .batch-choose input { font-size: .86rem; }
+}

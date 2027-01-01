@@ -1,0 +1,21 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import BatchCsv from '../components/BatchCsv';
+---
+<SellerPage kind="split" title="Free CSV Splitter by File Size and Rows | Keep Groups Together"
+  headline="Split a CSV without splitting an order"
+  intro="Set a row limit and a file size limit. Keep related records in the same part and download a ZIP with a header in every CSV.">
+  <BatchCsv slot="checker" mode="split" client:load />
+  <h2>How do I keep an order or product together?</h2>
+  <ol>
+    <li>Choose a CSV and set both limits. For a 10 MB upload limit, enter 10000000 bytes. The tool checks each uncompressed CSV including its header, quotes and line endings.</li>
+    <li>Select the order number or product handle under “Keep together by”. Add a second column if two stores reuse the same order numbers. Check the selection if a Handle column was detected.</li>
+    <li>Prepare the split and review the row ranges. Extract the ZIP and use the numbered CSV files. The manifest lists each file’s exact size and the source records it covers.</li>
+  </ol>
+  <h2>Why does a part have fewer rows than the limit?</h2>
+  <p>Try the five-row example with a limit of three. Without grouping, the first file ends halfway through order 002. Choose Order and run it again. The first part now ends after the two rows for 001. Both rows for 002 move to the next part.</p>
+  <p>The splitter preserves input order. If an ID occurs in rows 1 and 8, every row between them stays in that part. If this block exceeds either limit, the tool stops and shows the smallest limits it needs. Keys match exactly, including case and leading zeros. Empty or padded keys require review.</p>
+  <h2>Can I split a Shopify product import?</h2>
+  <p>Use a complete handle on every row, including variant and image rows. Check <a href="https://help.shopify.com/en/manual/products/import-export/import-products/">Shopify’s product import instructions</a> for the current limit. This tool does not validate product fields. <a href="/shopify-price-checker">Verify prices by SKU</a> separately.</p>
+  <p>Output uses UTF-8 with CRLF line endings. Quoted line breaks stay inside their records. Each run can create up to 500 parts. Cancel and clear stops the worker and discards the current selection.</p>
+</SellerPage>

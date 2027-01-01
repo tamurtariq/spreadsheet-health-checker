@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ToolfoundVerification from '../components/ToolfoundVerification.astro';
 import ToolsNav from '../components/ToolsNav.astro';
-import { sellerTools, operationTools, groupTools } from '../lib/catalog';
+import { sellerTools, operationTools, groupTools, batchTools } from '../lib/catalog';
 import { projects } from '../lib/projects';
 import { getCollection } from 'astro:content';
 import '../styles/components.css';
@@ -13,6 +13,8 @@ const SELLER_TOOLS = [
   { ...sellerTools.shopify, icon: 'M3 3h9l9 9-9 9-9-9zM8 8h.1' },
 ];
 const TOOLS = [
+  { ...batchTools.combine, href: batchTools.combine.path, tag: 'Free', icon: 'M4 3v4c0 4 8 3 8 8v6M20 3v4c0 4-8 3-8 8M8 17l4 4 4-4' },
+  { ...batchTools.split, href: batchTools.split.path, tag: 'Free', icon: 'M12 21v-6C12 9 4 11 4 6V3m8 12c0-6 8-4 8-9V3M1 6l3-3 3 3m10 0 3-3 3 3' },
   { ...groupTools.join, href: groupTools.join.path, tag: 'Free', icon: 'M3 4h6v6H3zM3 14h6v6H3zM15 9h6v6h-6zM9 7l6 5-6 5' },
   { ...groupTools.totals, href: groupTools.totals.path, tag: 'Free', icon: 'M3 5h7M3 10h7M3 15h7M3 20h7M21 5h-7l5 7-5 7h7' },
   {
@@ -65,7 +67,7 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
     <header class="hero">
       <p class="eyebrow">FOVIQ Tools</p>
       <h1>Check what changed in your spreadsheet</h1>
-      <p class="tagline">Check a merge, reconcile totals or compare exports by ID. Your files stay in your browser.</p>
+      <p class="tagline">Combine exports, split large CSVs, compare records or reconcile totals. Your files stay in your browser.</p>
       <div class="hero-cta">
         <a href="/diff" class="btn btn-primary btn-lg">
           Compare CSV files

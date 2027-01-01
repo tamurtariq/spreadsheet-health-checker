@@ -15,7 +15,13 @@ export const groupTools = {
   totals: { path: '/csv-reconciliation', name: 'CSV Reconciliation by Group', description: 'Compare totals by order, SKU or another shared key across two CSV files. Find split shipments, missing groups and differences hidden by equal totals.' },
 };
 
+export const batchTools = {
+  split: { path:'/csv-splitter', name:'CSV Splitter', description:'Split a CSV by rows and exact byte size. Keep orders or product variants together and download a ZIP with headers and a record of every part.' },
+  combine: { path:'/combine-csv-files', name:'Combine CSV Files', description:'Stack CSV files by column name, map renamed fields and preview missing values. Optionally trace each row back to its source file.' },
+};
+
 export const utilities = [
+  ...Object.values(batchTools),
   ...Object.values(groupTools),
   ...Object.values(operationTools),
   ...Object.values(sellerTools),

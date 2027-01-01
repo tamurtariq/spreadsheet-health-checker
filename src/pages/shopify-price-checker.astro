@@ -16,4 +16,5 @@ import SellerPage from '../components/SellerPage.astro';
   <h2>What happens to images and variant IDs?</h2>
   <p>The full report retains a reference to image-only rows and shows handles and variant IDs when available. Missing or padded SKUs on variant rows need review. Only base prices are compared. Discounts, taxes and market overrides are outside the check.</p>
   <p>Keep the original product CSV intact. The report is for review and cannot be imported as a price update. After an update, <a href="/diff">compare two exports</a> to check for unrelated edits.</p>
+  <p>For large uploads, <a href="/csv-splitter">split the product file by Handle</a> so each product stays with its variants.</p>
 </SellerPage>

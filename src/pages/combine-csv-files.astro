@@ -1,0 +1,21 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import BatchCsv from '../components/BatchCsv';
+---
+<SellerPage kind="combine" title="Combine CSV Files by Column Name | Free CSV Merger"
+  headline="Combine CSV files with different columns"
+  intro="Stack up to 20 files into one CSV. Match columns by header, align renamed fields and trace each output row back to the original file.">
+  <BatchCsv slot="checker" mode="combine" client:load />
+  <h2>How do I combine CSV files without mixing up columns?</h2>
+  <ol>
+    <li>Select the files together and review their names and record counts. The first file in the displayed list sets the starting column order.</li>
+    <li>Identical headers line up automatically even if the columns moved. For each new header, keep it as a separate column or map it to a name from the first file. Names are case-sensitive, including spaces.</li>
+    <li>Turn on source labels if you need to investigate individual rows later. Review the preview and download the combined CSV.</li>
+  </ol>
+  <h2>What happens if a header changed?</h2>
+  <p>In the example, north.csv uses Units and south.csv uses Quantity. Keeping both creates two columns with gaps. Map Quantity to Units to put all five values into one column. Turn on “Require identical columns” to stop the export if the mapped headers still differ.</p>
+  <p>Missing fields become empty cells. Two input fields from one file cannot share the same output column. Blank or duplicate headers and repeated header rows stop the export. Every data record stays in file order, including duplicates.</p>
+  <h2>Should I combine or join my files?</h2>
+  <p>Combine monthly exports to make one longer list. To look up matching values across files, <a href="/csv-join-checker">check the join keys</a> first. To compare sums between two reports, use <a href="/csv-reconciliation">CSV reconciliation by group</a>.</p>
+  <p>Output uses UTF-8 with CRLF line endings. Source labels include filenames, so check them before sharing a download. Cancel and clear discards all selected files.</p>
+</SellerPage>

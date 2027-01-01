@@ -1,3 +1,4 @@
+import './batch.test';
 import './groups.test';
 import './operations.test';
 import './seller.test';
