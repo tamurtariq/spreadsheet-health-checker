@@ -51,6 +51,12 @@ for (const path of ['/', '/open-source/patchtrial/', '/open-source/procbox/', '/
 const sitemap = await read('/sitemap-0.xml', 'application/xml');
 assert.equal(sitemap.split(`<loc>${canonical}</loc>`).length, 2);
 const llms = await read('/llms.txt', 'text/plain');
+for (const guide of ['/blob/main/docs/README.md', '/blob/v0.2.0/docs/install.md#first-build']) {
+  assert.ok(html.includes(`href="${project.codeRepository}${guide}"`) && llms.includes(project.codeRepository + guide), guide);
+}
+assert.ok(html.includes('Sessions stay warm by default') && html.includes('same Linux boot'));
+assert.ok(html.includes('0.2.0/examples/python') && html.includes('pageroost doctor --runtime python'));
+assert.ok(html.includes(`href="${project.codeRepository}/issues/1"`));
 assert.ok(llms.startsWith('# FOVIQ Tools'));
 assert.ok(llms.includes(project.description));
 assert.ok(llms.includes(project.mentions.codeRepository));

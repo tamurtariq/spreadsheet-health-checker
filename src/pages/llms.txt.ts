@@ -25,6 +25,8 @@ export const GET: APIRoute = async ({ site }) => {
     guides.map(post => `- [${post.data.title}](${base}/blog/${post.id}): ${post.data.description}`).join('\n'),
     '## Optional',
     `- [Tool catalog](${base}/tools.jsonl): One public tool per JSON line.`,
+    '- [PageRoost developer handbook](https://github.com/tamurtariq/pageroost/blob/main/docs/README.md) covers agent sessions, runtime profiles and recovery.',
+    '- [PageRoost first build](https://github.com/tamurtariq/pageroost/blob/v0.2.0/docs/install.md#first-build) walks through the bundled vector test on Ubuntu with KVM.',
     '- [PageRoost MCP](https://github.com/tamurtariq/pageroost-mcp): Standalone MIT adapter for Claude Code on Linux or WSL2. PageRoost v0.2.0 includes workspace editing and patch or artifact export.',
     '- [PageRoost workspace imports](https://github.com/tamurtariq/pageroost/blob/main/docs/m34.md) compares two project sizes in source builds.',
     '- [PageRoost concurrent returns](https://github.com/tamurtariq/pageroost/blob/main/docs/m35.md) compares four Python sessions using the direct API and MCP on WSL2.',
