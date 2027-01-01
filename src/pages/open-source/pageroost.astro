@@ -42,7 +42,8 @@ const questions = [
   schema={{'@type':'SoftwareSourceCode', name:project.name, codeRepository:repo,
     programmingLanguage:'Rust', version, license:'https://opensource.org/license/mit',
     subjectOf:[{ '@type':'TechArticle', name:'PageRoost workspace import measurements', url:`${docs}/m34.md` },
-               { '@type':'TechArticle', name:'Four simultaneous Python session returns', url:`${docs}/m35.md` }],
+               { '@type':'TechArticle', name:'Four simultaneous Python session returns', url:`${docs}/m35.md` },
+               { '@type':'TechArticle', name:'Concurrent MCP session routing', url:`${docs}/m36.md` }],
     mentions:{'@type':'SoftwareSourceCode', name:'PageRoost MCP', codeRepository:adapter,
       programmingLanguage:'Python', license:'https://opensource.org/license/mit'},
     runtimePlatform:'Linux x86-64 with KVM and systemd', image:social,
@@ -131,6 +132,7 @@ const questions = [
         <p>The standalone PageRoost MCP server runs as your Linux user. It connects Claude Code to one approved project over the local API. Nothing extra runs inside the guest.</p>
         <p>Use the <a href={`${docs}/m32.md`}>workspace-enabled source build</a>. The {version} installer above predates file editing and export.</p>
         <a href={adapter}>Get the MIT-licensed MCP adapter ↗</a>
+        <p>One orchestrator can share a process across sessions for the same trusted project and export permissions. In a <a href={`${docs}/m36.md`}>four-session WSL2 study</a>, one shared process used about 33 MiB less anonymous host-helper memory than four separate processes. Restore times varied between runs.</p>
       </div>
       <div>
         <h3>Try a checkpoint and reconnect</h3>
