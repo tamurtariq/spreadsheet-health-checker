@@ -22,13 +22,15 @@ assert.equal(project.name, 'PageRoost');
 assert.equal(project.url, canonical);
 assert.equal(project.codeRepository, 'https://github.com/tamurtariq/pageroost');
 assert.equal(project.targetProduct.softwareVersion, project.version);
-assert.equal(project.version, 'v0.1.3');
+assert.equal(project.version, 'v0.2.0');
 assert.equal(project.mentions.codeRepository, 'https://github.com/tamurtariq/pageroost-mcp');
 assert.ok(html.includes('id="mcp"') && html.includes('href="#mcp"'));
-assert.ok(html.includes('installer above predates file editing and export'));
-assert.match(html, /<title>PageRoost v0\.1\.3 .*AI coding agents<\/title>/);
+assert.ok(html.includes('v0.2.0 installer includes') && html.includes('workspace editing and export'));
+assert.ok(html.includes('One v0.1.3 run') && html.includes('CPU placement stays off by default'));
+assert.doesNotMatch(html, /predates file editing|share-v013|0\.1\.3\/examples/);
+assert.match(html, /<title>PageRoost v0\.2\.0 .*AI coding agents<\/title>/);
 assert.doesNotMatch(html, /v0\.1\.1|noindex|Build and test C projects/i);
-assert.ok(html.includes('0.1.3/examples/agent/checkpoint.py'));
+assert.ok(html.includes('0.2.0/examples/agent/checkpoint.py'));
 for (const profile of ['c','cpp','python','shell']) assert.ok(html.includes(`--runtime ${profile}</code>`));
 for (const measurement of ['864.6 MiB', '44.1 MiB', '406.4 ms', '284.0 ms']) assert.ok(html.includes(measurement));
 const clip = await fetch(new URL('/pageroost/lifecycle-v013.mp4', origin));
@@ -52,7 +54,7 @@ const llms = await read('/llms.txt', 'text/plain');
 assert.ok(llms.startsWith('# FOVIQ Tools'));
 assert.ok(llms.includes(project.description));
 assert.ok(llms.includes(project.mentions.codeRepository));
-for (const study of ['m34','m35','m36','m37','m38','m39']) {
+for (const study of ['m34','m35','m36','m37','m38','m39','m40','m41']) {
   const url = project.codeRepository + '/blob/main/docs/' + study + '.md';
   assert.ok(project.subjectOf.some(item => item.url === url));
   assert.ok(html.includes(`href="${url}"`) && llms.includes(url));

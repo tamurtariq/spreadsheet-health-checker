@@ -1,10 +1,10 @@
-const pageRoostVersion = 'v0.1.3';
+const pageRoostVersion = 'v0.2.0';
 
 export const pageRoost = {
   slug: 'pageroost', name: 'PageRoost', language: 'Rust', version: pageRoostVersion,
   icon: 'M3 4l13 6-5 7zM15 10l4-5 3 3-2 1-3 7-6 1M3 13l8 4M5 18l6 3 7-3',
   title: 'Firecracker microVMs for AI coding agents',
-  summary: 'Run AI coding agents in local Firecracker microVMs and reclaim idle memory. Connect Claude Code with the optional MCP adapter for source builds.',
+  summary: 'Run coding agents in local Firecracker microVMs. Edit private workspaces, export patches and reclaim idle memory. Connect Claude Code with the optional MCP adapter.',
   example: 'Use Bash on x86-64 Ubuntu with KVM and systemd.',
   command: `curl -fsSL https://github.com/tamurtariq/pageroost/releases/download/${pageRoostVersion}/get-pageroost.sh | bash`,
   evidence: 'docs/benchmarks.md', label: 'Read the memory and latency study',

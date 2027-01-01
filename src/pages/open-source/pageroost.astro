@@ -7,7 +7,7 @@ const adapter = 'https://github.com/tamurtariq/pageroost-mcp';
 const { version } = project;
 const release = `${repo}/releases/tag/${version}`;
 const docs = `${repo}/blob/main/docs`;
-const social = new URL('/pageroost/share-v013.png', Astro.site).href;
+const social = new URL('/pageroost/share-v020.png', Astro.site).href;
 const demo = '/pageroost/lifecycle-v013.mp4';
 const runtimes = [
   ['C', 'c', 'Build top-level C files as C17. The installer prepares this profile.'],
@@ -32,9 +32,9 @@ const questions = [
   ['How much disk space do checkpoints need?', 'Use local ext4 under /srv. Allow up to 4 GiB per session for overlapping snapshots. Each concurrent save requires 2,128 MiB and 64 free inodes for admission. A full volume can also prevent wake. Check pageroost stats NAME --json for the deferral reason.'],
   ['Can a session survive a crash?', 'A verified parked checkpoint can reattach on the same Linux boot while its lease is valid. Inspect it with pageroost recover NAME before using pageroost recover NAME --resume. Checkpoint files can contain plaintext memory and code.'],
   ['Can I use WSL2?', 'Yes, with nested virtualization enabled. Inside Ubuntu, check that /dev/kvm exists, systemd is running and pageroost doctor passes. The Windows command prompt cannot run the Linux binary directly.'],
-  ['What happens if I edit the original project?', 'Import makes a private copy. Recreate the session to pick up host edits. The v0.1.3 download supports one-way import. Current source builds can export a patch or a selected file before you destroy the session.'],
+  ['What happens if I edit the original project?', 'Import makes a private copy. Recreate the session to pick up host edits. Export a patch or a selected file before destroying the session. Check the skipped entries and review the patch before applying it.'],
   ['Can I run untrusted code?', 'Use trusted local projects only. The guest runs Make recipes and your test program. Remove secrets before import. This preview is intended for one developer on one machine.'],
-  ['What are the limits?', 'Import up to 16 MiB and 2,048 entries. Each guest has a 64 MiB writable disk and 2 GiB of configured memory. Build and test jobs run for up to ten seconds in v0.1.3 or two minutes in current source builds. The guest has no network interface or interactive shell.'],
+  ['What are the limits?', 'Import up to 16 MiB and 2,048 entries. Each guest has a 64 MiB writable disk and 2 GiB of configured memory. Build and test jobs default to ten seconds. Use --timeout-ms to allow up to 120,000 ms. The guest has no network interface or interactive shell.'],
 ];
 ---
 <Layout title={`PageRoost ${version} | ${project.title}`}
@@ -46,7 +46,9 @@ const questions = [
                { '@type':'TechArticle', name:'Concurrent MCP session routing', url:`${docs}/m36.md` },
                { '@type':'TechArticle', name:'Python read-ahead across two WSL2 boots', url:`${docs}/m37.md` },
                { '@type':'TechArticle', name:'Adaptive Python prefetch and first-test latency', url:`${docs}/m38.md` },
-               { '@type':'TechArticle', name:'Guest CPU and page faults after Python restore', url:`${docs}/m39.md` }],
+               { '@type':'TechArticle', name:'Guest CPU and page faults after Python restore', url:`${docs}/m39.md` },
+               { '@type':'TechArticle', name:'CPU placement with mixed Python workloads', url:`${docs}/m40.md` },
+               { '@type':'TechArticle', name:'Release defaults', url:`${docs}/m41.md` }],
     mentions:{'@type':'SoftwareSourceCode', name:'PageRoost MCP', codeRepository:adapter,
       programmingLanguage:'Python', license:'https://opensource.org/license/mit'},
     runtimePlatform:'Linux x86-64 with KVM and systemd', image:social,
@@ -54,10 +56,10 @@ const questions = [
       downloadUrl:release, operatingSystem:'Ubuntu Linux x86-64', applicationCategory:'DeveloperApplication',
       softwareRequirements:'KVM, systemd, cgroup v2 and sudo', description:project.summary,
       releaseNotes:release, offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},
-      featureList:['Stateful build and test sessions','Idle suspension','Checkpoint and restore','C, C++, Python and shell/Make'], license:'https://opensource.org/license/mit'}
+      featureList:['Stateful build and test sessions','Workspace editing and patch or artifact export','Idle suspension','Checkpoint and restore','C, C++, Python and shell/Make'], license:'https://opensource.org/license/mit'}
   }}>
   <Fragment slot="head">
-    <meta property="og:image:alt" content="PageRoost v0.1.3, Firecracker microVMs for AI coding agents" />
+    <meta property="og:image:alt" content="PageRoost, Firecracker microVMs for AI coding agents" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:image" content={social} />
@@ -73,7 +75,7 @@ const questions = [
           <div class="eyebrow tag"><span></span> {version} · Developer preview</div>
           <h1>PageRoost</h1>
           <p class="intro">Keep your coding agent’s workspace alive between tool calls.</p>
-          <p class="lede">Build and test trusted projects in local Firecracker microVMs. While your AI agent waits for a model response or code review, PageRoost can return memory to the host.</p>
+          <p class="lede">Edit and test a private copy of your project in a local Firecracker microVM. Export a patch for review. While your AI agent waits for a model response or code review, PageRoost can return memory to the host.</p>
           <div class="actions"><a class="action" href="#install">Install for Ubuntu <span>↓</span></a><a href="#demo">Watch the demo ↓</a></div>
           <a href="#mcp">Connect Claude Code with MCP ↓</a>
         </div>
@@ -99,7 +101,7 @@ const questions = [
           <source src={demo} type="video/mp4" />
           <a href={demo}>Download the demo</a>
         </video>
-        <p id="demo-note">One {version} run on Ubuntu 24.04.4 under WSL2. Totals include file cache across all four session cgroups. The replay holds selected frames for readability.</p>
+        <p id="demo-note">One v0.1.3 run on Ubuntu 24.04.4 under WSL2. Totals include file cache across all four session cgroups. The replay holds selected frames for readability.</p>
       </div>
     </section>
     <section class="wrap profiles" id="runtimes">
@@ -133,13 +135,13 @@ const questions = [
         <div class="label">Source build / Optional integration</div>
         <h2>Pick up where Claude Code left off</h2>
         <p>The standalone PageRoost MCP server runs as your Linux user. It connects Claude Code to one approved project over the local API. Nothing extra runs inside the guest.</p>
-        <p>Use the <a href={`${docs}/m32.md`}>workspace-enabled source build</a>. The {version} installer above predates file editing and export.</p>
+        <p>The {version} installer includes <a href={`${docs}/m32.md`}>workspace editing and export</a>. Follow the <a href={`${docs}/m33.md`}>adapter setup guide</a> to connect an agent.</p>
         <a href={adapter}>Get the MIT-licensed MCP adapter ↗</a>
         <p>One orchestrator can share a process across sessions for the same trusted project and export permissions. In a <a href={`${docs}/m36.md`}>four-session WSL2 study</a>, one shared process used about 33 MiB less anonymous host-helper memory than four separate processes. Restore times varied between runs.</p>
       </div>
       <div>
         <h3>Try a checkpoint and reconnect</h3>
-        <p>In our WSL2 test, Claude Code found two failing Python tests, edited the guest copy and built the project. We closed the client and let the microVM checkpoint.</p>
+        <p>In our {version} WSL2 test, Claude Code found two failing Python tests, edited the guest copy and built the project. We closed the client and let the microVM checkpoint.</p>
         <p>A second client resumed the same session and both tests passed. We applied the exported patch to a clean copy and ran the tests again. The original project stayed unchanged.</p>
         <p>Use trusted projects and review exports. Your AI client may send tool results to its model provider.</p>
         <a href={`${adapter}/tree/main/examples/mcp`}>See Linux and Windows with WSL2 configurations ↗</a>
@@ -166,7 +168,7 @@ const questions = [
         <p><a href={`${docs}/m34.md`}>Compare imports with 1,024 and 1,920 files ↗</a></p>
         <p>In a <a href={`${docs}/m37.md`}>two-boot Python study</a>, prioritizing wake pages reduced median time for four sessions to resume on both boots. Major faults increased, and first-test results were mixed.</p>
         <p>In the <a href={`${docs}/m38.md`}>adaptive prefetch follow-up</a>, host major faults fell 34% and observed resume p99 fell from 583 to 453 ms. First-test p99 stayed near 3.8 seconds.</p>
-        <p>The <a href={`${docs}/m39.md`}>guest CPU study</a> measured how long four Python sessions took to finish their first tests. Median times were lower with CPU placement on both boots, but the study could not isolate its effect. Placement remains opt-in in source builds.</p>
+        <p>The <a href={`${docs}/m39.md`}>guest CPU study</a> measured how long four Python sessions took to finish their first tests. Median times were lower with CPU placement on both boots, but the study could not isolate its effect. A <a href={`${docs}/m40.md`}>mixed workload across four WSL2 boots</a> recorded first-test p99 of 1,202 ms with placement off and 1,491 ms with it on. Neither met the 500 ms target. <a href={`${docs}/m41.md`}>CPU placement stays off by default</a>.</p>
       </div>
     </section>
     <section class="wrap split faq">
