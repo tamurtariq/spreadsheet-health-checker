@@ -44,7 +44,8 @@ const questions = [
     subjectOf:[{ '@type':'TechArticle', name:'PageRoost workspace import measurements', url:`${docs}/m34.md` },
                { '@type':'TechArticle', name:'Four simultaneous Python session returns', url:`${docs}/m35.md` },
                { '@type':'TechArticle', name:'Concurrent MCP session routing', url:`${docs}/m36.md` },
-               { '@type':'TechArticle', name:'Python read-ahead across two WSL2 boots', url:`${docs}/m37.md` }],
+               { '@type':'TechArticle', name:'Python read-ahead across two WSL2 boots', url:`${docs}/m37.md` },
+               { '@type':'TechArticle', name:'Adaptive Python prefetch and first-test latency', url:`${docs}/m38.md` }],
     mentions:{'@type':'SoftwareSourceCode', name:'PageRoost MCP', codeRepository:adapter,
       programmingLanguage:'Python', license:'https://opensource.org/license/mit'},
     runtimePlatform:'Linux x86-64 with KVM and systemd', image:social,
@@ -163,6 +164,7 @@ const questions = [
         <p>Source builds on WSL2 · In <a href={`${docs}/m35.md`}>26 rounds per client path</a>, the median time for all four Python sessions to resume and finish testing was 637 ms directly and 825 ms with four MCP processes. Both paths used the same guest. The study could not isolate the cost of MCP.</p>
         <p><a href={`${docs}/m34.md`}>Compare imports with 1,024 and 1,920 files ↗</a></p>
         <p>In a <a href={`${docs}/m37.md`}>two-boot Python study</a>, prioritizing wake pages reduced median time for four sessions to resume on both boots. Major faults increased, and first-test results were mixed.</p>
+        <p>In the <a href={`${docs}/m38.md`}>adaptive prefetch follow-up</a>, host major faults fell 34% and observed resume p99 fell from 583 to 453 ms. First-test p99 stayed near 3.8 seconds.</p>
       </div>
     </section>
     <section class="wrap split faq">
