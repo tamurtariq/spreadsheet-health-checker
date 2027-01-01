@@ -3,6 +3,7 @@ export function eligible(request, origin, pages) {
   if (request.method !== 'GET' || request.headers.has('Range')) return false;
   const url = new URL(request.url);
   if (url.origin !== origin) return false;
+  if (/^\/examples\/(csv-import-review|lookup|mapper|merge|subtract)\.zip$/.test(url.pathname)) return true;
   if (request.mode === 'navigate') return pages.has(url.pathname);
   return url.pathname.startsWith('/_astro/') && ['style','script','worker','font','image'].includes(request.destination);
 }

@@ -1,4 +1,5 @@
-import { formulaLike, quoteCsv, type Sheet } from './batchCsv';
+import type { Sheet } from './batchCsv';
+import { csvExports } from './csvExports';
 
 export type Field = { source: number; fixed: string; required: boolean };
 export type Lookup = { mode: 'lookup'; keys: [number, number][]; fields: number[] };
@@ -78,28 +79,9 @@ export function transferCsv([left,right]: Sheet[], plan: Plan, progress = (_n: n
   if (task.headers.length > 100 || left.rows.length * task.headers.length > 1000000) {
     throw Error('Use at most 100 output columns and 1,000,000 output cells.');
   }
-  let protectedCells = 0, bytes = 0, written = 0, issues = 0;
-  const encoder = new TextEncoder();
-  function output(header: string[], safe: boolean) {
-    const preview: string[][] = [];
-    const lines: string[] = [];
-    function append(row: string[], show = true) {
-      // Reject a huge repeated lookup value before allocating a joined string.
-      if (row.reduce((n,v)=>n+v.length,bytes) > 80*1024*1024) throw Error('Output exceeds 80 MiB. Select fewer columns or rows.');
-      const cells = row.map(v=>{
-        if (safe && formulaLike(v)) { protectedCells++; return "'" + v; }
-        return v;
-      });
-      if (!lines.length && new Set(cells).size !== cells.length) throw Error('Formula protection would duplicate headers. Rename a column.');
-      const line = cells.map(quoteCsv).join(',') + '\r\n';
-      bytes += encoder.encode(line).length;
-      if (bytes > 80*1024*1024) throw Error('Output exceeds 80 MiB. Select fewer columns or rows.');
-      lines.push(line);
-      if (show && preview.length < 6) preview.push(cells.map(v=>v.length>100 ? v.slice(0,97)+'…' : v));
-    }
-    append(header);
-    return { append, preview, finish:()=>new Blob([lines.join('')],{type:'text/csv;charset=utf-8'}) };
-  }
+  let written = 0, issues = 0;
+  const exports = csvExports();
+  const { output } = exports;
   const main = output(task.headers,plan.safe);
   const audit = output(['Source record','Output record','Status',...(isLookup ? ['Lookup matches','First two lookup records'] : ['Missing fields'])],true);
   left.rows.forEach((row,i)=>{
@@ -110,7 +92,7 @@ export function transferCsv([left,right]: Sheet[], plan: Plan, progress = (_n: n
     audit.append([String(i+1),keep ? String(written) : '',issue || (isLookup ? 'Matched' : 'Included'),...detail],!!issue);
     if (i%5000 === 4999) progress((i+1)/left.rows.length);
   });
-  return { written, issues, skipped:task.skipped, protectedCells, file:main.finish(), report:audit.finish(),
+  return { written, issues, skipped:task.skipped, protectedCells:exports.protectedCells, file:main.finish(), report:audit.finish(),
     preview:main.preview, exceptions:audit.preview };
 }
 export type TransferResult = ReturnType<typeof transferCsv>;

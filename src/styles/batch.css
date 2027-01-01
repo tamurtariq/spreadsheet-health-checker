@@ -16,7 +16,7 @@
 .batch-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1rem; }
 .batch-grid input { background: var(--color-surface); cursor: text; padding-inline: .75rem; }
 .batch .batch-option { display: flex; align-items: center; gap: .65rem; margin: 1rem 0; font-weight: 500; cursor: pointer; }
-.batch-option input { width: 1.1rem; height: 1.1rem; min-height: 0; flex-shrink: 0; margin: 0; accent-color: #424db9; }
+.batch .batch-option input[type="checkbox"] { width: 1.1rem; height: 1.1rem; min-height: 0; flex-shrink: 0; margin: 0; accent-color: #424db9; }
 .batch-top:has([role=status]) { margin-top: 1rem; }
 .batch .batch-result { border-top: 1px solid var(--color-border); margin-top: 1.5rem; }
 .batch-result h2 { font-size: 1.25rem; scroll-margin-top: 7rem; margin: 1.25rem 0 .5rem; }

@@ -1,6 +1,19 @@
 import { strToU8, zipSync } from 'fflate';
 
 export const examples = {
+  merge: {
+    names:['contacts.csv'],
+    csv:['ID,Name,City,Team\n001,Alex,,Blue\n002,Jo,Lyon,Red\n001,,Leeds,Blue\n002,Jo,Paris,Red\n003,Kim,York,Green\n,Sam,Rome,Blue'],
+    instructions:'Merge by ID. Records 1 and 3 combine. Review records 2 and 4 for different cities and record 6 for a missing ID.',
+    expected:'ID,Name,City,Team\n001,Alex,Leeds,Blue\n003,Kim,York,Green',
+  },
+  subtract: {
+    names:['contacts.csv','opt-outs.csv'],
+    csv:['Email,Name\nJo@example.com,Jo\nlee@example.com,Lee\n,Sam\nJO@example.com,Jo\nkim@example.com,Kim',
+      'Email address\n jo@example.com \njo@example.com'],
+    instructions:'Match Email to Email address with case and outer spaces ignored. Both Jo rows are excluded. Sam needs review.',
+    expected:'Email,Name\nlee@example.com,Lee\nkim@example.com,Kim',
+  },
   lookup: {
     names: ['orders.csv','products.csv'],
     csv: ['SKU,Store,Units\n001,East,2\n002,West,4\n003,East,1\n001,West,3',
@@ -20,7 +33,7 @@ export const examples = {
 export function examplePack(mode: keyof typeof examples) {
   const {names,csv,instructions,expected} = examples[mode];
   const archive = zipSync({
-    [names[0]]:strToU8(csv[0]), [names[1]]:strToU8(csv[1]),
+    ...Object.fromEntries(names.map((name,i)=>[name,strToU8(csv[i])])),
     'README.txt':strToU8(instructions), 'expected.csv':strToU8(expected.replaceAll('\n','\r\n')+'\r\n'),
   });
   return new Blob([archive.slice().buffer as ArrayBuffer],{type:'application/zip'});

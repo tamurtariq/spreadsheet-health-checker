@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.8.0 · January 1, 2027
+
+- [Merge duplicate CSV rows](https://tools.foviq.com/merge-duplicate-rows) using one or two keys. Fill blank fields and keep conflicting groups for review.
+- [Subtract exclusions](https://tools.foviq.com/csv-list-subtraction) from an export. Check every source record against the retained and set-aside files.
+- Download foviq-lists-offline.zip, extract it and open index.html to run both tools offline. The archive includes sample inputs, expected results and dependency licenses.
+- Added public example packs, dedicated share cards and retry coverage for interrupted example downloads. Initial connections can still fail on affected networks.
+
 ## 0.7.0 · January 1, 2027
 
 - Published the MIT license, contributor instructions and a local build that uses local KV in development.

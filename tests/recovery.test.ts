@@ -7,6 +7,9 @@ test('network retry covers public documents and built assets only',()=>{
   const testRequest = (path:string, overrides={})=>eligible({
     url:new URL(path,origin).href, mode:'navigate', method:'GET', headers:new Headers(), ...overrides,
   },origin,new Set(['/','/diff']));
+  assert.ok(testRequest('/examples/merge.zip',{mode:'no-cors',destination:''}));
+  assert.equal(testRequest('/examples/unlisted.zip'),false);
+  assert.equal(testRequest('/examples/subtract.zip',{method:'POST'}),false);
   assert.ok(testRequest('/diff?utm_source=docs'));
   assert.ok(testRequest('/_astro/file.js',{mode:'cors',destination:'script'}));
   for (const path of ['/api/auth/me','/login','/auth/verify','/dashboard','/email-prefs','https://example.net/']) {

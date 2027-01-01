@@ -26,14 +26,14 @@ for (const slug of publishedPosts) {
   assert.ok(urls.includes(url) && directory.includes(url) && feed.includes('<link>'+url+'</link>'),url);
 }
 assert.ok(urls.includes(origin+'/csv-examples'));
-for (const name of ['csv-import-review','lookup','mapper']) {
+for (const name of ['csv-import-review','lookup','mapper','merge','subtract']) {
   const pack = unzipSync(await read('examples/'+name+'.zip'));
   assert.ok(strFromU8(pack['expected.csv']).trim().split('\n').length>=3);
   assert.ok(pack['README.txt']);
 }
-for (const id of ['foviq','join','mapping','import']) {
+for (const id of ['foviq','join','mapping','import','merge','subtract']) {
   const png = await read('share/'+id+'.png');
   assert.equal(png.readUInt32BE(16),1200);
   assert.equal(png.readUInt32BE(20),630);
 }
-console.log('Verified',urls.length,'pages,',tools.length,'tools,',publishedPosts.length,'guides, 3 ZIP files and 4 share cards.');
+console.log('Verified',urls.length,'pages,',tools.length,'tools,',publishedPosts.length,'guides, 5 ZIP files and 6 share cards.');

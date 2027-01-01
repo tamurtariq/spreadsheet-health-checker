@@ -2,21 +2,22 @@
 import Layout from '../layouts/Layout.astro';
 import ToolsNav from './ToolsNav.astro';
 import SellerCheck from './SellerCheck';
-import { operationTools, sellerTools, groupTools, batchTools, transferTools } from '../lib/catalog';
+import { listTools, operationTools, sellerTools, groupTools, batchTools, transferTools } from '../lib/catalog';
 
-interface Props { kind: keyof typeof sellerTools | keyof typeof operationTools | keyof typeof groupTools | keyof typeof batchTools | keyof typeof transferTools; title: string; headline: string; intro: string }
+interface Props { kind: keyof typeof listTools | keyof typeof sellerTools | keyof typeof operationTools | keyof typeof groupTools | keyof typeof batchTools | keyof typeof transferTools; title: string; headline: string; intro: string }
 const {kind, title, headline, intro} = Astro.props;
-const tool = { ...sellerTools, ...operationTools, ...groupTools, ...batchTools, ...transferTools }[kind];
+const tool = { ...listTools, ...sellerTools, ...operationTools, ...groupTools, ...batchTools, ...transferTools }[kind];
+const list = kind === 'merge' || kind === 'subtract';
 const transfer = kind === 'lookup' || kind === 'mapper';
 const batch = transfer || kind === 'split' || kind === 'combine';
 const grouped = kind === 'join' || kind === 'totals';
 const seller = kind === 'etsy' || kind === 'shopify';
-const other = transfer ? transferTools[kind === 'mapper' ? 'lookup' : 'mapper']
+const other = list ? listTools[kind === 'merge' ? 'subtract' : 'merge'] : transfer ? transferTools[kind === 'mapper' ? 'lookup' : 'mapper']
   : batch ? batchTools[kind === 'split' ? 'combine' : 'split']
   : grouped ? groupTools[kind === 'join' ? 'totals' : 'join']
   : kind === 'contacts' ? {path:'/lead-csv-cleaner',name:'Lead CSV Cleaner'} : sellerTools[kind === 'shopify' ? 'etsy' : 'shopify'];
 ---
-<Layout title={title} description={tool.description} schema={{
+<Layout ogImage={list ? '/share/'+kind+'.png' : undefined} title={title} description={tool.description} schema={{
   '@type': 'WebApplication', name: tool.name, applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web browser', isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
@@ -24,7 +25,7 @@ const other = transfer ? transferTools[kind === 'mapper' ? 'lookup' : 'mapper']
   <ToolsNav />
   <main id="main-content">
     <header>
-      <strong>{grouped || batch ? 'Free spreadsheet tools' : kind === 'contacts' ? 'Free CRM tools' : 'Free seller tools'} <span> / </span> {tool.name}</strong>
+      <strong>{grouped || batch ? 'Free spreadsheet tools' : list || kind === 'contacts' ? 'Free CRM tools' : 'Free seller tools'} <span> / </span> {tool.name}</strong>
       <h1>{headline}</h1>
       <p>{intro}</p>
       <div class="privacy">
@@ -35,13 +36,14 @@ const other = transfer ? transferTools[kind === 'mapper' ? 'lookup' : 'mapper']
       </div>
     </header>
     {kind === 'shopify' || kind === 'etsy' ? <SellerCheck kind={kind} client:load /> : <slot name="checker" />}
-    {batch ? <p class="limits">Use UTF-8 CSVs with comma separators and unique headers. Limits across files are 50 MiB of input, 200,000 records, 100 columns and 1,000,000 cells. Output is limited to 80 MiB before compression.</p>
+    {batch || list ? <p class="limits">Use UTF-8 CSVs with comma separators and unique headers. Limits across files are 50 MiB of input, 200,000 records, 100 columns and 1,000,000 cells. Output is limited to 80 MiB before compression.</p>
       : <p class="limits">Use UTF-8 CSV files with a header and comma separators. Each file can contain up to 5 MiB, 20,000 records, 100 columns and 250,000 cells.</p>}
+    {list && <p class="limits">For unreliable connections, <a href="https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.8.0/foviq-lists-offline.zip">download both list tools for offline use</a>. Unzip and open index.html in your browser.</p>}
     <article>
       <slot />
       {seller && <Fragment><h2>How should I prepare amounts?</h2>
       <p>Use a single supported currency and plain numbers such as 1250.50. Omit currency symbols. Check the selected columns before running. If a file has no currency column, your selection applies to every row. No currency conversion takes place.</p></Fragment>}
-      <p>Row numbers count data records from 1 after the header, skipping empty lines. {batch ? 'Formula protection is on by default and changes formula-like text. Check the preview and import identifiers as text to preserve leading zeros.' : 'Downloaded reports prefix formula-like text with an apostrophe. Keep reports private and check any exceptions against the originals.'}</p>
+      <p>Row numbers count data records from 1 after the header, skipping empty lines. {list ? 'Downloads prefix formula-like cells with an apostrophe. Import identifiers as text to keep leading zeros.' : batch ? 'Formula protection is on by default and changes formula-like text. Check the preview and import identifiers as text to preserve leading zeros.' : 'Downloaded reports prefix formula-like text with an apostrophe. Keep reports private and check any exceptions against the originals.'}</p>
       <p>This independent tool has no connection to your accounts and cannot change your records.</p>
     </article>
     {kind === 'shopify' && <p>Checking quantities too? <a href={operationTools.stock.path}>Reconcile stock by location</a>.</p>}

@@ -1,3 +1,4 @@
+import './lists.test';
 import './recovery.test';
 import './transfer.test';
 import './batch.test';

@@ -1,0 +1,21 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import ListCleaner from '../components/ListCleaner';
+---
+<SellerPage kind="merge" title="Merge Duplicate CSV Rows by ID Without Losing Data | FOVIQ"
+  headline="Merge duplicate rows in a CSV"
+  intro="Fill empty fields from matching records. If two rows disagree, review the originals before choosing which value to keep.">
+  <ListCleaner slot="checker" mode="merge" client:load />
+  <h2>How do I combine rows with the same ID?</h2>
+  <ol>
+    <li>Choose your CSV and the column that identifies each record. Add a second key if an ID repeats across stores or teams.</li>
+    <li>Merge the rows. A group becomes one row when each field has at most one distinct nonblank value. Whitespace alone counts as blank.</li>
+    <li>Download the merged CSV, the rows set aside and the row report. The report links each input to its destination and numbers conflicting columns from 1, starting at the left.</li>
+  </ol>
+  <h2>What happens when two records disagree?</h2>
+  <p>In the <a href="/examples/merge.zip" download>six-row example</a>, ID 001 has a name in one row and a city in another. The output combines Alex and Leeds. ID 002 has both Lyon and Paris in column 3, so both rows go to review. ID 003 stays intact. The last row lacks an ID and also goes to review.</p>
+  <p>The result contains two output rows. One extra row supplied data to the first, and three rows were set aside. No first or last value wins a conflict.</p>
+  <h2>Should I match by email or record ID?</h2>
+  <p>Use a stable record ID when people share an inbox. Exact matching distinguishes 001 from 1 and A from a. Blank or padded keys go to review. Ignoring case and outer spaces keeps the first spelling in the output. Other fields still use exact text.</p>
+  <p>For several exports, <a href="/combine-csv-files">stack the CSVs by header</a> first. To bring a value across from another file while preserving each source row, use <a href="/csv-lookup">CSV Lookup</a>.</p>
+</SellerPage>

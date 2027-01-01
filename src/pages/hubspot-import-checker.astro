@@ -17,4 +17,6 @@ import OperationsCheck from '../components/OperationsCheck';
   <p>In the example, contact 001 would move from West to East. Contact 002 gains a missing region. The email for 003 differs from the export, so the report flags it and skips its proposed changes.</p>
   <h2>Can I use this as a dry run?</h2>
   <p>This is a comparison of the files you supply. An incomplete export can leave existing contacts unmatched. The checker skips empty incoming cells and flags whitespace-only changes. It cannot see secondary emails, import settings, property types or workflows. Review <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot’s import requirements</a> before proceeding. After the update, <a href="/diff">check the resulting export</a>.</p>
+  <h2>How can I prepare two contact exports?</h2>
+  <p><a href="/merge-duplicate-rows">Merge duplicate rows by contact ID</a> and inspect conflicting fields. Then <a href="/csv-list-subtraction">subtract the opt-out list</a> before checking the remaining CSV.</p>
 </SellerPage>

@@ -2,8 +2,10 @@ import { batchOutput, maxInput, parseBatch, type Options, type Sheet } from './b
 
 import { transferCsv, type Plan } from './transferCsv';
 
+import { cleanLists, type ListPlan } from './cleanLists';
+
 let sheets: Sheet[] = [];
-self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; template?: boolean; plan?: Plan; options?: Options; clear?: boolean }>) => {
+self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; template?: boolean; list?: ListPlan; plan?: Plan; options?: Options; clear?: boolean }>) => {
   if (data.clear) { sheets = []; return; }
   try {
     if (data.files) {
@@ -22,6 +24,9 @@ self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; template?: bool
         }
       }
       self.postMessage({ files:sheets.map(({ name,headers,rows })=>({name,headers,count:rows.length})) });
+    } else if (data.list) {
+      const result = cleanLists(sheets,data.list,ratio=>self.postMessage({status:'Checking rows · ' + Math.round(ratio*100) + '%'}));
+      self.postMessage({ result });
     } else if (data.plan) {
       const result = transferCsv(sheets,data.plan,ratio=>self.postMessage({status:'Preparing export · ' + Math.round(ratio*100) + '%'}));
       self.postMessage({ result });

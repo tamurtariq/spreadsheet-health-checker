@@ -1,0 +1,21 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import ListCleaner from '../components/ListCleaner';
+---
+<SellerPage kind="subtract" title="CSV List Subtraction | Remove Matching Rows and Opt-Outs"
+  headline="Remove rows in one CSV from another"
+  intro="Subtract an unsubscribe list, previous import or set of IDs from a larger CSV. See exactly which records were excluded and why.">
+  <ListCleaner slot="checker" mode="subtract" client:load />
+  <h2>How do I remove unsubscribed emails from a CSV?</h2>
+  <ol>
+    <li>Choose your full export as the source. Choose the current opt-out list as the exclusion file.</li>
+    <li>Match the email columns, even if their headings differ. The default ignores case and outer spaces. Turn that off for case-sensitive IDs.</li>
+    <li>Subtract the lists. Keep the remaining CSV and inspect the set-aside rows with the row report. Check your original consent records before contacting anyone.</li>
+  </ol>
+  <h2>What happens if an address appears twice?</h2>
+  <p>Every matching source row is excluded. In the <a href="/examples/subtract.zip" download>five-contact example</a>, two spellings of Jo’s address match two opt-out records. Both source rows are removed once each. Sam has no address and needs review. Lee and Kim remain.</p>
+  <p>The report names the first matching exclusion record and counts all matches. Repeated unmatched rows keep their original order. This operation is also called a left anti join.</p>
+  <h2>Which keys need review?</h2>
+  <p>Missing source keys are set aside. An empty key in a populated exclusion record stops the export. With exact matching, outer spaces also make a key invalid. Completely empty lines are skipped.</p>
+  <p>The tool compares text only. It does not validate addresses, combine aliases, remove plus tags or verify permission to send email. Check for typos and use the correct lists. For multiple suppression files, <a href="/combine-csv-files">combine the files</a> first. Before importing the result, <a href="/hubspot-import-checker">check the contact fields</a>.</p>
+</SellerPage>

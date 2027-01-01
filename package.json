@@ -1,7 +1,7 @@
 {
   "name": "spreadsheet-health-checker",
   "type": "module",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "license": "MIT",
   "description": "Browser-based CSV comparison, import verification, column mapping and spreadsheet health checks.",
@@ -15,6 +15,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "offline": "node scripts/offline.mjs",
     "test": "esbuild tests/report.test.ts --bundle --platform=node --packages=external --loader:.css=empty --format=esm --outfile=.astro/report.test.mjs && node --test .astro/report.test.mjs",
     "preview": "astro preview",
     "astro": "astro"

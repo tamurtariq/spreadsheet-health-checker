@@ -19,7 +19,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Open-source developer tools',
     projects.map(p => `- [${p.name}](${base}/open-source/${p.slug}/): ${p.summary}`).join('\n'),
     '## Guides',
-    `- [CSV examples and expected results](${base}/csv-examples): Three downloadable tests for imports, duplicate joins and column mapping.`,
+    `- [CSV examples and expected results](${base}/csv-examples): Five downloadable tests for imports, duplicate joins, column mapping, duplicate merging and list subtraction.`,
     `- [Guide feed](${base}/feed.xml): RSS updates.`,
     '- [FOVIQ Tools source](https://github.com/tamurtariq/spreadsheet-health-checker): Source, tests and local setup.',
     guides.map(post => `- [${post.data.title}](${base}/blog/${post.id}): ${post.data.description}`).join('\n'),

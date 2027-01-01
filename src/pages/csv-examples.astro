@@ -3,6 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import ToolsNav from '../components/ToolsNav.astro';
 import { guideTools } from '../lib/publicPages.mjs';
 const cases = [
+  {slug:'',pack:'merge',title:'Can I fill the blanks without losing conflicting values?',
+    files:'Six contacts with repeated IDs',metric:'3 to review',result:'Two rows combine into one. Keep a third record as it is. Set aside two conflicting cities and a missing ID.',
+    tool:{name:'Merge Duplicate Rows',href:'/merge-duplicate-rows'}},
+  {slug:'',pack:'subtract',title:'Which contacts remain after removing opt-outs?',
+    files:'Five contacts and two exclusions',metric:'2 remaining',result:'Two copies of a matching email are excluded. One missing email needs review. Lee and Kim remain.',
+    tool:{name:'CSV List Subtraction',href:'/csv-list-subtraction'}},
   {slug:'comparing-spreadsheet-versions',pack:'csv-import-review',title:'Did the import change the right fields?',
     files:'Before, after and approved updates',metric:'2 exceptions',result:'ID 002 missed a region change and gained an unexpected name edit. Sorting the records changes neither finding.'},
   {slug:'left-join-duplicate-rows',pack:'lookup',title:'Why did a join add two rows?',
@@ -12,9 +18,9 @@ const cases = [
 ];
 ---
 <Layout title="Free CSV Sample Files with Expected Results | FOVIQ Tools"
-  description="Download three worked CSV examples for import checks, duplicate joins and column mapping. Each ZIP contains synthetic inputs and an expected result."
+  description="Download five CSV examples for imports, joins, mapping, merging duplicates and list subtraction. Each ZIP contains synthetic inputs and an expected result."
   schema={{'@type':'CollectionPage',name:'CSV examples with expected results',mainEntity:{'@type':'ItemList',
-    itemListElement:cases.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.title,url:new URL('/blog/'+c.slug,Astro.site).href}))}}}>
+    itemListElement:cases.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.title,url:new URL(c.tool?.href ?? '/blog/'+c.slug,Astro.site).href}))}}}>
   <ToolsNav />
   <main id="main-content">
     <header>
@@ -23,14 +29,14 @@ const cases = [
       <p>Choose a question and download the example. Unzip the inputs, run the free tool and compare your result with the supplied CSV. Every record is fictional.</p>
     </header>
     {cases.map(c=>{
-      const tool=guideTools[c.slug as keyof typeof guideTools];
+      const tool=c.tool ?? guideTools[c.slug as keyof typeof guideTools];
       return <section id={c.pack}>
         <div class="summary"><span>{c.files}</span><strong>{c.metric}</strong></div>
         <h2>{c.title}</h2><p>{c.result}</p>
         <div class="actions">
           <a class="btn btn-primary" href={'/examples/'+c.pack+'.zip'} download>Download ZIP</a>
           <a href={tool.href}>{tool.name}</a>
-          <a href={'/blog/'+c.slug}>Walkthrough →</a>
+          {c.slug && <a href={'/blog/'+c.slug}>Walkthrough →</a>}
         </div>
       </section>;
     })}

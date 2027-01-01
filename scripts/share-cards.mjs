@@ -2,6 +2,8 @@ import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const cards = [
+  ['merge','CSV duplicate rows','Fill the blanks.','Catch the conflicts.', ['Input rows','Output rows','Review'], ['6','2','3']],
+  ['subtract','CSV list subtraction','Remove opt-outs','from a new export', ['Keep','Excluded','Review'], ['2','2','1']],
   ['foviq','CSV and spreadsheet tools','Check changes.','Keep your files local.', ['CSV import','Lookup','Mapping'], ['By ID','Two keys','Headers']],
   ['import','Import verification','Did the right','fields change?', ['ID','Target','After'], ['002','North','East']],
   ['join','CSV joins','Why did four rows','turn into six?', ['SKU','Orders','Prices'], ['001','2','2']],

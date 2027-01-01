@@ -20,6 +20,11 @@ export const batchTools = {
   combine: { path:'/combine-csv-files', name:'Combine CSV Files', description:'Stack CSV files by column name, map renamed fields and preview missing values. Optionally trace each row back to its source file.' },
 };
 
+export const listTools = {
+  merge: { path:'/merge-duplicate-rows', name:'Merge Duplicate Rows', description:'Merge duplicate CSV rows by ID or two columns. Fill missing fields, keep conflicting records separate and trace every row in a downloadable report.' },
+  subtract: { path:'/csv-list-subtraction', name:'CSV List Subtraction', description:'Remove rows in one CSV that appear in another. Match opt-outs by email or ID, save excluded rows and review missing keys locally in your browser.' },
+};
+
 export const transferTools = {
   lookup: { path:'/csv-lookup', name:'CSV Lookup', description:'Match two CSV files by one or two columns. Add values without multiplying rows, and download a report of duplicate keys and missing matches.' },
   mapper: { path:'/csv-column-mapper', name:'CSV Column Mapper', description:'Map CSV columns to an import template, set fixed values and check required fields. Download the mapped file and a separate row report.' },
@@ -35,7 +40,7 @@ const [compare, health, cleaner] = [
 export const categories = [
   { id:'office-tools', label:'Compare', title:'Compare and match records', tools:[compare, transferTools.lookup, groupTools.join, groupTools.totals] },
   { id:'prepare-csv', label:'Prepare CSV', title:'Prepare CSV files for import', tools:[transferTools.mapper, batchTools.combine, batchTools.split] },
-  { id:'data-quality', label:'Data quality', title:'Check data quality', tools:[health, cleaner, operationTools.contacts] },
+  { id:'data-quality', label:'Data quality', title:'Check data quality', tools:[listTools.merge, listTools.subtract, operationTools.contacts, health, cleaner] },
   { id:'seller-tools', label:'Sellers', title:'For online sellers', tools:[operationTools.stock, sellerTools.etsy, sellerTools.shopify] },
 ];
 export const utilities = categories.flatMap(category=>category.tools);
