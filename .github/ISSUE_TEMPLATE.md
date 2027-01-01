@@ -1,8 +1,3 @@
----
-name: Reproducible case
-about: Report a spreadsheet discrepancy, navigation problem or guide correction
----
-
 ## Tool or guide
 
 Page URL, browser, OS and version or commit.

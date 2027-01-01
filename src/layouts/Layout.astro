@@ -63,9 +63,17 @@ const canonicalURL = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 		<slot />
 		{import.meta.env.PROD && <script is:inline>
 			if ('serviceWorker' in navigator && window.isSecureContext && window === window.top) {
-				navigator.serviceWorker.register('/recovery.js', {type:'module'}).catch(() => {
-					// Browsers without a service worker still use ordinary network requests.
-				});
+				const install = async (attempt = 0) => {
+					try {
+						await navigator.serviceWorker.register('/recovery.js', {type:'module'});
+					} catch (error) {
+						// Registration itself may lose the connection. Never retry policy errors.
+						if (error instanceof TypeError && attempt < 2 && navigator.onLine) {
+							setTimeout(() => install(attempt + 1), attempt === 0 ? 600 : 1800);
+						}
+					}
+				};
+				install();
 			}
 		</script>}
 	</body>
