@@ -28,6 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
     '- [PageRoost workspace imports](https://github.com/tamurtariq/pageroost/blob/main/docs/m34.md) compares two project sizes in source builds.',
     '- [PageRoost concurrent returns](https://github.com/tamurtariq/pageroost/blob/main/docs/m35.md) compares four Python sessions using the direct API and MCP on WSL2.',
     '- [PageRoost MCP routing](https://github.com/tamurtariq/pageroost/blob/main/docs/m36.md) measures parked session requests, concurrent restores and process sharing within one trusted project.',
+    '- [PageRoost Python read-ahead](https://github.com/tamurtariq/pageroost/blob/main/docs/m37.md) compares resume latency, first-test timing and major page faults on two WSL2 boots.',
     ...projects.filter(p => p.slug === 'pageroost').map(p =>
       `- [PageRoost ${p.version} developer preview](https://github.com/tamurtariq/pageroost/releases/tag/${p.version}): Ubuntu x86-64 installation, release checksums and KVM test results.`),
     projects.map(p => `- [${p.name} source](https://github.com/tamurtariq/${p.slug}): ${p.language} project on GitHub.`).join('\n'),

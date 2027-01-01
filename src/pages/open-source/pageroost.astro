@@ -43,7 +43,8 @@ const questions = [
     programmingLanguage:'Rust', version, license:'https://opensource.org/license/mit',
     subjectOf:[{ '@type':'TechArticle', name:'PageRoost workspace import measurements', url:`${docs}/m34.md` },
                { '@type':'TechArticle', name:'Four simultaneous Python session returns', url:`${docs}/m35.md` },
-               { '@type':'TechArticle', name:'Concurrent MCP session routing', url:`${docs}/m36.md` }],
+               { '@type':'TechArticle', name:'Concurrent MCP session routing', url:`${docs}/m36.md` },
+               { '@type':'TechArticle', name:'Python read-ahead across two WSL2 boots', url:`${docs}/m37.md` }],
     mentions:{'@type':'SoftwareSourceCode', name:'PageRoost MCP', codeRepository:adapter,
       programmingLanguage:'Python', license:'https://opensource.org/license/mit'},
     runtimePlatform:'Linux x86-64 with KVM and systemd', image:social,
@@ -161,6 +162,7 @@ const questions = [
         <p><a href={`${docs}/m30.md`}>See the M30 experiment ↗</a></p>
         <p>Source builds on WSL2 · In <a href={`${docs}/m35.md`}>26 rounds per client path</a>, the median time for all four Python sessions to resume and finish testing was 637 ms directly and 825 ms with four MCP processes. Both paths used the same guest. The study could not isolate the cost of MCP.</p>
         <p><a href={`${docs}/m34.md`}>Compare imports with 1,024 and 1,920 files ↗</a></p>
+        <p>In a <a href={`${docs}/m37.md`}>two-boot Python study</a>, prioritizing wake pages reduced median time for four sessions to resume on both boots. Major faults increased, and first-test results were mixed.</p>
       </div>
     </section>
     <section class="wrap split faq">
