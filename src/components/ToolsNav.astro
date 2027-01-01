@@ -12,7 +12,7 @@ const { logoText = 'FOVIQ Tools' } = Astro.props;
 
 const TOOLS = [
   { href: '/spreadsheet-health-checker', label: 'Health Checker' },
-  { href: '/diff', label: 'Diff Checker' },
+  { href: '/diff', label: 'Compare CSV' },
   { href: '/lead-csv-cleaner', label: 'Lead CSV Cleaner' },
   { href: '/#open-source', label: 'Open source' },
   { href: '/blog', label: 'Guides' },
@@ -51,7 +51,6 @@ const currentPath = normalize(Astro.url.pathname);
     </button>
     <div id="nav-auth" class="nav-auth">
       <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
-      <a href="/login" class="btn btn-primary btn-sm">Get Started Free</a>
     </div>
   </div>
 </nav>
@@ -256,9 +255,11 @@ const currentPath = normalize(Astro.url.pathname);
   }
 
   @media (max-width: 768px) {
-    .nav-bar { flex-direction: column; align-items: stretch; gap: 0.875rem; }
+    .nav-bar { position: static; padding: .75rem 1rem; gap: .5rem; }
     .nav-right { justify-content: center; }
-    .tools-links { order: initial; flex-basis: auto; justify-content: center; gap: .25rem 1rem; }
-    .nav-auth { justify-content: center; flex-wrap: wrap; }
+    .tools-links { gap: .15rem 1rem; }
+    .tools-link { min-height: 32px; }
+    .nav-auth :global(.user-email) { display: none; }
+    .nav-auth :global(.user-menu) { display: flex; gap: .25rem; }
   }
 </style>

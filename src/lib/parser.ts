@@ -1,4 +1,4 @@
-import Papa from 'papaparse';
+import { parseCsvRows } from './csvRows';
 import * as XLSX from 'xlsx';
 
 export interface Cell {
@@ -38,44 +38,23 @@ function parseCellAddress(address: string): { row: number; col: number } {
   return { col: columnToIndex(match[1]), row: parseInt(match[2], 10) - 1 };
 }
 
+// Keep the CSV worker as a Vite module. Papa's generated inline worker can
+// fail to initialize in an optimized bundle, leaving the UI waiting forever.
 export async function parseCSV(file: File, useWorker = true): Promise<ParsedFile> {
-  return new Promise((resolve, reject) => {
-    Papa.parse(file, {
-      header: false,
-      skipEmptyLines: false,
-      worker: useWorker,
-      complete: (results) => {
-        const data = results.data as unknown[][];
-        const cells: Cell[] = [];
-        
-        data.forEach((row, rowIndex) => {
-          row.forEach((value, colIndex) => {
-            if (value !== null && value !== undefined && value !== '') {
-              cells.push({
-                row: rowIndex,
-                col: colIndex,
-                value,
-                formattedValue: String(value),
-              });
-            }
-          });
-        });
-
-        resolve({
-          fileName: file.name,
-          fileType: 'csv',
-          parsedAt: new Date(),
-          sheets: [{
-            name: 'Sheet1',
-            cells,
-            rowCount: data.length,
-            colCount: data[0]?.length || 0,
-          }],
-        });
-      },
-      error: (error) => reject(error),
-    });
-  });
+  if (useWorker && typeof Worker !== 'undefined') {
+    const worker = new Worker(new URL('./csv.worker.ts', import.meta.url), { type: 'module' });
+    try {
+      return await new Promise<ParsedFile>((resolve, reject) => {
+        worker.onmessage = ({ data }) => data.error ? reject(new Error(data.error)) : resolve(data.parsed);
+        worker.onerror = () => reject(new Error('Could not start the CSV reader. Reload and try again.'));
+        worker.onmessageerror = () => reject(new Error('Could not read the CSV result.'));
+        worker.postMessage(file);
+      });
+    } finally {
+      worker.terminate();
+    }
+  }
+  return parseCsvRows(file);
 }
 
 export async function parseXLSX(file: File): Promise<ParsedFile> {

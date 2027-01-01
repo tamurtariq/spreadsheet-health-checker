@@ -7,7 +7,7 @@ import '../styles/components.css';
 const description = 'Check Excel and CSV files in your browser for formula errors, inconsistent data and structural problems. Get a health report without uploading your file.';
 ---
 
-<Layout title="Spreadsheet Health Checker - FOVIQ Tools" description={description}>
+<Layout title="Check Excel Formulas and CSV Data | FOVIQ Tools" description={description} schema={{ '@type': 'WebApplication', name: 'Spreadsheet Health Checker', applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', isAccessibleForFree: true }}>
   <main class="main" id="main-content">
     <header class="tool-header">
       <ToolsNav />
@@ -17,7 +17,7 @@ const description = 'Check Excel and CSV files in your browser for formula error
         <p class="tagline">{description}</p>
         <div class="hero-badges">
           <span class="badge" data-tone="brand">Privacy first</span>
-          <span class="badge" data-tone="brand">Instant results</span>
+          <span class="badge" data-tone="brand">CSV report</span>
           <span class="badge" data-tone="brand">CSV &amp; Excel</span>
         </div>
       </div>
@@ -27,27 +27,32 @@ const description = 'Check Excel and CSV files in your browser for formula error
       <Analyzer client:load />
     </div>
 
+    <section class="method">
+      <h2>What does the score mean?</h2>
+      <p>Start with the highest severity findings. The score starts at 100 and subtracts 25 per critical finding, 10 per high, 4 per medium and 1 per low, down to zero. It cannot confirm that your formulas match your business rules or recalculate a workbook. Save an up-to-date copy before checking it.</p>
+      <p>For example, two populated cells at A1 and J11 leave 108 of 110 positions empty. A zero, a false value or a formula counts as occupied. The checker treats a text-heavy first row as a likely header.</p>
+    </section>
     <section class="features">
       <div class="feature card">
         <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
         </div>
         <h3>Formula validation</h3>
-        <p>Check for broken references and inconsistent formulas. <a href="/blog/excel-formula-errors">Trace an Excel formula error to its source</a>.</p>
+        <p>Check for broken references and formula errors. <a href="/blog/excel-formula-errors">Trace an Excel formula error to its source</a>.</p>
       </div>
       <div class="feature card">
         <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11H3v10h6zM21 3h-6v18h6zM15 7H9v14h6z" /></svg>
         </div>
         <h3>Data quality checks</h3>
-        <p>Identifies mixed types, numbers stored as text, duplicate keys, whitespace anomalies, and blank clusters.</p>
+        <p>Checks for mixed types, whitespace and repeated IDs, SKUs or emails. A repeated value may be intentional.</p>
       </div>
       <div class="feature card">
         <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
         </div>
         <h3>Structure analysis</h3>
-        <p>Finds hidden rows/columns with data, oversized sheets, trailing empty rows/columns, and sparse data.</p>
+        <p>Flags large sheets and sparsely populated ranges. Review hidden rows and formatting in Excel.</p>
       </div>
     </section>
     <p style="text-align: center; padding: 1rem">
@@ -56,6 +61,7 @@ const description = 'Check Excel and CSV files in your browser for formula error
   </main>
 
   <style>
+    .method { width: min(72ch, 100%); margin: auto; padding: 1rem; }
     .main {
       min-height: 100vh;
       display: flex;

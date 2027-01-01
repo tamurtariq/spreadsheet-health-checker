@@ -2,12 +2,13 @@
 title: "Data Quality Checks Every Spreadsheet Needs"
 description: "Essential data quality validation techniques for spreadsheets: mixed types, numbers stored as text, duplicate keys, whitespace anomalies, and blank clusters."
 pubDate: 2026-09-18
+updatedDate: 2027-01-01
 tags: ["data-quality", "spreadsheet-validation", "data-cleaning", "excel-best-practices"]
 ---
 
 # Data Quality Checks Every Spreadsheet Needs
 
-Poor data quality costs organizations an average of **$12.9 million annually** (Gartner). Yet most spreadsheets lack basic validation. Here are the critical checks every spreadsheet should pass.
+Before an import, check that every record has a stable identifier. A repeated region like West is normal. A repeated order ID may mean two rows will update the same order. Keep the original export so you can [verify the changes by ID](/diff) afterwards.
 
 ## 1. Mixed Data Types in Columns
 
@@ -21,7 +22,7 @@ A single column should contain one data type. Mixed types cause:
 
 ## 2. Numbers Stored as Text
 
-The #1 silent killer of spreadsheet accuracy. Symptoms:
+Keep identifiers with leading zeros as text. Check numeric amounts when you see these symptoms.
 - `SUM()` returns 0 for visible numbers
 - `VLOOKUP` fails to match
 - Sorting puts "10" before "2"
@@ -54,8 +55,8 @@ Large empty regions often indicate:
 
 Spreadsheet Health Checker runs all these checks automatically:
 - **Mixed types** → High severity
-- **Numbers as text** → Medium severity  
-- **Duplicate keys** → High severity
+- **Numeric text in Excel** → Medium severity in non-ID columns
+- **Repeated ID, SKU or email values** → High severity
 - **Whitespace** → Low severity
 - **Blank clusters** → Low severity
 

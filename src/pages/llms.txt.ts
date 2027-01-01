@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { utilities } from '../lib/catalog';
 import { projects } from '../lib/projects';
 import { publishedPosts } from '../lib/publicPages.mjs';
 import { getCollection } from 'astro:content';
@@ -14,16 +15,13 @@ export const GET: APIRoute = async ({ site }) => {
     '# FOVIQ Tools',
     '> Browser-based spreadsheet utilities and open-source developer tools. The developer tools run locally on the user’s machine.',
     '## Spreadsheet utilities',
-    [
-      `- [Spreadsheet Health Checker](${base}/spreadsheet-health-checker): Scan a spreadsheet for formula, data and structural issues.`,
-      `- [Spreadsheet Diff Checker](${base}/diff): Compare spreadsheet versions cell by cell.`,
-      `- [Lead CSV Cleaner](${base}/lead-csv-cleaner): Clean and deduplicate contact lists before import.`,
-    ].join('\n'),
+    utilities.map(t => `- [${t.name}](${base}${t.path}): ${t.description}`).join('\n'),
     '## Open-source developer tools',
     projects.map(p => `- [${p.name}](${base}/open-source/${p.slug}/): ${p.summary}`).join('\n'),
     '## Guides',
     guides.map(post => `- [${post.data.title}](${base}/blog/${post.id}): ${post.data.description}`).join('\n'),
     '## Optional',
+    `- [Tool catalog](${base}/tools.jsonl): One public tool per JSON line.`,
     '- [PageRoost MCP](https://github.com/tamurtariq/pageroost-mcp): Standalone MIT adapter for Claude Code on Linux or WSL2. Editing and patch export require a PageRoost source build with M32 support.',
     '- [PageRoost workspace imports](https://github.com/tamurtariq/pageroost/blob/main/docs/m34.md) compares two project sizes in source builds.',
     '- [PageRoost concurrent returns](https://github.com/tamurtariq/pageroost/blob/main/docs/m35.md) compares four Python sessions using the direct API and MCP on WSL2.',

@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "test": "esbuild tests/report.test.ts --bundle --platform=node --packages=external --loader:.css=empty --outfile=.astro/report.test.cjs && node --test .astro/report.test.cjs",
+    "test": "esbuild tests/report.test.ts --bundle --platform=node --packages=external --loader:.css=empty --format=esm --outfile=.astro/report.test.mjs && node --test .astro/report.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

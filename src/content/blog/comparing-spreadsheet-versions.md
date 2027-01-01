@@ -1,66 +1,37 @@
 ---
-title: "How to Compare Two Excel Files and Spot Every Difference"
-description: "Step-by-step guide to comparing spreadsheet versions: cell-by-cell diff, formula changes, value changes, and automated comparison tools."
+title: "How to compare two Excel files when rows move"
+description: "Match rows by ID when a spreadsheet has been sorted. See when cell comparison works better and how to catch unexpected changes after an import."
 pubDate: 2026-09-15
-tags: ["excel-diff", "version-comparison", "spreadsheet-audit", "pro-features"]
+updatedDate: 2027-01-01
+tags: ["excel", "csv", "import-review"]
 ---
 
-# How to Compare Two Excel Files and Spot Every Difference
+# How to compare two Excel files when rows move
 
-Whether you're auditing financial models, reviewing colleague edits, or tracking changes over time, comparing spreadsheet versions is essential — but Excel's built-in "Compare Files" is limited.
+If someone sorted the rows, match records by a stable ID first. Comparing cell B2 in each version only makes sense when B2 still belongs to the same record. For a workbook with a fixed layout, compare cells and formulas directly.
 
-## Manual Comparison Methods (and Why They Fail)
+## Did the import make the right changes?
 
-| Method | Pros | Cons |
-|--------|------|------|
-| Side-by-side view | Free, built-in | Manual, error-prone, no formula diff |
-| Conditional formatting | Highlights value changes | Misses formula/structural changes |
-| Inquire add-in | Basic cell diff | Slow, no formula comparison, Windows only |
-| Power Query | Programmatic | Complex setup, steep learning curve |
+Start with a copy of each workbook. Save the relevant sheets as UTF-8 CSV files with the same headers. Keep IDs as text so that `001` stays distinct from `1`. Open the [CSV import checker](/diff) and select **Try an example** to reproduce this case.
 
-## What You Actually Need to Compare
+| ID | Before | Approved region | After | Result |
+| --- | --- | --- | --- | --- |
+| 001 | Ada, East | West | Ada, West | Target matched |
+| 002 | Sam, East | North | Samuel, East | Missed region and unexpected name |
+| 003 | Lin, West | No update | Lin, West | Unchanged |
 
-1. **Value changes** - Cell content differences
-2. **Formula changes** - Logic modifications (critical for audits)
-3. **Structural changes** - Added/removed rows, columns, sheets
-4. **Formatting changes** - Number formats, conditional formats
-5. **Metadata changes** - Named ranges, data validation, comments
+In the second export, Lin moved to the top. Matching by ID avoids reporting that move as an edit. A two-file comparison shows the name change, but it cannot tell that Sam's region should have changed. Supply the third file to test both expectations.
 
-## Automated Diff: Spreadsheet Health Checker Pro
+```csv
+ID,Region
+001,West
+002,North
+```
 
-Our **Diff Checker** (Pro/Team feature) provides:
+Only include columns you want to update. A blank region in the approved file means the target is blank. If two invoices share a customer ID, choose an invoice ID instead. If no column is unique, resolve that ambiguity before comparing.
 
-- **Cell-by-cell comparison** keyed by sheet + row + column
-- **Formula-aware diffing** — sees logic changes, not just results
-- **Four change types**: Added, Removed, Changed, Formula Changed
-- **Severity-colored view** — Green (added), Red (removed), Yellow (changed), Orange (formula)
-- **Filtered views** — Focus on what matters
-- **CSV export** — For audit trails or Jira tickets
+## Did a formula change even though the number stayed the same?
 
-## Use Cases
+In a workbook, try replacing `=5+5` with `=2*5`. Both cells display 10. A CSV export loses the formulas. Keep the original Excel files and use a cell comparison that reads formulas, such as [Microsoft Spreadsheet Compare](https://support.microsoft.com/en-gb/excel/compare-two-versions-of-a-workbook-by-using-spreadsheet-compare) on supported installations, or the Pro and Team workbook option on [FOVIQ Tools](/diff).
 
-### Financial Model Review
-> "CFO changed the revenue growth assumption from 5% to 7% in cell B12. Formula changed from `=B10*1.05` to `=B10*1.07`."
-
-### Collaborative Editing
-> "Three team members edited the budget. Diff shows who added rows, who changed formulas, who fixed typos."
-
-### Version Control
-> "Monthly snapshot comparison catches drift before it compounds."
-
-## How It Works
-
-1. Upload **Original** and **New** version (CSV or Excel)
-2. Tool parses both client-side (privacy-first)
-3. Compares every cell by coordinate
-4. Categorizes: Added / Removed / Changed / Formula Changed
-5. Interactive results with filters and export
-
-## Best Practices
-
-1. **Compare regularly** - Weekly for active models
-2. **Focus on formulas** - Value changes are symptoms; formula changes are causes
-3. **Document intent** - Add comments when making structural changes
-4. **Archive versions** - Keep monthly snapshots
-
-Try the [Diff Checker](/diff) (Pro feature) from [FOVIQ Tools](/).
+Compare matching sheet names and coordinates. A renamed sheet can look like a removal and an addition. Use version history to identify the editor. Review hidden rows, formatting, macros and permissions separately.

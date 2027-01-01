@@ -16,30 +16,30 @@ const TOOLS = [
   },
   {
     href: '/diff',
-    name: 'Diff Checker',
-    description: 'Compare two workbooks by cell address to find changed values and formulas, even when the totals match.',
-    tag: 'Pro',
+    name: 'CSV Import Checker',
+    description: 'Match records by ID across two exports. Check approved updates and download missed edits and unexpected changes.',
+    tag: 'Free',
     icon: 'M17 3v18M7 3v18M3 8h4M3 16h4M17 8h4M17 16h4',
   },
   {
     href: '/lead-csv-cleaner',
     name: 'Lead CSV Cleaner',
-    description: 'Validate, normalize, and deduplicate lead lists so they import cleanly into your CRM.',
-    tag: 'Free',
+    description: 'Preview email format and whitespace issues. Advanced cleaning and CSV download require Pro or Team.',
+    tag: 'Free preview',
     icon: 'M20 6 9 17l-5-5',
   },
 ];
 
 const TRUST = [
   { title: 'Client-side by design', body: 'Files are processed in your browser. Nothing is uploaded to a server.' },
-  { title: 'Instant results', body: 'No queues, no processing wait — analysis runs the moment you drop a file.' },
-  { title: 'Works with your files', body: 'Native support for CSV and Excel (.xlsx) workbooks, no conversion needed.' },
+  { title: 'Check an example', body: 'Use the sample import to see one missed update and one unexpected change without choosing a file.' },
+  { title: 'Works with your files', body: 'Use CSV for import checks. The health checker and lead cleaner also read Excel workbooks.' },
 ];
 const guides = (await getCollection('blog', post => post.data.pubDate <= new Date()))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
 ---
 
-<Layout title="FOVIQ Tools — Spreadsheet utilities and open-source developer tools" schema={{ '@type': 'WebSite', name: 'FOVIQ Tools' }} description="Check spreadsheets and clean CSV files in your browser. Explore open-source command-line tools for testing coding agents, managing servers and shortening test logs.">
+<Layout title="FOVIQ Tools — Spreadsheet utilities and open-source developer tools" schema={{ '@type': 'WebSite', name: 'FOVIQ Tools' }} description="Compare CSV imports and check spreadsheets in your browser. Explore open-source command-line tools for testing coding agents, managing servers and shortening test logs.">
   <Fragment slot="head">
     <meta name="google-site-verification" content="lzgnJVpNBXxPeYzWCCJxUccV_8Znnw_Zry14PDS_jvg" />
     <ToolfoundVerification />
@@ -49,15 +49,15 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
 
     <header class="hero">
       <p class="eyebrow">FOVIQ Tools</p>
-      <h1>Spreadsheet tools and open-source developer utilities</h1>
-      <p class="tagline">Check your data in the browser or run a coding agent experiment from your terminal.</p>
+      <h1>Check what changed in your spreadsheet</h1>
+      <p class="tagline">Compare exports by ID, check Excel formulas or review a lead list. Your files stay in your browser.</p>
       <div class="hero-cta">
-        <a href="/spreadsheet-health-checker" class="btn btn-primary btn-lg">
-          Try Health Checker Free
+        <a href="/diff" class="btn btn-primary btn-lg">
+          Compare CSV files
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
         <a href="#open-source" class="btn btn-secondary btn-lg">Explore open source</a>
-        <a href="/blog" class="btn btn-secondary btn-lg">Browse guides</a>
+
       </div>
     </header>
 
@@ -126,9 +126,11 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
         ))}
       </div>
     </section>
+    <footer><a href="/llms.txt">Site directory</a> · <a href="/tools.jsonl">Tool catalog (JSONL)</a></footer>
   </main>
 
   <style>
+    footer { text-align: center; padding: 1rem; font-size: .875rem; }
     .main {
       min-height: 100vh;
       display: flex;
@@ -138,7 +140,7 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
     .hero {
       max-width: 720px;
       margin: 0 auto;
-      padding: var(--space-16) var(--space-8) var(--space-12);
+      padding: var(--space-10) var(--space-8) var(--space-6);
       text-align: center;
     }
 
@@ -163,7 +165,7 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
     .tagline {
       margin: 0 auto var(--space-8);
       font-size: var(--text-lg);
-      color: var(--color-text-muted);
+      color: var(--color-text-secondary);
       line-height: 1.6;
       max-width: 540px;
     }
@@ -174,6 +176,8 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
       justify-content: center;
       flex-wrap: wrap;
     }
+
+    .hero-cta .btn-primary { background: #424db9; }
 
     .hero-cta svg {
       width: 18px;
@@ -194,7 +198,7 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--color-text-faint);
+      color: var(--color-text-secondary);
     }
 
     .tools-grid {
@@ -248,7 +252,7 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
     .tool-card p {
       margin: 0;
       flex: 1;
-      color: var(--color-text-muted);
+      color: var(--color-text-secondary);
       line-height: 1.6;
       font-size: var(--text-sm);
     }
@@ -297,13 +301,13 @@ const guides = (await getCollection('blog', post => post.data.pubDate <= new Dat
 
     .trust-item p {
       margin: 0;
-      color: var(--color-text-muted);
+      color: var(--color-text-secondary);
       line-height: 1.6;
       font-size: var(--text-sm);
     }
 
     @media (max-width: 768px) {
-      .hero { padding: var(--space-12) var(--space-4) var(--space-8); }
+      .hero { padding: var(--space-6) var(--space-4) var(--space-4); }
       .hero h1 { font-size: var(--text-3xl); }
       .tagline { font-size: var(--text-base); }
       .tools-section, .trust-section { padding-left: var(--space-4); padding-right: var(--space-4); }

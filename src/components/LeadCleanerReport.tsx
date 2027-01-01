@@ -19,7 +19,7 @@ const ROLE_LABELS: Record<FieldRole, string> = {
   lastName: 'Last Name',
   fullName: 'Full Name',
   company: 'Company',
-  other: 'Other (no cleaning)',
+  other: 'Other (trim whitespace)',
 };
 
 const ACTION_COLORS: Record<CleaningActionType, { bg: string; border: string; text: string }> = {
@@ -70,6 +70,7 @@ export default function LeadCleanerReport({ result, fileName, isPaid, onOverride
     link.href = URL.createObjectURL(blob);
     link.download = `${fileName.replace(/\.[^.]+$/, '')}-cleaned.csv`;
     link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
 
   return (
@@ -92,7 +93,7 @@ export default function LeadCleanerReport({ result, fileName, isPaid, onOverride
           </div>
           <div className="summary-item">
             <span className="summary-value">{result.summary.duplicatesRemoved}</span>
-            <span className="summary-label">Duplicates Removed</span>
+            <span className="summary-label">Identical Rows Removed</span>
           </div>
           <div className="summary-item">
             <span className="summary-value">{result.summary.invalidEmails}</span>
@@ -109,16 +110,14 @@ export default function LeadCleanerReport({ result, fileName, isPaid, onOverride
         </div>
       </div>
 
+      {result.removedRows.length > 0 && <details>
+        <summary>Review {result.removedRows.length} excluded rows</summary>
+        <p>Rows {result.removedRows.map(r => r.row + 1).join(', ')} matched earlier rows after cleaning. The first copy was kept.</p>
+      </details>}
       {!isPaid && (
         <div className="free-tier-notice">
           <strong>Free plan:</strong> email validation and whitespace trimming only.{' '}
-          <button
-            className="upgrade-link"
-            onClick={() => setUpgradeModalMessage("We're finishing up billing so you can upgrade in-app. In the meantime, reach out and we'll get you set up directly.")}
-          >
-            Upgrade to Pro
-          </button>{' '}
-          for deduplication, phone formatting, name/company standardization, and CSV export.
+          Pro and Team include identical-row removal, US and Canadian phone formatting, name and company cleanup, and CSV download.
         </div>
       )}
 
@@ -131,7 +130,7 @@ export default function LeadCleanerReport({ result, fileName, isPaid, onOverride
           {result.mappings.map(mapping => (
             <div className="column-mapping-item" key={mapping.col}>
               <span className="column-mapping-header">{mapping.header}</span>
-              <select
+              <select aria-label={`Field type for ${mapping.header || mapping.col + 1}`}
                 className="column-mapping-select"
                 value={mapping.role}
                 onChange={e => onOverrideRole(mapping.col, e.target.value as FieldRole)}
@@ -158,13 +157,13 @@ export default function LeadCleanerReport({ result, fileName, isPaid, onOverride
         ) : (
           <button
             className="export-btn"
-            onClick={() => setUpgradeModalMessage("Exporting your cleaned file is a Pro feature. We're finishing up billing so you can upgrade in-app - reach out in the meantime and we'll get you set up directly.")}
+            onClick={() => setUpgradeModalMessage("Cleaned CSV downloads require an existing Pro or Team plan. New subscriptions are unavailable here.")}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
-            Upgrade to Download CSV
+            CSV download options
           </button>
         )}
         <button className="new-analysis-btn" onClick={onNewCleaning}>
@@ -177,7 +176,7 @@ export default function LeadCleanerReport({ result, fileName, isPaid, onOverride
       </div>
 
       <div className="findings-list">
-        {result.summary.actions.length === 0 ? (
+        {result.summary.actions.length === 0 && !result.removedRows.length ? (
           <div className="no-findings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />

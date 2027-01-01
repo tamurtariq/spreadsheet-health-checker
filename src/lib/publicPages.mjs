@@ -1,6 +1,6 @@
 // Only approved posts enter the content collection or sitemap.
 export const guideTools = {
-  'comparing-spreadsheet-versions': { name: 'Spreadsheet Diff Checker', href: '/diff' },
+  'comparing-spreadsheet-versions': { name: 'CSV Import Checker', href: '/diff' },
   'data-quality-checks': { name: 'Lead CSV Cleaner', href: '/lead-csv-cleaner' },
   'excel-formula-errors': { name: 'Spreadsheet Health Checker', href: '/spreadsheet-health-checker' },
   patchtrial: { name: 'PatchTrial', href: '/open-source/patchtrial/' },

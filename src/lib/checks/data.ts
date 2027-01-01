@@ -1,5 +1,6 @@
 import type { ParsedFile, Cell } from '../parser';
-import type { Finding, Severity } from './types';
+import { detectHeaderRow } from '../cleaning/columns';
+import type { Finding } from './types';
 import { createFinding } from './types';
 
 function inferType(value: unknown): string {
@@ -25,8 +26,22 @@ export function runDataQualityChecks(parsed: ParsedFile): Finding[] {
     const colCount = sheet.colCount;
     const rowCount = sheet.rowCount;
     
-    for (let col = 0; col < colCount; col++) {
-      const colCells = sheet.cells.filter(c => c.col === col);
+    const header = detectHeaderRow(sheet);
+    const columns = new Map<number, Cell[]>();
+    const populated = new Set<number>();
+    let filled = 0;
+    for (const cell of sheet.cells) {
+      if (cell.formula || String(cell.value ?? '').trim()) {
+        populated.add(cell.row);
+        filled++;
+      }
+      if (header && cell.row === 0) continue;
+      if (!columns.has(cell.col)) columns.set(cell.col, []);
+      columns.get(cell.col)!.push(cell);
+    }
+
+    for (const [col, colCells] of columns) {
+      const identifier = /^(?:id|sku|email|[\w ]+[ _-]id)$/i.test(header?.[col] ?? '');
       if (colCells.length === 0) continue;
       
       const types = colCells.map(c => inferType(c.value));
@@ -50,7 +65,7 @@ export function runDataQualityChecks(parsed: ParsedFile): Finding[] {
       }
       
       const numberAsTextCount = types.filter(t => t === 'number-as-text').length;
-      if (numberAsTextCount > 0 && numberAsTextCount / nonEmptyTypes.length > 0.5) {
+      if (!identifier && parsed.fileType === 'xlsx' && numberAsTextCount > 0 && numberAsTextCount / nonEmptyTypes.length > 0.5) {
         findings.push(createFinding(
           'medium',
           'data',
@@ -63,7 +78,7 @@ export function runDataQualityChecks(parsed: ParsedFile): Finding[] {
       
       const values = colCells.map(c => c.value?.toString().trim()).filter(Boolean);
       const uniqueValues = new Set(values);
-      if (values.length !== uniqueValues.size) {
+      if (identifier && values.length !== uniqueValues.size) {
         const duplicates = values.length - uniqueValues.size;
         findings.push(createFinding(
           'high',
@@ -92,25 +107,25 @@ export function runDataQualityChecks(parsed: ParsedFile): Finding[] {
       }
     }
     
-    const emptyCells = sheet.cells.filter(c => !c.value || String(c.value).trim() === '');
     const totalPossibleCells = rowCount * colCount;
-    const emptyRatio = emptyCells.length / totalPossibleCells;
+    const emptyCells = totalPossibleCells - filled;
+    const emptyRatio = totalPossibleCells ? emptyCells / totalPossibleCells : 0;
     
     if (emptyRatio > 0.5 && totalPossibleCells > 100) {
       findings.push(createFinding(
         'low',
         'data',
         'High Sparsity',
-        `Sheet is ${Math.round(emptyRatio * 100)}% empty (${emptyCells.length}/${totalPossibleCells} cells)`,
+        `Sheet is ${Math.round(emptyRatio * 100)}% empty (${emptyCells}/${totalPossibleCells} cells)`,
         sheet.name,
-        { affectedCells: emptyCells.length, suggestion: 'Consider removing unused rows/columns' }
+        { affectedCells: emptyCells, suggestion: 'Consider removing unused rows/columns' }
       ));
     }
     
     let blankClusterSize = 0;
     let maxBlankCluster = 0;
     for (let row = 0; row < rowCount; row++) {
-      const rowHasData = sheet.cells.some(c => c.row === row && c.value && String(c.value).trim() !== '');
+      const rowHasData = populated.has(row);
       if (!rowHasData) {
         blankClusterSize++;
         maxBlankCluster = Math.max(maxBlankCluster, blankClusterSize);

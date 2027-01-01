@@ -16,10 +16,11 @@ export default function UpgradeModal({ open, onClose, message }: UpgradeModalPro
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
           <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         </svg>
-        <h3 id="upgrade-modal-title">Upgrade to Pro</h3>
-        <p>{message ?? "We're finishing up billing so you can upgrade in-app. In the meantime, reach out and we'll get you set up directly."}</p>
+        <h3 id="upgrade-modal-title">Plan availability</h3>
+        <p>{message ?? "New subscriptions are unavailable here. CSV comparison and its downloadable report remain free."}</p>
         <div className="modal-actions">
-          <button className="modal-close-btn" onClick={onClose}>Maybe Later</button>
+          <a className="btn btn-secondary" href="/diff">Compare CSV files</a>
+          <button className="modal-close-btn" onClick={onClose}>Close</button>
         </div>
       </div>
     </div>

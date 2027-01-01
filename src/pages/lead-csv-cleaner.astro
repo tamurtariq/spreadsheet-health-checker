@@ -4,18 +4,21 @@ import ToolsNav from '../components/ToolsNav.astro';
 import LeadCleaner from '../components/LeadCleaner.tsx';
 ---
 
-<Layout title="Lead CSV Cleaner - FOVIQ Tools" description="Clean a lead CSV before importing it into your CRM. Check email addresses, standardize phone numbers and remove duplicates in your browser.">
+<Layout title="Lead CSV Cleaner - FOVIQ Tools" description="Preview email format errors and whitespace in your lead list before a CRM import. Process CSV or Excel files locally. Export requires Pro or Team." schema={{ '@type': 'WebApplication', name: 'Lead CSV Cleaner', applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser' }}>
   <main class="main" id="main-content">
     <header class="tool-header">
       <ToolsNav theme="light" />
       <div class="tool-intro">
         <h1>Lead CSV Cleaner</h1>
-        <p class="tagline">Check email addresses, standardize phone numbers and find duplicate leads before a CRM import. Your CSV stays in your browser.</p>
+        <p class="tagline">Preview email format and whitespace issues for free. Advanced cleaning and download require Pro or Team. For Excel, only the first sheet is checked.</p>
       </div>
     </header>
 
     <div class="cleaner-page">
       <LeadCleaner client:load />
+      <h2>What happens to repeated emails?</h2>
+      <p>Two contacts can share an inbox. Advanced cleaning keeps both if another field differs after cleaning. It removes later identical rows with a nonblank email. Check the column mapping and excluded rows before importing. A format check cannot verify that a mailbox accepts mail.</p>
+      <p>After your update, <a href="/diff">compare your CRM exports by ID</a> for free.</p>
       <p>Before importing, <a href="/blog/data-quality-checks">check the rest of your spreadsheet for data quality issues</a>.</p>
     </div>
   </main>

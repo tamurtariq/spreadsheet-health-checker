@@ -15,6 +15,7 @@ import '../styles/components.css';
       </div>
     </header>
 
+    <p id="prefs-error" role="alert" hidden>Preferences are unavailable. No changes have been saved.</p>
     <div class="dashboard-grid">
       <section class="card">
         <h2>Weekly Digest</h2>
@@ -51,11 +52,16 @@ import '../styles/components.css';
   </main>
 
   <script>
+    function unavailable() {
+      document.getElementById('prefs-error')!.hidden = false;
+      document.querySelectorAll<HTMLInputElement | HTMLButtonElement>('main input, main button').forEach(el => el.disabled = true);
+    }
     async function loadPrefs() {
       try {
         const res = await fetch('/api/email/prefs', { credentials: 'include' });
         const data = await res.json();
         
+        if (!res.ok || !data.prefs) return unavailable();
         if (data.prefs) {
           document.getElementById('digest-enabled')!.checked = data.prefs.digestEnabled;
           document.getElementById('include-findings')!.checked = data.prefs.includeFindings;
@@ -63,7 +69,7 @@ import '../styles/components.css';
           toggleOptions(data.prefs.digestEnabled);
         }
       } catch (error) {
-        console.error('Failed to load prefs:', error);
+        unavailable();
       }
     }
     
@@ -88,14 +94,15 @@ import '../styles/components.css';
       };
       
       try {
-        await fetch('/api/email/prefs', {
+        const saved = await fetch('/api/email/prefs', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'include',
           body: JSON.stringify(prefs),
         });
+        if (!saved.ok) unavailable();
       } catch (error) {
-        console.error('Failed to save prefs:', error);
+        unavailable();
       }
     }
     

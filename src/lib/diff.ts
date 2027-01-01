@@ -166,7 +166,7 @@ export function formatDiffForDisplay(diff: CellDiff): string {
   }
 }
 
-function indexToColumn(index: number): string {
+export function indexToColumn(index: number): string {
   let result = '';
   while (index >= 0) {
     result = String.fromCharCode(65 + (index % 26)) + result;

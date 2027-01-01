@@ -75,7 +75,7 @@ export default function LeadCleaner() {
           <p className="reset-info">Resets on the 1st of each month. Health Checker and Lead Cleaner share the same monthly allowance.</p>
           {limits.scansPerMonth !== -1 && (
             <button className="upgrade-btn" onClick={() => setShowUpgradeModal(true)}>
-              Upgrade to Pro for Unlimited Scans
+              Check plan availability
             </button>
           )}
         </div>

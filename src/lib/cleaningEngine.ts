@@ -65,6 +65,9 @@ export function cleanFile(parsed: ParsedFile, options: CleaningOptions = {}): Cl
     };
   }
 
+  if (sheet.rowCount * sheet.colCount > 2_000_000) {
+    throw Error('Select a smaller range or split this sheet before cleaning.');
+  }
   const detectedHeader = detectHeaderRow(sheet);
   const hasHeaderRow = detectedHeader !== null;
   const header = detectedHeader ?? Array.from({ length: sheet.colCount }, (_, i) => `Column ${i + 1}`);
@@ -108,10 +111,11 @@ export function cleanFile(parsed: ParsedFile, options: CleaningOptions = {}): Cl
   if (removeDuplicates && emailColIndex !== -1) {
     const { keepIndices, duplicateIndices } = findDuplicates(cleanedRows, r => {
       const email = r[emailColIndex];
-      return typeof email === 'string' && email ? email : null;
+      // A shared email alone cannot establish that two contacts are identical.
+      return typeof email === 'string' && email ? JSON.stringify(r) : null;
     });
     duplicateIndices.forEach(i =>
-      removedRows.push({ row: sourceRowForOutputRow[i], reason: 'Duplicate email' })
+      removedRows.push({ row: sourceRowForOutputRow[i], reason: 'Identical cleaned row with the same email' })
     );
     finalRows = cleanedRows.filter((_, i) => keepIndices.has(i));
   }

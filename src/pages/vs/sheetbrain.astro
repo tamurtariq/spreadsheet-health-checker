@@ -1,216 +1,27 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ToolsNav from '../../components/ToolsNav.astro';
-import '../../styles/components.css';
 ---
 
-<Layout title="Spreadsheet Health Checker vs SheetBrain" description="Compare Spreadsheet Health Checker and SheetBrain on file handling, privacy, formula checks and reporting before choosing a spreadsheet tool.">
-  <main class="main" id="main-content">
-    <ToolsNav />
-    <header class="compare-header">
-      <div class="compare-header-content">
-        <p class="eyebrow">Comparison</p>
-        <h1>Spreadsheet Health Checker <span class="badge" data-tone="brand">vs</span> SheetBrain</h1>
-        <p class="tagline">Why teams switch from SheetBrain to our privacy-first, client-side spreadsheet validator</p>
-      </div>
-    </header>
-
-    <section class="quick-comparison">
-      <div class="comparison-table">
-        <div class="table-header">
-          <div class="col feature">Feature</div>
-          <div class="col us highlight">Spreadsheet Health Checker</div>
-          <div class="col them">SheetBrain</div>
-        </div>
-        <div class="table-row">
-          <div class="col feature">Data Privacy</div>
-          <div class="col us"><strong>100% client-side</strong> — data never leaves browser</div>
-          <div class="col them">Uploads to cloud for processing</div>
-        </div>
-        <div class="table-row">
-          <div class="col feature">File Size Limit</div>
-          <div class="col us"><strong>50 MB</strong> (Pro), 5 MB (Free)</div>
-          <div class="col them">10 MB max</div>
-        </div>
-        <div class="table-row">
-          <div class="col feature">Formula Error Detection</div>
-          <div class="col us"><strong>All types</strong> + circular refs + inconsistent formulas</div>
-          <div class="col them">Basic error detection</div>
-        </div>
-        <div class="table-row">
-          <div class="col feature">Data Quality Checks</div>
-          <div class="col us"><strong>Mixed types, numbers-as-text, duplicates, whitespace</strong></div>
-          <div class="col them">Limited</div>
-        </div>
-        <div class="table-row">
-          <div class="col feature">Structure Analysis</div>
-          <div class="col us"><strong>Hidden rows, oversized sheets, blank clusters</strong></div>
-          <div class="col them">Basic</div>
-        </div>
-        <div class="table-row">
-          <div class="col feature">Diff Checker</div>
-          <div class="col us"><strong>Pro/Team</strong> — cell-by-cell with formula diff</div>
-          <div class="col them">Not available</div>
-        </div>
-        <div class="table-row">
-          <div class="col feature">PDF Export</div>
-          <div class="col us"><strong>Pro/Team</strong></div>
-          <div class="col them">Not available</div>
-        </div>
-        <div class="table-row">
-          <div class="col feature">Pricing</div>
-          <div class="col us"><strong>Free tier + $9/mo Pro</strong></div>
-          <div class="col them">$15/mo minimum</div>
-        </div>
-        <div class="table-row">
-          <div class="col feature">Offline Capable</div>
-          <div class="col us"><strong>Yes</strong> (after initial load)</div>
-          <div class="col them">No</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="detailed-comparison">
-      <h2>Detailed Comparison</h2>
-
-      <div class="comparison-grid">
-        <article class="comparison-card card">
-          <h3><span aria-hidden="true">🔒</span> Privacy & Security</h3>
-          <p><strong>Spreadsheet Health Checker:</strong> All processing happens in your browser. Your spreadsheets never touch our servers. No data upload, no cloud processing, no retention.</p>
-          <p><strong>SheetBrain:</strong> Requires uploading files to their cloud infrastructure for analysis. Data passes through their servers.</p>
-        </article>
-
-        <article class="comparison-card card">
-          <h3><span aria-hidden="true">⚡</span> Performance</h3>
-          <p><strong>Spreadsheet Health Checker:</strong> Web Workers for CSV (Papa Parse), optimized SheetJS for Excel. 50 MB files process in seconds. No network latency.</p>
-          <p><strong>SheetBrain:</strong> Limited by upload speed and server queue times. 10 MB cap restricts larger workbooks.</p>
-        </article>
-
-        <article class="comparison-card card">
-          <h3><span aria-hidden="true">🔍</span> Detection Depth</h3>
-          <p><strong>Spreadsheet Health Checker:</strong> 30+ checks across formulas, data quality, and structure. Circular reference detection with full chain display. Inconsistent formula detection across rows.</p>
-          <p><strong>SheetBrain:</strong> Focuses primarily on formula errors. Limited data quality and structural checks.</p>
-        </article>
-
-        <article class="comparison-card card">
-          <h3><span aria-hidden="true">📊</span> Reporting & Export</h3>
-          <p><strong>Spreadsheet Health Checker:</strong> Interactive HTML report with severity filters, search, CSV export, PDF export (Pro). 0-100 health score with letter grade.</p>
-          <p><strong>SheetBrain:</strong> Basic report view. Limited export options.</p>
-        </article>
-
-        <article class="comparison-card card">
-          <h3>🔄 Diff Checker</h3>
-          <p><strong>Spreadsheet Health Checker (Pro/Team):</strong> Compare two versions cell-by-cell. Four change types: added, removed, changed, formula-changed. Filterable, exportable.</p>
-          <p><strong>SheetBrain:</strong> No version comparison feature.</p>
-        </article>
-
-        <article class="comparison-card card">
-          <h3>💰 Value</h3>
-          <p><strong>Spreadsheet Health Checker:</strong> Free tier (3 scans/mo), Pro $9/mo unlimited, Team $29/mo (5 seats). 40% cheaper than SheetBrain.</p>
-          <p><strong>SheetBrain:</strong> Starts at $15/mo. No free tier.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="cta-section">
-      <h2>Ready to Switch?</h2>
-      <p>Join teams who value privacy, performance, and comprehensive validation.</p>
-      <a href="/spreadsheet-health-checker" class="btn btn-primary btn-lg">Start Free Analysis</a>
-    </section>
+<Layout title="Evaluating SheetBrain and FOVIQ Tools" description="Compare spreadsheet checkers with the same small workbook. Test error detection, privacy and reporting before choosing a tool.">
+  <ToolsNav />
+  <main id="main-content">
+    <h1>How to compare SheetBrain and FOVIQ Tools</h1>
+    <p>Use the same synthetic workbook in both tools before sharing business data. This is a test you can run yourself. We have not verified SheetBrain’s current features, limits or pricing.</p>
+    <h2>Try three small files</h2>
+    <ol>
+      <li><b>Control.</b> Fill A1 through J11 with zeros in Excel. Save as XLSX. A zero is a populated cell, so FOVIQ should report no empty region.</li>
+      <li><b>Sparse sheet.</b> Keep only the two corners A1 and J11. The FOVIQ report should flag 108 empty positions out of 110. Check whether each product tells you how it counted the blanks.</li>
+      <li><b>Formula error.</b> In a separate file, enter 120 in A1, zero in B1 and <code>=A1/B1</code> in C1. Recalculate and save. Record whether each tool locates the division error and shows a useful next step.</li>
+    </ol>
+    <h2>How to evaluate each tool</h2>
+    <p>Check what each report flags and whether you can export a usable record. Confirm file handling, retention, file size and plan limits with each provider. FOVIQ runs the browser scan locally and offers a CSV findings report. It does not recalculate Excel formulas.</p>
+    <a class="btn btn-primary" href="/spreadsheet-health-checker">Check a workbook</a>
+    <p><a href="/blog/excel-formula-errors">Trace a formula error in Excel</a></p>
   </main>
-
   <style>
-    .main { min-height: 100vh; }
-
-    .compare-header {
-      padding: var(--space-16) var(--space-8) var(--space-10);
-      text-align: center;
-    }
-
-    .compare-header-content { max-width: 760px; margin: 0 auto; }
-
-    .eyebrow {
-      margin: 0 0 var(--space-3);
-      font-size: var(--text-xs);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--brand-500);
-    }
-
-    .compare-header h1 { font-size: var(--text-4xl); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 var(--space-4); color: var(--color-text); }
-    .compare-header .badge { vertical-align: middle; text-transform: uppercase; }
-    .tagline { font-size: var(--text-lg); color: var(--color-text-muted); margin: 0; line-height: 1.6; }
-
-    .quick-comparison {
-      padding: var(--space-8) var(--space-8) var(--space-4);
-      max-width: 1200px;
-      margin: 0 auto;
-      overflow-x: auto;
-    }
-
-    .comparison-table {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-    }
-
-    .table-header {
-      display: grid;
-      grid-template-columns: 250px 1fr 1fr;
-      background: var(--gray-900);
-      color: white;
-      font-weight: 600;
-    }
-
-    .col { padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); }
-    .table-header .col { border-bottom: none; }
-
-    .table-row { display: grid; grid-template-columns: 250px 1fr 1fr; }
-    .table-row:nth-child(even) .col { background: var(--color-bg-subtle); }
-
-    .col.feature { font-weight: 500; color: var(--color-text-secondary); background: var(--color-bg-subtle); }
-    .table-header .col.us.highlight { background: var(--color-success-bg-strong); color: var(--color-success-text); }
-    .col.us strong { color: var(--color-success-text); }
-
-    .detailed-comparison {
-      max-width: 1000px;
-      margin: 0 auto var(--space-16);
-      padding: 0 var(--space-8);
-    }
-
-    .detailed-comparison h2 { font-size: var(--text-2xl); margin-bottom: var(--space-8); color: var(--color-text); }
-
-    .comparison-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: var(--space-5);
-    }
-
-    .comparison-card { padding: var(--space-6); }
-
-    .comparison-card h3 { margin: 0 0 var(--space-4); font-size: var(--text-lg); color: var(--color-text); }
-    .comparison-card p { margin: var(--space-3) 0; color: var(--color-text-secondary); line-height: 1.6; font-size: var(--text-sm); }
-    .comparison-card strong { color: var(--color-text); }
-
-    .cta-section {
-      text-align: center;
-      padding: var(--space-16) var(--space-8);
-      background: var(--color-bg-subtle);
-      border-top: 1px solid var(--color-border);
-    }
-
-    .cta-section h2 { font-size: var(--text-3xl); margin: 0 0 var(--space-3); color: var(--color-text); }
-    .cta-section p { color: var(--color-text-muted); margin: 0 0 var(--space-8); font-size: var(--text-lg); }
-
-    @media (max-width: 768px) {
-      .compare-header h1 { font-size: var(--text-2xl); }
-      .table-header, .table-row { grid-template-columns: 1fr; }
-      .col { border-right: none; }
-      .col.feature { border-bottom: none; }
-      .detailed-comparison { padding: 0 var(--space-4); }
-      .comparison-grid { grid-template-columns: 1fr; }
-    }
+    main { max-width: 74ch; margin: auto; padding: 2rem 1.25rem; line-height: 1.65; }
+    h1, h2 { line-height: 1.2; }
+    li { margin-block: .8rem; }
   </style>
 </Layout>

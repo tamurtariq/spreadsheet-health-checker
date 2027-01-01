@@ -1,3 +1,4 @@
+import { indexToColumn } from '../lib/diff';
 import { useState, useMemo } from 'react';
 import type { HealthReport as HealthReportType, Finding } from '../lib/checks/types';
 import { sortFindings, filterFindings, exportFindingsCSV } from '../lib/engine';
@@ -101,7 +102,7 @@ function FindingCard({ finding }: { finding: Finding }) {
         <div className="finding-meta">
           <span><span aria-hidden="true">📄</span> {finding.sheet}</span>
           {finding.location?.row !== undefined && (
-            <span><span aria-hidden="true">📍</span> Row {finding.location.row + 1}, Col {String.fromCharCode(65 + (finding.location.col || 0))}</span>
+            <span><span aria-hidden="true">📍</span> Row {finding.location.row + 1}, Col {indexToColumn(finding.location.col ?? 0)}</span>
           )}
           {finding.affectedCells && (
             <span><span aria-hidden="true">🔢</span> {finding.affectedCells} cell(s) affected</span>
@@ -230,7 +231,7 @@ export default function HealthReport({ report, onNewAnalysis, limits }: HealthRe
         drawText(`Category: ${finding.category} | Severity: ${finding.severity} | Sheet: ${finding.sheet}`, margin + 10, y, 9);
         y -= 13;
         if (finding.location?.row !== undefined) {
-          drawText(`Location: Row ${finding.location.row + 1}, Col ${String.fromCharCode(65 + (finding.location.col || 0))}`, margin + 10, y, 9);
+          drawText(`Location: Row ${finding.location.row + 1}, Col ${indexToColumn(finding.location.col ?? 0)}`, margin + 10, y, 9);
           y -= 13;
         }
         drawText(finding.description, margin + 10, y, 9);

@@ -1,39 +1,50 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import DiffChecker from '../../components/DiffChecker.tsx';
+import ImportReview from '../../components/ImportReview.tsx';
 import ToolsNav from '../../components/ToolsNav.astro';
 ---
 
-<Layout title="Spreadsheet Diff Checker - FOVIQ Tools" description="Compare two Excel or CSV files by cell to find changed values and formulas. Spreadsheet Diff Checker is available on Pro and Team plans.">
-  <main class="main" id="main-content">
-    <header class="diff-header">
-      <ToolsNav theme="light" />
+<Layout title="Compare CSV Files by ID & Verify Import Changes | FOVIQ Tools"
+  description="Compare two CSV exports by ID for free. Add an approved update file to spot missed edits and unexpected changes. Download the report in your browser."
+  schema={{ '@type': 'WebApplication', name: 'CSV Import Checker', applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }}>
+  <ToolsNav />
+  <main id="main-content">
+    <header>
+      <strong>Free CSV import checker</strong>
+      <h1>Compare CSV files by ID</h1>
+      <p>Find added, removed and changed records, even if the rows moved. Add the updates you approved to see what went wrong after an import.</p>
     </header>
-
-    <div class="diff-page">
-      <DiffChecker client:load />
-      <p><a href="/blog/comparing-spreadsheet-versions">Learn how to compare two Excel files</a> and check for changes in formulas as well as values.</p>
-    </div>
+    <ImportReview client:load />
+    <p class="limits">Files stay in this tab. Use comma-separated UTF-8 files up to 5 MiB, 20,000 records, 100 columns and 250,000 cells each.</p>
+    <section>
+      <h2>How do I check whether an import worked?</h2>
+      <ol>
+        <li>Export the same records and columns before and after the import. Choose a unique key such as Record ID. Blank, padded or repeated keys stop the check.</li>
+        <li>For an update to existing records, add a third CSV with the key and just the fields you approved. A blank target means you expect an empty value. Omit a column to check that it stayed unchanged.</li>
+        <li>Review missed targets and unexpected edits. For fields outside the plan, the target is the original value. IDs and values match exactly, including case and leading zeros.</li>
+      </ol>
+      <p><b>Example.</b> Record 002 should move from East to North. The export still says East and Sam has become Samuel. The report flags a missed region update and an unexpected name change. It cannot identify who made an edit.</p>
+      <p>Added and removed IDs always need review. An approved ID missing from the original is marked unknown. Compare only the columns you care about, and exclude automatic timestamps.</p>
+    </section>
+    <details>
+      <summary>Compare Excel cells and formulas · Pro and Team</summary>
+      <DiffChecker client:visible />
+    </details>
+    <p>Working with formulas? <a href="/blog/comparing-spreadsheet-versions">Learn how to compare Excel files</a> or <a href="/spreadsheet-health-checker">check a workbook for errors</a>.</p>
   </main>
-
   <style>
-    .main { min-height: 100vh; display: flex; flex-direction: column; }
-
-    .diff-header {
-      border-bottom: 1px solid var(--color-border);
-      background: var(--color-surface);
-    }
-
-    .diff-page {
-      flex: 1;
-      padding: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    @media (max-width: 768px) {
-      .diff-page { padding: 1rem; }
-    }
+    main { max-width: 1024px; margin: auto; padding: 2.5rem 1.25rem; }
+    header { max-width: 42rem; margin-bottom: 1.5rem; }
+    header strong { color: var(--color-info-text); font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; }
+    h1 { font-size: clamp(1.85rem, 5vw, 2.85rem); line-height: 1.1; letter-spacing: -.035em; margin: .5rem 0; }
+    header p { font-size: 1.1rem; margin: .6rem 0; }
+    p, li { color: var(--color-text-secondary); }
+    section { max-width: 75ch; line-height: 1.65; margin: 2rem 0; }
+    li { margin-bottom: .6rem; }
+    .limits { font-size: .9rem; }
+    summary { padding: 1rem 0; font-weight: bold; cursor: pointer; border-top: 1px solid var(--color-border); }
+    @media (max-width: 600px) { main { padding: 1.25rem 1rem; } header p { font-size: 1rem; } }
   </style>
 </Layout>
