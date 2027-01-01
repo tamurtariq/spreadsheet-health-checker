@@ -2,12 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import ToolsNav from './ToolsNav.astro';
 import SellerCheck from './SellerCheck';
-import { sellerTools } from '../lib/catalog';
+import { operationTools, sellerTools } from '../lib/catalog';
 
-interface Props { kind: keyof typeof sellerTools; title: string; headline: string; intro: string }
+interface Props { kind: keyof typeof sellerTools | keyof typeof operationTools; title: string; headline: string; intro: string }
 const {kind, title, headline, intro} = Astro.props;
-const tool = sellerTools[kind];
-const other = sellerTools[kind === 'etsy' ? 'shopify' : 'etsy'];
+const tool = { ...sellerTools, ...operationTools }[kind];
+const seller = kind === 'etsy' || kind === 'shopify';
+const other = kind === 'contacts' ? {path:'/lead-csv-cleaner',name:'Lead CSV Cleaner'} : sellerTools[kind === 'shopify' ? 'etsy' : 'shopify'];
 ---
 <Layout title={title} description={tool.description} schema={{
   '@type': 'WebApplication', name: tool.name, applicationCategory: 'BusinessApplication',
@@ -17,7 +18,7 @@ const other = sellerTools[kind === 'etsy' ? 'shopify' : 'etsy'];
   <ToolsNav />
   <main id="main-content">
     <header>
-      <strong>Free seller tools <span> / </span> {tool.name}</strong>
+      <strong>{kind === 'contacts' ? 'Free CRM tools' : 'Free seller tools'} <span> / </span> {tool.name}</strong>
       <h1>{headline}</h1>
       <p>{intro}</p>
       <div class="privacy">
@@ -27,15 +28,16 @@ const other = sellerTools[kind === 'etsy' ? 'shopify' : 'etsy'];
         Files stay in this tab · No sign-in required
       </div>
     </header>
-    <SellerCheck kind={kind} client:load />
+    {kind === 'shopify' || kind === 'etsy' ? <SellerCheck kind={kind} client:load /> : <slot name="checker" />}
     <p class="limits">Use UTF-8 CSV files with a header and comma separators. Each file can contain up to 5 MiB, 20,000 records, 100 columns and 250,000 cells.</p>
     <article>
       <slot />
-      <h2>How should I prepare amounts?</h2>
-      <p>Use a single supported currency and plain numbers such as 1250.50. Omit currency symbols. Check the selected columns before running. If a file has no currency column, your selection applies to every row. No currency conversion takes place.</p>
+      {seller && <Fragment><h2>How should I prepare amounts?</h2>
+      <p>Use a single supported currency and plain numbers such as 1250.50. Omit currency symbols. Check the selected columns before running. If a file has no currency column, your selection applies to every row. No currency conversion takes place.</p></Fragment>}
       <p>Row numbers count data records from 1 after the header, skipping empty lines. Downloaded reports prefix formula-like text with an apostrophe. Keep reports private and check any exceptions against the originals.</p>
       <p>This independent tool has no connection to your accounts and cannot change your records.</p>
     </article>
+    {kind === 'shopify' && <p>Checking quantities too? <a href={operationTools.stock.path}>Reconcile stock by location</a>.</p>}
     <footer>Related tools · <a href={other.path}>{other.name}</a> · <a href="/diff">CSV Import Checker</a></footer>
   </main>
 </Layout>

@@ -9,7 +9,8 @@ let cookie = '';
 async function call(path, body, status = 200, from = origin) {
   const response = await fetch(origin + '/api/' + path, {
     method: body ? 'POST' : 'GET', redirect: 'error',
-    headers: { origin: from, cookie, 'Content-Type': 'application/json' },
+    // Avoid reusing a socket closed by the local Wrangler proxy after a rejected request.
+    headers: { connection: 'close', origin: from, cookie, 'Content-Type': 'application/json' },
     body: body && Object.keys(body).length ? JSON.stringify(body) : undefined,
   });
   assert.equal(response.status, status, path + ' HTTP ' + response.status);

@@ -1,0 +1,20 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import OperationsCheck from '../components/OperationsCheck';
+---
+<SellerPage kind="contacts" title="Free HubSpot Import Checker | Preview Contact Overwrites"
+  headline="Preview HubSpot contact changes before you import"
+  intro="Compare a planned CSV with your existing contacts. See which values could be overwritten and catch conflicting emails or duplicate targets before they reach your CRM.">
+  <OperationsCheck slot="checker" kind="contacts" client:load />
+  <h2>How do I check a HubSpot import for overwrites?</h2>
+  <ol>
+    <li>Export current contacts with Record ID, primary email and the properties you plan to update. Use a recent export from the same account. Leave unrelated personal data out.</li>
+    <li>Choose your proposed import file. Confirm which columns contain Record ID and email. If only one identifier is available, use it in both files. Select up to 12 pairs of properties, even if their headers differ.</li>
+    <li>Review the exceptions and download a report. Each changed property gets a row with the original and proposed values. “Fill blank” appears only in the full report. “Matched” means no nonempty incoming value changed a selected field.</li>
+  </ol>
+  <h2>What if a Record ID and email disagree?</h2>
+  <p>The checker holds the row for review. It compares IDs as exact text and primary emails without regard to case. A supplied ID that has no match never falls back to email. If the ID is empty, the checker can use a mapped email to identify a potential match. Always check how the actual import handles blank IDs.</p>
+  <p>In the example, contact 001 would move from West to East. Contact 002 gains a missing region. The email for 003 differs from the export, so the report flags it and skips its proposed changes.</p>
+  <h2>Can I use this as a dry run?</h2>
+  <p>This is a comparison of the files you supply. An incomplete export can leave existing contacts unmatched. The checker skips empty incoming cells and flags whitespace-only changes. It cannot see secondary emails, import settings, property types or workflows. Review <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot’s import requirements</a> before proceeding. After the update, <a href="/diff">check the resulting export</a>.</p>
+</SellerPage>

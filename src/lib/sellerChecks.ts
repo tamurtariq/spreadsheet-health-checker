@@ -175,11 +175,11 @@ export function prices(list: Source, shops: Source[], unit: string): Report {
   return { headers: ['Result', 'Source', 'SKU', 'Handle', 'Variant ID', 'Store price', 'Target', 'Difference', 'Currency', 'List row'], rows };
 }
 
-export const isIssue = (row: string[]) => row[0] !== 'Matched' && row[0] !== 'Image row';
+export const isIssue = (row: string[]) => row[0] !== 'Matched' && row[0] !== 'Image row' && row[0] !== 'Fill blank';
 export function exportReport(report: Report) {
   // Negative differences are computed by this tool. Keep them numeric for totals.
-  const delta = report.headers.indexOf('Difference');
+  const delta = report.headers.findIndex(h => h === 'Difference' || h === 'Variance');
   const rows = report.rows.map(row => row.map((cell, i) =>
-    i === delta && /^-\d+\.\d{2}$/.test(cell) ? Number(cell) : cell));
+    i === delta && /^-\d+(?:\.\d{2})?$/.test(cell) ? Number(cell) : cell));
   return Papa.unparse([report.headers, ...rows], { escapeFormulae: /^\s*[=+@-]|^[\t\r\n]/ });
 }

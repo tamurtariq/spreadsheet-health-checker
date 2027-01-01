@@ -5,7 +5,13 @@ export const sellerTools = {
   shopify: { path: '/shopify-price-checker', name: 'Shopify Price Checker', description: 'Compare supplier target prices with up to three Shopify product exports by SKU. Download price differences, missing SKUs and duplicates.' },
 };
 
+export const operationTools = {
+  contacts: { path: '/hubspot-import-checker', name: 'HubSpot Import Checker', description: 'Compare a contact CSV with a HubSpot export before importing. Find possible overwrites, conflicting emails and duplicate targets without connecting your CRM.' },
+  stock: { path: '/shopify-inventory-reconciliation', name: 'Shopify Inventory Reconciliation', description: 'Compare physical counts with Shopify inventory by SKU and location. Flag shortages, missed counts and stock changes since the original export.' },
+};
+
 export const utilities = [
+  ...Object.values(operationTools),
   ...Object.values(sellerTools),
   { path: '/diff', name: 'CSV Import Checker', description: 'Compare two CSV exports by ID for free. Optionally check approved updates for missed and unexpected edits. Excel cell and formula comparison requires Pro or Team.' },
   { path: '/spreadsheet-health-checker', name: 'Spreadsheet Health Checker', description: 'Scan Excel or CSV files locally for formula, data and structural issues. Export findings as CSV.' },

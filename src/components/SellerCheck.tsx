@@ -3,7 +3,7 @@ import { currencies, examples, exportReport, isIssue, payouts, prices, source, t
 import '../styles/import-review.css';
 import '../styles/seller-check.css';
 
-function download(name: string, csv: string) {
+export function download(name: string, csv: string) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = name + '.csv';
@@ -11,7 +11,7 @@ function download(name: string, csv: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
 }
 
-function Results({ report, filename, demo }: {report: Report; filename: string; demo: boolean}) {
+export function Results({ report, filename, demo }: {report: Report; filename: string; demo: boolean}) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, [report]);
   const [filter, setFilter] = useState('All rows');

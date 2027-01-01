@@ -1,0 +1,19 @@
+.operations .property-map { padding-top: .25rem; }
+.operations .property-map .seller-hint { clear: both; }
+.operations .pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: .75rem;
+  margin-bottom: .85rem;
+}
+.operations .review-actions .seller-hint { margin: auto 0; }
+.operations .stock .map-grid { grid-template-columns: minmax(0, 1fr); }
+.operations .source-box input[type=file] { font-size: .875rem; }
+@media (min-width: 920px) {
+  .operations .seller-grid.stock { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .operations .pair { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.25rem; }
+  .operations .pair button { justify-self: end; }
+}

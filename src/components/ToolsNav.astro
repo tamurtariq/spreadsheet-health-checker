@@ -1,6 +1,6 @@
 ---
 import '../styles/components.css';
-import { sellerTools } from '../lib/catalog';
+import { sellerTools, operationTools } from '../lib/catalog';
 
 interface Props {
   /** Accepted for backward compatibility with existing call sites; the nav
@@ -14,9 +14,11 @@ const { logoText = 'FOVIQ Tools' } = Astro.props;
 const TOOLS = [
   { href: '/spreadsheet-health-checker', label: 'Health Checker' },
   { href: '/diff', label: 'Compare CSV' },
-  { href: '/lead-csv-cleaner', label: 'Lead CSV Cleaner' },
+  { href: '/lead-csv-cleaner', label: 'Lead cleaner' },
   { href: sellerTools.etsy.path, label: 'Etsy payouts' },
   { href: sellerTools.shopify.path, label: 'Shopify prices' },
+  { href: operationTools.stock.path, label: 'Stocktake' },
+  { href: operationTools.contacts.path, label: 'HubSpot import' },
   { href: '/#open-source', label: 'Open source' },
   { href: '/blog', label: 'Guides' },
 ];
@@ -30,10 +32,14 @@ const currentPath = normalize(Astro.url.pathname);
     <img src="/favicon.svg" alt="" width="26" height="26" />
     <span>{logoText}</span>
   </a>
-  <div class="tools-links">
+  <button type="button" id="tools-menu" aria-controls="tool-links" aria-expanded="false" hidden>
+    Tools <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
+  </button>
+  <div class="tools-links" id="tool-links">
     {TOOLS.map(tool => (
       <a
         href={tool.href}
+        aria-current={normalize(tool.href) === currentPath ? 'page' : undefined}
         class:list={['tools-link', { active: normalize(tool.href) === currentPath ||
           (tool.href === '/blog' && currentPath.startsWith('/blog/')) ||
           (tool.href === '/#open-source' && currentPath.startsWith('/open-source/')) }]}
@@ -59,6 +65,18 @@ const currentPath = normalize(Astro.url.pathname);
 </nav>
 
 <script>
+  const menu = document.querySelector<HTMLButtonElement>('#tools-menu');
+  if (menu) {
+    menu.hidden = false;
+    const setExpanded = (value: boolean) => menu.setAttribute('aria-expanded', String(value));
+    menu.addEventListener('click', () => setExpanded(menu.getAttribute('aria-expanded') !== 'true'));
+    menu.closest('nav')?.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        setExpanded(false);
+        menu.focus();
+      }
+    });
+  }
   const THEME_KEY = 'foviq-theme';
 
   function getStoredTheme(): 'light' | 'dark' | null {
@@ -130,6 +148,7 @@ const currentPath = normalize(Astro.url.pathname);
 </script>
 
 <style>
+  #tools-menu { display: none; }
   .nav-bar {
     position: sticky;
     top: 0;
@@ -139,7 +158,7 @@ const currentPath = normalize(Astro.url.pathname);
     align-items: center;
     gap: 1.5rem;
     padding: 0.875rem 2rem;
-    max-width: 1200px;
+    max-width: 1360px;
     margin: 0 auto;
     width: 100%;
     background: color-mix(in srgb, var(--color-bg) 85%, transparent);
@@ -179,7 +198,7 @@ const currentPath = normalize(Astro.url.pathname);
   .tools-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+    gap: 0.5rem 1rem;
   }
 
   .tools-link {
@@ -248,7 +267,7 @@ const currentPath = normalize(Astro.url.pathname);
   .user-menu { display: flex; align-items: center; gap: 0.875rem; }
   .user-email { color: var(--color-text-muted); font-size: 0.8125rem; }
 
-  @media (max-width: 1170px) {
+  @media (max-width: 1230px) {
     .nav-bar {
       flex-wrap: wrap;
       row-gap: 0.75rem;
@@ -260,8 +279,16 @@ const currentPath = normalize(Astro.url.pathname);
   @media (max-width: 768px) {
     .nav-bar { position: static; padding: .75rem 1rem; gap: .5rem; }
     .nav-right { justify-content: center; }
-    .tools-links { gap: .15rem 1rem; }
-    .tools-link { min-height: 32px; }
+    #tools-menu:not([hidden]) {
+      display: inline-flex; align-items: center; gap: .2rem; cursor: pointer; font-size: .9rem;
+      color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+      background: var(--color-surface); padding: .4rem .6rem; min-height: var(--control-h-sm);
+    }
+    #tools-menu[aria-expanded="true"] svg { transform: rotate(180deg); }
+    #tools-menu:not([hidden])[aria-expanded="false"] + .tools-links { display: none; }
+    .tools-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; padding: .5rem 0; }
+    .tools-link { min-height: 44px; border-top: 1px solid var(--color-border); }
+    .nav-right { gap: .4rem; }
     .nav-auth :global(.user-email) { display: none; }
     .nav-auth :global(.user-menu) { display: flex; gap: .25rem; }
   }

@@ -1,0 +1,20 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import OperationsCheck from '../components/OperationsCheck';
+---
+<SellerPage kind="stock" title="Shopify Inventory Reconciliation | Free Stocktake CSV Checker"
+  headline="Reconcile Shopify inventory by SKU and location"
+  intro="Compare a physical stock count with your Shopify export. Find shortages, surplus units and missed counts. Add a fresh export to catch stock that moved during counting.">
+  <OperationsCheck slot="checker" kind="stock" client:load />
+  <h2>How do I compare a physical count with Shopify?</h2>
+  <ol>
+    <li>Start with an <a href="https://help.shopify.com/en/manual/inventory-and-locations/setup/inventory-csv">inventory CSV from Shopify</a>. Include SKU, Location and On hand (current). Use on-hand units for a physical count, including stock already committed to orders that is still on the shelf.</li>
+    <li>Choose your count sheet with one whole number per SKU and location. Combine separate bin counts first. Enter 0 only when someone verified that the shelf was empty.</li>
+    <li>Optionally export the same locations again. If the latest on-hand quantity differs from the starting quantity, the checker flags “Stock changed” and leaves variance blank. Check sales, returns and transfers before making any adjustment.</li>
+  </ol>
+  <h2>How is stock variance calculated?</h2>
+  <p>Variance equals the physical count minus the starting on-hand quantity. In the example, SKU 001 has 12 units on record in North and 10 counted there, so the shortage is 2. The same SKU in South matches. SKU 002 moved from 4 to 3 during the count and needs a fresh check.</p>
+  <h2>What happens to duplicates and skipped locations?</h2>
+  <p>Each exact SKU and location pair gets one result. Capitalization and leading zeros matter. The report lists source records as S for snapshot, C for count and L for latest export. Repeated keys, missing rows and “Not stocked” values stay open for review. A missing count never becomes zero.</p>
+  <p>Use this report to plan recounts. It cannot update your store. Matching snapshots can still hide offsetting movements. If you also changed retail prices, <a href="/shopify-price-checker">compare prices to a supplier list</a>.</p>
+</SellerPage>
