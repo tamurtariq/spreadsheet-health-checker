@@ -41,6 +41,8 @@ const questions = [
   description={project.summary} icon="/pageroost/mark.svg" ogImage={social}
   schema={{'@type':'SoftwareSourceCode', name:project.name, codeRepository:repo,
     programmingLanguage:'Rust', version, license:'https://opensource.org/license/mit',
+    subjectOf:[{ '@type':'TechArticle', name:'PageRoost workspace import measurements', url:`${docs}/m34.md` },
+               { '@type':'TechArticle', name:'Four simultaneous Python session returns', url:`${docs}/m35.md` }],
     mentions:{'@type':'SoftwareSourceCode', name:'PageRoost MCP', codeRepository:adapter,
       programmingLanguage:'Python', license:'https://opensource.org/license/mit'},
     runtimePlatform:'Linux x86-64 with KVM and systemd', image:social,
@@ -155,6 +157,8 @@ const questions = [
         </table>
         <p>256 returns on one WSL2 host, 128 per schedule. First-test time includes wake and the verified test result. This pre-release study used all four runtimes.</p>
         <p><a href={`${docs}/m30.md`}>See the M30 experiment ↗</a></p>
+        <p>Source builds on WSL2 · In <a href={`${docs}/m35.md`}>26 rounds per client path</a>, the median time for all four Python sessions to resume and finish testing was 637 ms directly and 825 ms with four MCP processes. Both paths used the same guest. The study could not isolate the cost of MCP.</p>
+        <p><a href={`${docs}/m34.md`}>Compare imports with 1,024 and 1,920 files ↗</a></p>
       </div>
     </section>
     <section class="wrap split faq">

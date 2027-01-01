@@ -52,6 +52,11 @@ const llms = await read('/llms.txt', 'text/plain');
 assert.ok(llms.startsWith('# FOVIQ Tools'));
 assert.ok(llms.includes(project.description));
 assert.ok(llms.includes(project.mentions.codeRepository));
+for (const study of ['m34','m35']) {
+  const url = project.codeRepository + '/blob/main/docs/' + study + '.md';
+  assert.ok(project.subjectOf.some(item => item.url === url));
+  assert.ok(html.includes(`href="${url}"`) && llms.includes(url));
+}
 assert.ok(llms.includes(project.targetProduct.releaseNotes));
 assert.ok((await read('/')).includes(project.description));
 assert.equal(llms.split(`[PageRoost](${canonical})`).length, 2);
