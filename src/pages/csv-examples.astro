@@ -3,6 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import ToolsNav from '../components/ToolsNav.astro';
 import { guideTools } from '../lib/publicPages.mjs';
 const cases = [
+  {slug:'',pack:'foreign',title:'Which deals have a missing or ambiguous company?',
+    files:'Four deals and four company rows',metric:'2 verified',result:'Keep both deals linked to 001. Hold the missing reference to 003 and the duplicate match for 002.',
+    tool:{name:'CSV Foreign Key Checker',href:'/csv-foreign-key-checker'}},
+  {slug:'',pack:'remap',title:'Will my records still link after IDs change?',
+    files:'Deals, ID map and destination companies',metric:'2 held',result:'Replace 001 and 003 with 81 and 83. Company 82 is missing from the destination and 004 has no mapping.',
+    tool:{name:'CSV ID Remapper',href:'/csv-id-remapper'}},
   {slug:'',pack:'update',title:'Which rows in the master file will change?',
     files:'Three updates and a three-row master',metric:'2 changed',result:'Keep the current owner when an update is blank. Leave ID 004 out of the file because it has no match.',
     tool:{name:'Update CSV by ID',href:'/update-csv-by-id'}},
@@ -24,7 +30,7 @@ const cases = [
 ];
 ---
 <Layout title="Free CSV Sample Files with Expected Results | FOVIQ Tools"
-  description="Download seven CSV examples for updates, rollbacks, imports, joins, mapping and list cleanup. Each ZIP contains synthetic inputs and an expected result."
+  description="Download nine CSV examples for links, ID mapping, updates, rollbacks, imports, joins, mapping and list cleanup. Each ZIP contains synthetic inputs and an expected result."
   schema={{'@type':'CollectionPage',name:'CSV examples with expected results',mainEntity:{'@type':'ItemList',
     itemListElement:cases.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.title,url:new URL(c.tool?.href ?? '/blog/'+c.slug,Astro.site).href}))}}}>
   <ToolsNav />

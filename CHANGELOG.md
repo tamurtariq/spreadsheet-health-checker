@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.10.0 · January 2, 2027
+
+- [Check CSV foreign keys](https://tools.foviq.com/csv-foreign-key-checker) for orphan records and ambiguous parents. Inspect unused IDs in the parent report.
+- [Remap CSV IDs](https://tools.foviq.com/csv-id-remapper) through a one-to-one mapping table and confirm that each replacement exists in a current export.
+- Download verified and held rows separately. Try [nine reproducible examples](https://tools.foviq.com/csv-examples) or run six CSV tools from the offline ZIP.
+- Retry interrupted small scripts and example downloads even when their lengths are unknown on visits controlled by the service worker. First connections still depend on the network and edge.
+
 ## 0.9.0 · January 1, 2027
 
 - [Update a master CSV by ID](https://tools.foviq.com/update-csv-by-id) with selected fields from another file. Blank updates leave existing values in place.

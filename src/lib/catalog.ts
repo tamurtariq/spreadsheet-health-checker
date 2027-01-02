@@ -20,6 +20,11 @@ export const batchTools = {
   combine: { path:'/combine-csv-files', name:'Combine CSV Files', description:'Stack CSV files by column name, map renamed fields and preview missing values. Optionally trace each row back to its source file.' },
 };
 
+export const referenceTools = {
+  foreign: { path:'/csv-foreign-key-checker', name:'CSV Foreign Key Checker', description:'Check CSV foreign keys against a parent file. Find orphan rows, duplicate parent IDs and unused records. Download verified rows and a separate review list.' },
+  remap: { path:'/csv-id-remapper', name:'CSV ID Remapper', description:'Replace old IDs in a CSV using an ID mapping file. Verify every replacement against a destination export and hold missing or ambiguous links for review.' },
+};
+
 export const changeTools = {
   update: { path:'/update-csv-by-id', name:'Update CSV by ID', description:'Update selected columns in a master CSV from a second file. Skip blank updates, preview changed rows and download the revised file and an audit report.' },
   rollback: { path:'/csv-import-rollback', name:'CSV Import Rollback', description:'Compare before, after and current CSV exports to plan an import rollback. Flag later edits and download proposed corrections without connecting to your CRM.' },
@@ -43,9 +48,9 @@ const [compare, health, cleaner] = [
 
 // The homepage and every navigation menu share this order and membership.
 export const categories = [
-  { id:'office-tools', label:'Compare', title:'Compare and match records', tools:[compare, transferTools.lookup, groupTools.join, groupTools.totals] },
+  { id:'office-tools', label:'Compare', title:'Compare and match records', tools:[compare, transferTools.lookup, referenceTools.remap, groupTools.join, groupTools.totals] },
   { id:'prepare-csv', label:'Prepare CSV', title:'Prepare CSV files for import', tools:[transferTools.mapper, changeTools.update, changeTools.rollback, batchTools.combine, batchTools.split] },
-  { id:'data-quality', label:'Data quality', title:'Check data quality', tools:[listTools.merge, listTools.subtract, operationTools.contacts, health, cleaner] },
+  { id:'data-quality', label:'Data quality', title:'Check data quality', tools:[referenceTools.foreign, listTools.merge, listTools.subtract, operationTools.contacts, health, cleaner] },
   { id:'seller-tools', label:'Sellers', title:'For online sellers', tools:[operationTools.stock, sellerTools.etsy, sellerTools.shopify] },
 ];
 export const utilities = categories.flatMap(category=>category.tools);

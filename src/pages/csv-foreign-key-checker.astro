@@ -1,0 +1,16 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import ReferenceCheck from '../components/ReferenceCheck';
+---
+<SellerPage kind="foreign" title="CSV Foreign Key Checker | Find Orphan Rows and Duplicate IDs"
+  headline="Check CSV foreign keys for missing parents"
+  intro="Match deals to companies, orders to customers or line items to orders. Separate rows with one clear match from broken links before importing.">
+  <ReferenceCheck mode="foreign" slot="checker" client:load />
+  <h2>How do I find orphan rows in a CSV?</h2>
+  <p>An orphan row refers to a parent that does not exist in the supplied file. Choose the child’s reference column and the parent’s ID column. The headers can differ. In the row report, filter Decision to “Missing parent” to find orphan rows. Blank references and duplicate parents have their own reasons.</p>
+  <h2>Can two deals share a company?</h2>
+  <p>Yes. In the <a href="/examples/foreign.zip" download>four-deal example</a>, deals A and C both point to company 001. Both pass. Deal B points to 003, which is missing. Deal D points to 002, which appears twice in the company file. Both held deals keep their original references.</p>
+  <h2>What does unused mean?</h2>
+  <p>A valid parent ID has no verified children in these files. Company 004 is unused in the example. A filtered export can leave out deals, so check the export scope before acting on this report.</p>
+  <p>IDs match exactly, including case and leading zeros. Blank, padded and formula-like IDs need review. If the parent ID changed during migration, <a href="/csv-id-remapper">verify the old and new ID pairs</a>. If you need two fields to identify a parent, try a <a href="/csv-lookup">two-column lookup</a>.</p>
+</SellerPage>

@@ -1,0 +1,13 @@
+name: Check production first visits
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/first-visits.py

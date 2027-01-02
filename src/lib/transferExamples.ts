@@ -1,6 +1,18 @@
 import { strToU8, zipSync } from 'fflate';
 
 export const examples = {
+  foreign: {
+    names:['deals.csv','companies.csv'],
+    csv:['Deal,Company ID\nA,001\nB,003\nC,001\nD,002','ID,Company\n001,Pine\n002,Oak\n002,Elm\n004,Ash'],
+    instructions:'Choose Company ID in deals and ID in companies. A and C share a valid company. B has no parent. D has two possible parents.',
+    expected:'Deal,Company ID\nA,001\nC,001',
+  },
+  remap: {
+    names:['deals.csv','map.csv','companies.csv'],
+    csv:['Deal,Company ID\nA,001\nB,002\nC,003\nD,004','Old ID,New ID\n001,81\n002,82\n003,83','ID,Company\n81,Pine\n83,Elm'],
+    instructions:'Choose Company ID, Old ID, New ID and ID. A and C have verified replacements. Company 82 is missing and 004 has no mapping.',
+    expected:'Deal,Company ID\nA,81\nC,83',
+  },
   update: {
     names:['updates.csv','master.csv'],
     csv:['ID,Region,Owner\n002,West,\n001,North,Ali\n004,East,Lee',

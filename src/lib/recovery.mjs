@@ -3,9 +3,29 @@ export function eligible(request, origin, pages) {
   if (request.method !== 'GET' || request.headers.has('Range')) return false;
   const url = new URL(request.url);
   if (url.origin !== origin) return false;
-  if (/^\/examples\/(csv-import-review|lookup|mapper|merge|subtract|update|rollback)\.zip$/.test(url.pathname)) return true;
+  if (/^\/examples\/(csv-import-review|lookup|mapper|merge|subtract|update|rollback|foreign|remap)\.zip$/.test(url.pathname)) return true;
   if (request.mode === 'navigate') return pages.has(url.pathname);
   return url.pathname.startsWith('/_astro/') && ['style','script','worker','font','image'].includes(request.destination);
+}
+
+// Compressed and chunked responses may have no Content-Length. Read a bounded
+// prefix of the decoded stream, leaving the actual response intact for the browser.
+async function checkTransfer(response) {
+  const limit = 512 * 1024;
+  if (Number(response.headers.get('content-length')) > limit) return;
+  const reader = response.clone().body.getReader();
+  try {
+    let bytes = 0;
+    while (bytes <= limit) {
+      const { done, value } = await reader.read();
+      if (done) return;
+      bytes += value.byteLength;
+    }
+    // The other branch of the tee is still being consumed by the browser.
+    void reader.cancel().catch(() => {});
+  } finally {
+    reader.releaseLock();
+  }
 }
 
 export async function recover(request, send = fetch, delay = ms => new Promise(resolve => setTimeout(resolve, ms))) {
@@ -18,8 +38,7 @@ export async function recover(request, send = fetch, delay = ms => new Promise(r
       const path = new URL(request.url).pathname;
       if (response.status === 200 && !response.redirected && response.body &&
           (path.startsWith('/_astro/') || path.startsWith('/examples/'))) {
-        const size = Number(response.headers.get('content-length'));
-        if (size > 0 && size <= 512 * 1024) await response.clone().arrayBuffer();
+        await checkTransfer(response);
       }
       return response;
     } catch (error) {

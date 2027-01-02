@@ -19,4 +19,6 @@ import OperationsCheck from '../components/OperationsCheck';
   <p>This is a comparison of the files you supply. An incomplete export can leave existing contacts unmatched. The checker skips empty incoming cells and flags whitespace-only changes. It cannot see secondary emails, import settings, property types or workflows. Review <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot’s import requirements</a> before proceeding. After the update, <a href="/diff">check the resulting export</a>.</p>
   <h2>How can I prepare two contact exports?</h2>
   <p><a href="/merge-duplicate-rows">Merge duplicate rows by contact ID</a> and inspect conflicting fields. Then <a href="/csv-list-subtraction">subtract the opt-out list</a> before checking the remaining CSV.</p>
+  <h2>Do the associated companies exist?</h2>
+  <p>Use a current company export to <a href="/csv-foreign-key-checker">check each company ID</a> before importing contacts. If your new CRM assigned different IDs, <a href="/csv-id-remapper">verify the ID map against the destination</a> first.</p>
 </SellerPage>

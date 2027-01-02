@@ -1,0 +1,20 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import ReferenceCheck from '../components/ReferenceCheck';
+---
+<SellerPage kind="remap" title="CSV ID Remapper | Replace Old IDs and Verify New Links"
+  headline="Replace old IDs with verified destination IDs"
+  intro="Use an ID mapping file to reconnect deals or contacts to companies after a migration. Check every replacement against a current destination export.">
+  <ReferenceCheck mode="remap" slot="checker" client:load />
+  <h2>How do I replace IDs in a CSV after a migration?</h2>
+  <ol>
+    <li>Export the rows that still use old IDs. Select the reference to replace, such as Company ID on a deal.</li>
+    <li>Supply a crosswalk, a table with one old ID and its new ID per row. Keep both as text. Choose the two columns in order.</li>
+    <li>Export the destination companies and select their unique ID. Review the row report before importing. The verified file keeps the source columns and order with only the selected reference remapped.</li>
+  </ol>
+  <h2>Why check the destination file too?</h2>
+  <p>A mapping can point to a record that was skipped or removed. In the <a href="/examples/remap.zip" download>sample migration</a>, 001 becomes 81 and 003 becomes 83. The map links 002 to 82, but 82 is missing in the destination. Another ID, 004, has no mapping. The held file keeps both original IDs for investigation.</p>
+  <h2>What happens when IDs repeat?</h2>
+  <p>Many deals can reference the same company. The map must be one-to-one. Repeated old or new IDs in the map and duplicate destination matches need review, including planned company mergers. Matching respects case and leading zeros. Blank, padded and formula-like IDs cannot pass.</p>
+  <p>This check verifies ID existence and uniqueness. Confirm the companies are correct before importing. Then <a href="/csv-foreign-key-checker">check the exported links</a> or <a href="/diff">compare the result with your plan</a>.</p>
+</SellerPage>

@@ -2,18 +2,19 @@
 import Layout from '../layouts/Layout.astro';
 import ToolsNav from './ToolsNav.astro';
 import SellerCheck from './SellerCheck';
-import { changeTools, listTools, operationTools, sellerTools, groupTools, batchTools, transferTools } from '../lib/catalog';
+import { referenceTools, changeTools, listTools, operationTools, sellerTools, groupTools, batchTools, transferTools } from '../lib/catalog';
 
-interface Props { kind: keyof typeof changeTools | keyof typeof listTools | keyof typeof sellerTools | keyof typeof operationTools | keyof typeof groupTools | keyof typeof batchTools | keyof typeof transferTools; title: string; headline: string; intro: string }
+interface Props { kind: keyof typeof referenceTools | keyof typeof changeTools | keyof typeof listTools | keyof typeof sellerTools | keyof typeof operationTools | keyof typeof groupTools | keyof typeof batchTools | keyof typeof transferTools; title: string; headline: string; intro: string }
 const {kind, title, headline, intro} = Astro.props;
-const tool = { ...changeTools, ...listTools, ...sellerTools, ...operationTools, ...groupTools, ...batchTools, ...transferTools }[kind];
+const tool = { ...referenceTools, ...changeTools, ...listTools, ...sellerTools, ...operationTools, ...groupTools, ...batchTools, ...transferTools }[kind];
 const change = kind === 'update' || kind === 'rollback';
-const list = change || kind === 'merge' || kind === 'subtract';
+const reference = kind === 'foreign' || kind === 'remap';
+const list = reference || change || kind === 'merge' || kind === 'subtract';
 const transfer = kind === 'lookup' || kind === 'mapper';
 const batch = transfer || kind === 'split' || kind === 'combine';
 const grouped = kind === 'join' || kind === 'totals';
 const seller = kind === 'etsy' || kind === 'shopify';
-const other = change ? changeTools[kind === 'update' ? 'rollback' : 'update'] : list ? listTools[kind === 'merge' ? 'subtract' : 'merge'] : transfer ? transferTools[kind === 'mapper' ? 'lookup' : 'mapper']
+const other = reference ? referenceTools[kind === 'foreign' ? 'remap' : 'foreign'] : change ? changeTools[kind === 'update' ? 'rollback' : 'update'] : list ? listTools[kind === 'merge' ? 'subtract' : 'merge'] : transfer ? transferTools[kind === 'mapper' ? 'lookup' : 'mapper']
   : batch ? batchTools[kind === 'split' ? 'combine' : 'split']
   : grouped ? groupTools[kind === 'join' ? 'totals' : 'join']
   : kind === 'contacts' ? {path:'/lead-csv-cleaner',name:'Lead CSV Cleaner'} : sellerTools[kind === 'shopify' ? 'etsy' : 'shopify'];
@@ -39,7 +40,7 @@ const other = change ? changeTools[kind === 'update' ? 'rollback' : 'update'] : 
     {kind === 'shopify' || kind === 'etsy' ? <SellerCheck kind={kind} client:load /> : <slot name="checker" />}
     {batch || list ? <p class="limits">Use UTF-8 CSVs with comma separators and unique headers. Limits across files are 50 MiB of input, 200,000 records, 100 columns and 1,000,000 cells. Output is limited to 80 MiB before compression.</p>
       : <p class="limits">Use UTF-8 CSV files with a header and comma separators. Each file can contain up to 5 MiB, 20,000 records, 100 columns and 250,000 cells.</p>}
-    {list && <p class="limits">For unreliable connections, <a href="https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.9.0/foviq-csv-offline.zip">download the four CSV tools for offline use</a>. Unzip and open index.html in your browser.</p>}
+    {list && <p class="limits">For unreliable connections, <a href="https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.10.0/foviq-csv-offline.zip">download the six CSV tools for offline use</a>. Unzip and open index.html in your browser.</p>}
     <article>
       <slot />
       {seller && <Fragment><h2>How should I prepare amounts?</h2>

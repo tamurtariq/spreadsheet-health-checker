@@ -10,6 +10,8 @@ test('network retry covers public documents and built assets only',()=>{
   assert.ok(testRequest('/examples/merge.zip',{mode:'no-cors',destination:''}));
   assert.ok(testRequest('/examples/rollback.zip'));
   assert.ok(testRequest('/examples/update.zip'));
+  assert.ok(testRequest('/examples/foreign.zip'));
+  assert.ok(testRequest('/examples/remap.zip'));
   assert.equal(testRequest('/examples/unlisted.zip'),false);
   assert.equal(testRequest('/examples/subtract.zip',{method:'POST'}),false);
   assert.ok(testRequest('/diff?utm_source=docs'));
@@ -62,4 +64,30 @@ test('detect a reset after headers and return an intact original response',async
   assert.equal(calls,2);
   assert.equal(response,expected);
   assert.equal(await response.text(),'done');
+});
+
+test('retry a chunked script interrupted after its first bytes',async()=>{
+  const req=new Request('https://tools.foviq.com/_astro/mod.js');
+  let calls=0;
+  const response=await recover(req,async()=>{
+    if (++calls===2) return new Response('complete');
+    return new Response(new ReadableStream({
+      start(c){c.enqueue(new Uint8Array([1,2]));},
+      pull(c){c.error(new TypeError('interrupted'));},
+    }));
+  },async()=>{});
+  assert.equal(await response.text(),'complete');
+  assert.equal(calls,2);
+});
+
+test('large unknown-length transfers keep streaming beyond the retry budget',async()=>{
+  const req=new Request('https://tools.foviq.com/_astro/script.js');
+  let finish!:()=>void;
+  const response=new Response(new ReadableStream({start(c){
+    c.enqueue(new Uint8Array(524289));
+    finish=()=>{c.enqueue(new Uint8Array([1]));c.close();};
+  }}));
+  assert.equal(await recover(req,async()=>response),response);
+  finish();
+  assert.equal((await response.arrayBuffer()).byteLength,524290);
 });

@@ -6,8 +6,10 @@ import { cleanLists, type ListPlan } from './cleanLists';
 
 import { recordChanges, type ChangePlan } from './recordChanges';
 
+import { checkReferences, type ReferencePlan } from './references';
+
 let sheets: Sheet[] = [];
-self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; template?: boolean; changes?: ChangePlan; list?: ListPlan; plan?: Plan; options?: Options; clear?: boolean }>) => {
+self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; template?: boolean; references?: ReferencePlan; changes?: ChangePlan; list?: ListPlan; plan?: Plan; options?: Options; clear?: boolean }>) => {
   if (data.clear) { sheets = []; return; }
   try {
     if (data.files) {
@@ -26,6 +28,9 @@ self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; template?: bool
         }
       }
       self.postMessage({ files:sheets.map(({ name,headers,rows })=>({name,headers,count:rows.length})) });
+    } else if (data.references) {
+      const result = checkReferences(sheets,data.references,ratio=>self.postMessage({status:'Checking links · '+Math.round(100*ratio)+'%'}));
+      self.postMessage({ result });
     } else if (data.changes) {
       const result = recordChanges(sheets,data.changes,ratio=>self.postMessage({status:'Comparing records · '+Math.round(100*ratio)+'%'}));
       self.postMessage({ result });

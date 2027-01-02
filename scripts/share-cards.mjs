@@ -2,6 +2,8 @@ import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const cards = [
+  ['foreign','CSV foreign keys','Find deals with','missing parents.', ['Deals','Verified','Review'], ['4','2','2']],
+  ['remap','CSV ID remapping','Verify new IDs','before importing.', ['Deals','Mapped','Review'], ['4','2','2']],
   ['update','CSV updates','Update a master','CSV by ID', ['Updates','Matched','Missing ID'], ['3','2','1']],
   ['rollback','CSV import rollback','Undo an import.','Keep later edits.', ['Records','Restore','Review'], ['3','2','1']],
   ['merge','CSV duplicate rows','Fill the blanks.','Catch the conflicts.', ['Input rows','Output rows','Review'], ['6','2','3']],

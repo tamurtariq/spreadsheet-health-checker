@@ -10,9 +10,13 @@ const app = await build({...options, format:'esm', jsx:'automatic', outfile:'lis
     import {createRoot} from 'react-dom/client';
     import './src/styles/tokens.css';
     import './src/styles/base.css';
+    import ReferenceCheck from './src/components/ReferenceCheck';
     import RecordChanges from './src/components/RecordChanges';
     import ListCleaner from './src/components/ListCleaner';
     const url=URL.createObjectURL(new Blob([${JSON.stringify(worker.outputFiles[0].text)}],{type:'text/javascript'}));
+    for (const mode of ['foreign','remap']) {
+      createRoot(document.getElementById(mode)).render(<ReferenceCheck mode={mode} createWorker={()=>new Worker(url)}/>);
+    }
     for (const mode of ['update','rollback']) {
       createRoot(document.getElementById(mode)).render(<RecordChanges mode={mode} createWorker={()=>new Worker(url)}/>);
     }
@@ -32,6 +36,8 @@ main{max-width:960px;padding:1rem;margin:auto} h1{line-height:1.1} h2{margin-top
 p{max-width:72ch} strong{color:var(--color-info-text)}</style></head><body>
 <main><strong>FOVIQ Tools · Offline</strong><h1>CSV updates and list cleanup</h1>
 <p>Use UTF-8, comma-separated files with unique column names. Each tool accepts up to 50 MiB, 200,000 records, 100 columns and one million cells in total. Downloads prefix formula-like values with an apostrophe.</p>
+<h2>Check CSV foreign keys</h2><p>Match each child to one parent. Repeated child references are allowed.</p><div id="foreign"></div>
+<h2>Remap CSV IDs</h2><p>Use a one-to-one ID map and a fresh destination export. Check the chosen columns before importing verified rows.</p><div id="remap"></div>
 <h2>Update a CSV by ID</h2><p>Use shared headers and a unique key. Blank updates are skipped. New IDs appear only in the report.</p><div id="update"></div>
 <h2>Plan an import rollback</h2><p>Compare three snapshots of the same records. Review any conflicts against your system history before using a correction. Refresh the current export if records have changed.</p><div id="rollback"></div>
 <h2>Merge duplicate rows</h2><p>Choose a stable ID. Conflicting values put the entire group aside. The report numbers columns from 1.</p><div id="merge"></div>
