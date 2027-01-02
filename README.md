@@ -8,7 +8,7 @@ FOVIQ Tools is an open-source Astro and TypeScript application for comparing spr
 
 **Two changes were approved. Two fields changed. Only one was correct.** The example above uses fictional records. The missed update disappears from a two-file diff because the region stayed the same.
 
-If the site won’t open, [get the standalone ZIP from GitHub](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.1/foviq-csv-offline.zip). Extract it, open `index.html` and select **Try an example**. No installation or network connection is required after download.
+If the site won’t open, [get the standalone ZIP from GitHub](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.2/foviq-csv-offline.zip). Extract it, open `index.html` and select **Try an example**. No installation or network connection is required after download.
 
 ## Verify a CSV import in three steps
 
@@ -25,6 +25,8 @@ If the site won’t open, [get the standalone ZIP from GitHub](https://github.co
 The [comparison guide](https://tools.foviq.com/blog/comparing-spreadsheet-versions) explains why comparing row positions would miss the point when someone sorts a file.
 
 ## Reproduce a join error in five minutes
+
+[Print the two-page lab (PDF)](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.2/FOVIQ-Join-Lab.pdf) · [See how the total jumps from 10 to 15 units](https://www.youtube.com/shorts/CvCeE1a32GI)
 
 [Open the worksheet and answer key](docs/csv-lab.md) · [Watch the 39-second demo](https://youtu.be/otb7VRypbCo) · [Preview a join](https://tools.foviq.com/csv-join-checker)
 
@@ -49,7 +51,7 @@ Try the [duplicate contact sample](https://tools.foviq.com/examples/merge.zip) o
 
 ## Work offline
 
-[Download the offline ZIP](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.1/foviq-csv-offline.zip), extract it and open index.html in a modern browser. The import checker, left join preview, template validator, picklist mapper, foreign key checker, ID remapper, updater, rollback planner, duplicate merger, list subtraction tool and their examples run without a server or network connection. To build the archive from source, run `npm run offline` after installing dependencies.
+[Download the offline ZIP](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.2/foviq-csv-offline.zip), extract it and open index.html in a modern browser. The import checker, left join preview, template validator, picklist mapper, foreign key checker, ID remapper, updater, rollback planner, duplicate merger, list subtraction tool and their examples run without a server or network connection. To build the archive from source, run `npm run offline` after installing dependencies.
 
 ## Run locally
 

@@ -2,7 +2,9 @@
 
 A five-minute CSV exercise for analysts, instructors and CRM operators. All records are fictional. The worksheet, diagram and examples are available under the [project license](../LICENSE).
 
-[Download the two input files](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.1/lookup.zip) · [Watch the demonstration](https://youtu.be/otb7VRypbCo) · [Open the join checker](https://tools.foviq.com/csv-join-checker)
+[Print the two-page lab (PDF)](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.2/FOVIQ-Join-Lab.pdf) · [See how the total jumps from 10 to 15 units](https://www.youtube.com/shorts/CvCeE1a32GI)
+
+[Download the two input files](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.2/lookup.zip) · [Watch the demonstration](https://youtu.be/otb7VRypbCo) · [Open the join checker](https://tools.foviq.com/csv-join-checker)
 
 If the site is unreachable, [download the standalone ZIP](https://github.com/tamurtariq/spreadsheet-health-checker/releases/latest/download/foviq-csv-offline.zip) from GitHub, extract it and open index.html. Under **Preview a left join**, load orders.csv on the left and products.csv on the right. Use the files below for this exercise. The built-in join example uses a different dataset.
 
@@ -71,9 +73,9 @@ for keys in [("SKU",), ("SKU", "Store")]:
 
 - [ ] Confirm the receiving system's required fields and exact header rules. Keep IDs as text.
 - [ ] Check for missing values before mapping fields. In the [mapping exercise](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.2/mapper.zip), mark Email required. Kim needs an email. Do not invent one.
-- [ ] Verify key uniqueness across every row. In the [weekly exercise](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.1/template.zip), require Owner and choose ID as unique. Hold both records for 002 and the blank owner on 003. Only 001 and 004 pass.
+- [ ] Verify key uniqueness across every row. In the [weekly exercise](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.2/template.zip), require Owner and choose ID as unique. Hold both records for 002 and the blank owner on 003. Only 001 and 004 pass.
 - [ ] Save the rules in the [template validator](https://tools.foviq.com/csv-template-validator). Try a fresh file with reordered columns. Confirm the passing rows follow template order.
 - [ ] Check that every replacement ID exists in the destination. Keep unresolved relationships out of the import.
-- [ ] Save the original export and approved changes. Compare them by ID to a new export after the import using the [three-file exercise](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.1/csv-import-review.zip).
+- [ ] Save the original export and approved changes. Compare them by ID to a new export after the import using the [three-file exercise](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.2/csv-import-review.zip).
 
 If you reproduce this lab, [report a discrepancy](https://github.com/tamurtariq/spreadsheet-health-checker/issues) with the step, software version and observed counts. Use only these fictional records. Never attach client data.
