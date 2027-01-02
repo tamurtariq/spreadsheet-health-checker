@@ -2,7 +2,7 @@
 import shutil
 import subprocess
 import tempfile
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 origin = "https://tools.foviq.com"
 paths = ["/", "/csv-foreign-key-checker", "/csv-id-remapper",
@@ -15,7 +15,10 @@ failures = []
 for path in paths:
     url = origin + path
     try:
-        with urlopen(url, timeout=15) as response:
+        request = Request(url, headers={
+            "User-Agent": "FOVIQ-Production-Check/1.0 (+https://github.com/tamurtariq/spreadsheet-health-checker)"
+        })
+        with urlopen(request, timeout=15) as response:
             if response.status != 200 or url not in response.read().decode():
                 raise ValueError("Unexpected page")
             print(path, "HTTPS", response.status, response.headers.get("CF-Ray", "").split("-")[-1])
