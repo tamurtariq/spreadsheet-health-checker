@@ -5,7 +5,8 @@ import tempfile
 from urllib.request import Request, urlopen
 
 origin = "https://tools.foviq.com"
-paths = ["/", "/csv-template-validator", "/csv-picklist-mapper",
+paths = ["/", "/diff", "/blog/left-join-duplicate-rows", "/csv-join-checker",
+         "/etsy-payout-reconciliation", "/csv-template-validator", "/csv-picklist-mapper",
          "/csv-foreign-key-checker", "/csv-id-remapper",
          "/csv-examples", "/csv-lookup", "/blog"]
 chrome = shutil.which("google-chrome") or shutil.which("chromium")

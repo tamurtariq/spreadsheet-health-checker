@@ -4,7 +4,11 @@
 
 FOVIQ Tools is an open-source Astro and TypeScript application for comparing spreadsheets, preparing CSV imports and reconciling seller exports. The browser tools process selected files locally. You can try the workflows below without an account.
 
-![FOVIQ Tools browser workflows for CSV imports, two-key lookup and column mapping](public/share/foviq.png)
+[![An import check flags two issues for ID 002. Sam changed to Samuel and East never changed to North.](docs/import-review.png)](https://tools.foviq.com/diff)
+
+**Two changes were approved. Two fields changed. Only one was correct.** The example above uses fictional records. The missed update disappears from a two-file diff because the region stayed the same.
+
+If the site won’t open, [get the standalone ZIP from GitHub](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.1/foviq-csv-offline.zip). Extract it, open `index.html` and select **Try an example**. No installation or network connection is required after download.
 
 ## Verify a CSV import in three steps
 
@@ -39,7 +43,7 @@ Try the [duplicate contact sample](https://tools.foviq.com/examples/merge.zip) o
 
 ## Work offline
 
-[Download the offline ZIP](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.0/foviq-csv-offline.zip), extract it and open index.html in a modern browser. The template validator, picklist mapper, foreign key checker, ID remapper, updater, rollback planner, duplicate merger, list subtraction tool and their examples run without a server or network connection. To build the archive from source, run `npm run offline` after installing dependencies.
+[Download the offline ZIP](https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.1/foviq-csv-offline.zip), extract it and open index.html in a modern browser. The import checker, left join preview, template validator, picklist mapper, foreign key checker, ID remapper, updater, rollback planner, duplicate merger, list subtraction tool and their examples run without a server or network connection. To build the archive from source, run `npm run offline` after installing dependencies.
 
 ## Run locally
 

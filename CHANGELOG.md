@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.11.1 · January 2, 2027
+
+- Check a three-file import and preview a left join in the standalone ZIP. Both tools include synthetic examples and work without contacting the website.
+- The GitHub walkthrough now shows the verified import report and links directly to the offline download. This provides a separate route when a connection fails before the website loads.
+
 ## 0.11.0 · January 2, 2027
 
 - [Validate CSV templates](https://tools.foviq.com/csv-template-validator) with required fields, unique IDs and reusable JSON rules. Check new exports for missing and unexpected columns.

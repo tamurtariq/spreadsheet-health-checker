@@ -14,6 +14,10 @@ const app = await build({...options, format:'esm', jsx:'automatic', outfile:'lis
     import ReferenceCheck from './src/components/ReferenceCheck';
     import RecordChanges from './src/components/RecordChanges';
     import ListCleaner from './src/components/ListCleaner';
+    import ImportReview from './src/components/ImportReview';
+    import GroupCheck from './src/components/GroupCheck';
+    createRoot(document.getElementById('review')).render(<ImportReview/>);
+    createRoot(document.getElementById('join')).render(<GroupCheck mode="join"/>);
     const url=URL.createObjectURL(new Blob([${JSON.stringify(worker.outputFiles[0].text)}],{type:'text/javascript'}));
     for (const mode of ['template','picklist']) {
       createRoot(document.getElementById(mode)).render(<ImportRules mode={mode} createWorker={()=>new Worker(url)}/>);
@@ -38,8 +42,15 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <style>${css}
 main{max-width:960px;padding:1rem;margin:auto} h1{line-height:1.1} h2{margin-top:2rem}
 p{max-width:72ch} strong{color:var(--color-info-text)}</style></head><body>
-<main><strong>FOVIQ Tools · Offline</strong><h1>CSV updates and list cleanup</h1>
-<p>Use UTF-8, comma-separated files with unique column names. Each tool accepts up to 50 MiB, 200,000 records, 100 columns and one million cells in total. Downloads prefix formula-like values with an apostrophe.</p>
+<main><strong>FOVIQ Tools · Offline</strong><h1>CSV checks, updates and list cleanup</h1>
+<p>Use UTF-8, comma-separated files with unique column names. Downloads prefix formula-like values with an apostrophe.</p>
+<nav aria-label="Offline tools"><a href="#quick">Import and join checks</a> · <a href="#batch">Validation and cleanup</a></nav>
+<h2 id="quick">Check a CSV import by ID</h2>
+<p>For the import and join checks, each file can contain up to 5 MiB, 20,000 records, 100 columns and 250,000 cells.</p>
+<p>Match your before and after exports by a unique ID. Include approved changes to find missed updates and unexpected edits.</p><div id="review"></div>
+<h2>Preview a left join</h2><p>Choose matching keys for both files. Check how many extra rows the join will produce before merging.</p><div id="join"></div>
+<h2 id="batch">Validation and cleanup</h2>
+<p>Each of the eight tools below accepts up to 50 MiB, 200,000 records, 100 columns and one million cells in total.</p>
 <h2>Validate a CSV against a template</h2><p>Start with a CSV header or your saved rules. Extra or missing headers hold the entire file.</p><div id="template"></div>
 <h2>Map picklist values</h2><p>Use one allowed option per row and an optional alias column. Only exact matches pass.</p><div id="picklist"></div>
 <h2>Check CSV foreign keys</h2><p>Match each child to one parent. Repeated child references are allowed.</p><div id="foreign"></div>

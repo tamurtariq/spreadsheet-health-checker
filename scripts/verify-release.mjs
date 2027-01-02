@@ -4,6 +4,12 @@ import {unzipSync, strFromU8} from 'fflate';
 import {publishedPosts} from '../src/lib/publicPages.mjs';
 
 const read = path=>readFile(new URL('../dist/client/'+path,import.meta.url));
+const offline = unzipSync(await readFile(new URL('../dist/foviq-csv-offline.zip', import.meta.url)));
+const standalone = strFromU8(offline['index.html']);
+assert.ok(standalone.includes("connect-src 'none'"));
+for (const id of ['review','join','template','picklist','foreign','remap','update','rollback','merge','subtract']) {
+  assert.ok(standalone.includes(`id="${id}"`), 'Missing offline tool ' + id);
+}
 const origin = 'https://tools.foviq.com';
 const sitemap = String(await read('sitemap-0.xml'));
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
