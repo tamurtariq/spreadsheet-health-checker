@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.11.2 · January 2, 2027
+
+- Keep ten CSV tools usable on a controlled visit after three failed attempts to load a public page. The temporary error document contains only the built application. An initial successful service worker installation is required.
+- Reproduce a two-key join with the illustrated worksheet, synthetic inputs and an independent answer key.
+
 ## 0.11.1 · January 2, 2027
 
 - Check a three-file import and preview a left join in the standalone ZIP. Both tools include synthetic examples and work without contacting the website.

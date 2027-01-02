@@ -1,6 +1,7 @@
 import { build } from 'esbuild';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { strToU8, zipSync } from 'fflate';
+import { createHash } from 'node:crypto';
 
 const options = {bundle:true, minify:true, write:false, platform:'browser', target:'es2022', legalComments:'inline'};
 const worker = await build({...options, entryPoints:['src/lib/batch.worker.ts']});
@@ -68,3 +69,25 @@ for (const pkg of ['react','react-dom','scheduler','fflate','papaparse']) {
 await mkdir('dist',{recursive:true});
 await writeFile('dist/foviq-csv-offline.zip',zipSync(zip,{mtime:new Date(2027,0,1)}));
 console.log('Created dist/foviq-csv-offline.zip');
+
+if (process.argv.includes('--embed')) {
+  const file = 'dist/client/recovery.js';
+  const workerSource = await readFile(file, 'utf8');
+  const marker = 'const embeddedKit = null;';
+  if (workerSource.split(marker).length !== 2) throw Error('Expected a fresh Astro recovery worker');
+  const fallback = html.replace('<title>FOVIQ Tools · Offline CSV cleanup</title>',
+    '<title>Connection interrupted · FOVIQ offline tools</title>')
+    .replace('<main>', `<main><aside role="status" style="padding:1rem;background:#f1f5ff;color:#14244b;border-radius:12px;margin-bottom:1rem">
+      <b>Connection interrupted</b>
+      <p>The requested page failed to load after three attempts. These ten CSV tools work without a connection.
+      Files stay in this tab. Download any results before reloading.</p>
+      <a href="" style="color:#2342a6">Retry the original page</a> ·
+      <a href="https://github.com/tamurtariq/spreadsheet-health-checker/releases/latest/download/foviq-csv-offline.zip" style="color:#2342a6">Get the offline ZIP on GitHub</a>
+    </aside>`);
+  const inline = fallback.match(/<script type="module">([\s\S]+?)<\/script>/)?.[1];
+  if (!inline || !fallback.includes('Retry the original page')) throw Error('Missing offline recovery content');
+  const hash = createHash('sha256').update(inline.replace(/\r\n?/g,'\n')).digest('base64');
+  // A function replacement keeps dollar signs in the compiled application literal.
+  await writeFile(file, workerSource.replace(marker, () =>
+    'const embeddedKit = ' + JSON.stringify({html:fallback,hash}) + ';'));
+}

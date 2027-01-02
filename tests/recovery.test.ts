@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { eligible, recover } from '../src/lib/recovery.mjs';
+import { eligible, recover, connectionHelp } from '../src/lib/recovery.mjs';
+
+test('embedded recovery stays a temporary, isolated error document', async () => {
+  const response = connectionHelp({html:'<main>Local CSV checks</main>', hash:'example'});
+  assert.equal(response.status,503);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  assert.equal(response.headers.get('referrer-policy'),'no-referrer');
+  const csp = response.headers.get('content-security-policy')!;
+  assert.match(csp,/script-src 'sha256-example';/);
+  assert.match(csp,/connect-src 'none'/);
+  assert.match(csp,/frame-ancestors 'none'/);
+  assert.equal(await response.text(),'<main>Local CSV checks</main>');
+});
 
 test('network retry covers public documents and built assets only',()=>{
   const origin='https://tools.foviq.com';

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" width="1000" height="690" role="img" aria-labelledby="title desc">
+<title id="title">Why four orders turn into six rows after a left join</title>
+<desc id="desc">For SKU 001 two orders match both stores’ prices. Matching SKU and Store removes the two crossed connections, leaving four order rows and one missing price across the full example.</desc>
+<style>
+text{font-family:Arial,sans-serif;fill:#162a44;font-size:21px}.cap{font-size:16px;font-weight:bold;letter-spacing:2px;fill:#5645be}.big{font-size:39px;font-weight:bold;letter-spacing:-1px}.head{font-size:25px;font-weight:bold}.tiny{font-size:18px}.warn{fill:#9c421c}.good{fill:#086255}.white{fill:white}.num{font-weight:bold;font-size:26px}
+</style>
+<rect width="1000" height="690" rx="20" fill="#f4f5fa"/>
+<text x="42" y="48" class="cap">FOVIQ TOOLS  /  JOIN WORKSHEET</text>
+<text x="42" y="102" class="big">Why four orders turn into six rows</text>
+<text x="42" y="143">Two stores sell SKU 001. Follow the lines from each order to its price.</text>
+<defs>
+<g id="base">
+<rect width="444" height="318" rx="18" fill="white" stroke="#d6dce6"/>
+<text x="22" y="91" class="cap">ORDER</text><text x="327" y="91" class="cap">PRICE</text>
+<path d="M131 135H310M131 215H310" stroke="#088576" stroke-width="5"/>
+<g fill="#086255"><circle cx="131" cy="135" r="6"/><circle cx="310" cy="135" r="6"/><circle cx="131" cy="215" r="6"/><circle cx="310" cy="215" r="6"/></g>
+<text x="22" y="143">East × 2</text><text x="22" y="223">West × 3</text>
+<text x="327" y="143">East 12</text><text x="327" y="223">West 14</text>
+</g></defs>
+<g transform="translate(42 176)">
+<use href="#base"/>
+<text x="22" y="44" class="head">Match SKU alone</text>
+<path d="M131 135L310 215M131 215L310 135" stroke="#bc5429" stroke-width="4" stroke-dasharray="8 5"/>
+<text x="22" y="275" class="warn head">4 matches for 001</text>
+<text x="22" y="301" class="tiny">Dashed lines cross into the wrong store.</text>
+</g>
+<g transform="translate(514 176)">
+<use href="#base"/>
+<text x="22" y="44" class="head">Match SKU and Store</text>
+<text x="22" y="275" class="good head">2 matches for 001</text>
+<text x="22" y="301" class="tiny">Each order gets its own store’s price.</text>
+</g>
+<rect x="42" y="518" width="916" height="92" rx="14" fill="#192b47"/>
+<text x="65" y="550" class="cap white">FULL FILE  /  SKU</text>
+<text x="65" y="586" class="num white">6 rows · 15 units</text>
+<text x="536" y="550" class="cap white">FULL FILE  /  SKU + STORE</text>
+<text x="536" y="586" class="num white">4 rows · 10 units</text>
+<text x="42" y="653" class="tiny">Still unresolved · SKU 003 has no price. Keep that row and investigate the missing value.</text>
+</svg>

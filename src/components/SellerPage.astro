@@ -41,7 +41,7 @@ const other = rule ? ruleTools[kind === 'template' ? 'picklist' : 'template'] : 
     {kind === 'shopify' || kind === 'etsy' ? <SellerCheck kind={kind} client:load /> : <slot name="checker" />}
     {batch || list ? <p class="limits">Use UTF-8 CSVs with comma separators and unique headers. Limits across files are 50 MiB of input, 200,000 records, 100 columns and 1,000,000 cells. Output is limited to 80 MiB before compression.</p>
       : <p class="limits">Use UTF-8 CSV files with a header and comma separators. Each file can contain up to 5 MiB, 20,000 records, 100 columns and 250,000 cells.</p>}
-    {list && <p class="limits">For unreliable connections, <a href="https://github.com/tamurtariq/spreadsheet-health-checker/releases/download/v0.11.0/foviq-csv-offline.zip">download the eight CSV tools for offline use</a>. Unzip and open index.html in your browser.</p>}
+    {list && <p class="limits">For unreliable connections, <a href="https://github.com/tamurtariq/spreadsheet-health-checker/releases/latest/download/foviq-csv-offline.zip">download ten CSV tools for offline use</a>. Unzip and open index.html in your browser.</p>}
     <article>
       <slot />
       {seller && <Fragment><h2>How should I prepare amounts?</h2>

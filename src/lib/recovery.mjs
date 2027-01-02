@@ -27,8 +27,20 @@ async function checkTransfer(response, limit) {
   }
 }
 
+// Only build-time content goes into the worker. Never embed a request URL,
+// a page response, a file, or any session data in this document.
+const embeddedKit = null; // replaced by the release build
+
 // Exhausted navigation retries must never masquerade as a successful page.
-function connectionHelp() {
+export function connectionHelp(kit = embeddedKit) {
+  if (kit) {
+    return new Response(kit.html, {status:503, headers:{
+      'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'no-store',
+      'Content-Security-Policy':"default-src 'none'; script-src 'sha256-" + kit.hash +
+        "'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      'Referrer-Policy':'no-referrer',
+    }});
+  }
   return new Response(`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Connection interrupted | FOVIQ Tools</title>

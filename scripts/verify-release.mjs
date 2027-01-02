@@ -6,6 +6,10 @@ import {publishedPosts} from '../src/lib/publicPages.mjs';
 const read = path=>readFile(new URL('../dist/client/'+path,import.meta.url));
 const offline = unzipSync(await readFile(new URL('../dist/foviq-csv-offline.zip', import.meta.url)));
 const standalone = strFromU8(offline['index.html']);
+const recovery = String(await read('recovery.js'));
+assert.ok(recovery.includes('Retry the original page'));
+assert.ok(!recovery.includes('const embeddedKit = null;'));
+assert.ok(Buffer.byteLength(recovery) < 600 * 1024, 'Keep the recovery module bounded');
 assert.ok(standalone.includes("connect-src 'none'"));
 for (const id of ['review','join','template','picklist','foreign','remap','update','rollback','merge','subtract']) {
   assert.ok(standalone.includes(`id="${id}"`), 'Missing offline tool ' + id);

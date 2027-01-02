@@ -24,6 +24,12 @@ If the site won’t open, [get the standalone ZIP from GitHub](https://github.co
 
 The [comparison guide](https://tools.foviq.com/blog/comparing-spreadsheet-versions) explains why comparing row positions would miss the point when someone sorts a file.
 
+## Reproduce a join error in five minutes
+
+[Open the worksheet and answer key](docs/csv-lab.md) · [Watch the 39-second demo](https://youtu.be/otb7VRypbCo) · [Preview a join](https://tools.foviq.com/csv-join-checker)
+
+Four orders total 10 units. After a merge on SKU alone, the same orders total 15. The exercise shows which two matches to remove and why a missing price still requires review.
+
 ## Choose a browser tool
 
 | Task | Working examples and utilities |

@@ -2,6 +2,7 @@
 title: "Why a left join turns four rows into six"
 description: "Count duplicate matches before joining CSV files. Use a four-row example to test a second key, preserve unmatched records and verify the result."
 pubDate: 2027-01-01
+updatedDate: 2027-01-02
 author: "FOVIQ Tools"
 heroImage: "/share/join.png"
 tags: ["csv", "left join", "duplicate keys"]
@@ -26,12 +27,25 @@ The orders file has four records. The product file lists SKU 001 at 12 in East a
 
 When you join on SKU alone, both 001 orders find both stores. The East order gets a West price as well as its own. Summing units after the join would report 15 instead of the original 10.
 
+<img src="/share/two-key-join.svg" width="1000" height="690" style="display:block;width:100%;height:auto" alt="For SKU 001 each of two orders matches two prices. Using Store removes the two cross-store matches." />
+
+[Watch the 39-second demonstration](https://youtu.be/otb7VRypbCo) or [open the printable diagram](/share/two-key-join.svg).
+
 | SKU | Orders | Prices | Left join rows |
 | --- | ---: | ---: | ---: |
 | 001 | 2 | 2 | 4 |
 | 002 | 1 | 1 | 1 |
 | 003 | 1 | 0 | 1 |
 | **Total** | **4** | **3** | **6** |
+
+## How do I reproduce this in Excel Power Query?
+
+1. Import both CSVs with SKU set to Text before any automatic number conversion. Check that the orders contain 10 units.
+2. From orders, choose Merge Queries as New. Select products as the second table. Select SKU on each side and use Left Outer. Expand only Price. Count the rows **after** expanding. You should see six rows totaling 15 units.
+3. Start from the original orders again. In each table, select SKU, then hold Ctrl and select Store. The key numbers should be in the same order on both sides. Expand Price again.
+4. Confirm four rows totaling 10 units. Filter Price for null. SKU 003 needs investigation before anyone reports revenue.
+
+For a second way to check the arithmetic, use the [practice worksheet and answer key](https://github.com/tamurtariq/spreadsheet-health-checker/blob/master/docs/csv-lab.md).
 
 ## How do I keep one row per order?
 
