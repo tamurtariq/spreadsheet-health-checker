@@ -1,6 +1,18 @@
 import { strToU8, zipSync } from 'fflate';
 
 export const examples = {
+  template: {
+    names:['weekly-export.csv','template.csv'],
+    csv:['Region,ID,Owner\nWest,001,Jo\nEast,002,Sam\nNorth,002,Kim\nSouth,003,\nWest,004,Ari','ID,Owner,Region'],
+    instructions:'Require Owner and choose ID as unique. Both copies of 002 and the blank owner on 003 need review. The passing rows follow template order.',
+    expected:'ID,Owner,Region\n001,Jo,West\n004,Ari,West',
+  },
+  picklist: {
+    names:['deals.csv','options.csv'],
+    csv:['Deal,Stage\n001,Won\n002,Open\n003,Pending\n004,','Option,Alias\nClosed won,Won\nOpen,Active'],
+    instructions:'Select Stage, Option and Alias. Leave empty cells disallowed. Won becomes Closed won. Pending and the empty stage need review.',
+    expected:'Deal,Stage\n001,Closed won\n002,Open',
+  },
   foreign: {
     names:['deals.csv','companies.csv'],
     csv:['Deal,Company ID\nA,001\nB,003\nC,001\nD,002','ID,Company\n001,Pine\n002,Oak\n002,Elm\n004,Ash'],

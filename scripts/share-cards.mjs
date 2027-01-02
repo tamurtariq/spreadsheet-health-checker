@@ -2,6 +2,8 @@ import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const cards = [
+  ['template','CSV template validation','Check the next','weekly export.', ['Rows','Passed','Held'], ['5','2','3']],
+  ['picklist','CSV picklist mapping','Catch unknown','dropdown values.', ['Deals','Passed','Held'], ['4','2','2']],
   ['foreign','CSV foreign keys','Find deals with','missing parents.', ['Deals','Verified','Review'], ['4','2','2']],
   ['remap','CSV ID remapping','Verify new IDs','before importing.', ['Deals','Mapped','Review'], ['4','2','2']],
   ['update','CSV updates','Update a master','CSV by ID', ['Updates','Matched','Missing ID'], ['3','2','1']],

@@ -20,6 +20,11 @@ export const batchTools = {
   combine: { path:'/combine-csv-files', name:'Combine CSV Files', description:'Stack CSV files by column name, map renamed fields and preview missing values. Optionally trace each row back to its source file.' },
 };
 
+export const ruleTools = {
+  template: { path:'/csv-template-validator', name:'CSV Template Validator', description:'Check CSV headers, required fields and duplicate IDs against an import template. Save reusable rules and download passing rows, exceptions and a summary.' },
+  picklist: { path:'/csv-picklist-mapper', name:'CSV Picklist Mapper', description:'Validate a CSV column against allowed dropdown values. Map known aliases to approved options, flag unknown values and export corrected rows for your CRM.' },
+};
+
 export const referenceTools = {
   foreign: { path:'/csv-foreign-key-checker', name:'CSV Foreign Key Checker', description:'Check CSV foreign keys against a parent file. Find orphan rows, duplicate parent IDs and unused records. Download verified rows and a separate review list.' },
   remap: { path:'/csv-id-remapper', name:'CSV ID Remapper', description:'Replace old IDs in a CSV using an ID mapping file. Verify every replacement against a destination export and hold missing or ambiguous links for review.' },
@@ -48,8 +53,8 @@ const [compare, health, cleaner] = [
 
 // The homepage and every navigation menu share this order and membership.
 export const categories = [
-  { id:'office-tools', label:'Compare', title:'Compare and match records', tools:[compare, transferTools.lookup, referenceTools.remap, groupTools.join, groupTools.totals] },
-  { id:'prepare-csv', label:'Prepare CSV', title:'Prepare CSV files for import', tools:[transferTools.mapper, changeTools.update, changeTools.rollback, batchTools.combine, batchTools.split] },
+  { id:'office-tools', label:'Compare', title:'Compare and match records', tools:[compare, ruleTools.template, transferTools.lookup, referenceTools.remap, groupTools.join, groupTools.totals] },
+  { id:'prepare-csv', label:'Prepare CSV', title:'Prepare CSV files for import', tools:[transferTools.mapper, ruleTools.picklist, changeTools.update, changeTools.rollback, batchTools.combine, batchTools.split] },
   { id:'data-quality', label:'Data quality', title:'Check data quality', tools:[referenceTools.foreign, listTools.merge, listTools.subtract, operationTools.contacts, health, cleaner] },
   { id:'seller-tools', label:'Sellers', title:'For online sellers', tools:[operationTools.stock, sellerTools.etsy, sellerTools.shopify] },
 ];

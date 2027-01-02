@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.11.0 · January 2, 2027
+
+- [Validate CSV templates](https://tools.foviq.com/csv-template-validator) with required fields, unique IDs and reusable JSON rules. Check new exports for missing and unexpected columns.
+- [Map CSV picklist values](https://tools.foviq.com/csv-picklist-mapper) using an approved list and explicit aliases. Separate unknown values from passing rows.
+- Download exception reports and counts-only summaries with a run timestamp. Try [eleven example packs](https://tools.foviq.com/csv-examples) or use eight tools offline.
+- Retry interrupted small HTML responses on controlled visits. If the network still fails after three attempts, a temporary 503 page offers a retry and the offline edition.
+
 ## 0.10.0 · January 2, 2027
 
 - [Check CSV foreign keys](https://tools.foviq.com/csv-foreign-key-checker) for orphan records and ambiguous parents. Inspect unused IDs in the parent report.

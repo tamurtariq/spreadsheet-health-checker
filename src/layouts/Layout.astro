@@ -68,8 +68,10 @@ const canonicalURL = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 						await navigator.serviceWorker.register('/recovery.js', {type:'module'});
 					} catch (error) {
 						// Registration itself may lose the connection. Never retry policy errors.
-						if (error instanceof TypeError && attempt < 2 && navigator.onLine) {
-							setTimeout(() => install(attempt + 1), attempt === 0 ? 600 : 1800);
+						if (error instanceof TypeError && attempt < 2) {
+							const retry = () => install(attempt + 1);
+							if (navigator.onLine) setTimeout(retry, attempt === 0 ? 600 : 1800);
+							else window.addEventListener('online', retry, {once:true});
 						}
 					}
 				};

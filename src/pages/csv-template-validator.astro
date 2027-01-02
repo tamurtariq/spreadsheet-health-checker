@@ -1,0 +1,20 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import ImportRules from '../components/ImportRules';
+---
+<SellerPage kind="template" title="CSV Template Validator | Check Headers and Required Fields"
+  headline="Validate a CSV against your import template"
+  intro="Catch missing columns, blank fields and duplicate IDs before an import. Save the checks for next week’s export.">
+  <ImportRules mode="template" slot="checker" client:load />
+  <h2>How do I check a CSV against a template?</h2>
+  <ol>
+    <li>Choose the export and a CSV with the expected headers. Only the template’s first row sets the column names and order.</li>
+    <li>Select the fields that must have a value. Choose a unique ID if every row should represent one record.</li>
+    <li>Validate and review the exceptions. Save rules to download a versioned JSON file with your headers and selections. Choose that file as the template next time.</li>
+  </ol>
+  <h2>What if the column order changed?</h2>
+  <p>Reordered columns pass. The output follows the template order. A missing or unexpected column holds the entire export so you can <a href="/csv-column-mapper">align the headers</a> first. Header comparisons include case and spaces.</p>
+  <h2>Why did three of five rows fail?</h2>
+  <p>In the <a href="/examples/template.zip" download>weekly export example</a>, both rows with ID 002 need review and ID 003 has no owner. IDs 001 and 004 pass. A unique ID must be present, unpadded and free of formula-like text. Leading zeros matter.</p>
+  <p>Required fields reject whitespace-only values. This check does not infer types or allowed dropdown values. Use the <a href="/csv-picklist-mapper">picklist mapper</a> for those options. After import, <a href="/diff">compare the resulting records</a> with the approved changes.</p>
+</SellerPage>

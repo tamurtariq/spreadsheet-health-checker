@@ -8,16 +8,28 @@ import { recordChanges, type ChangePlan } from './recordChanges';
 
 import { checkReferences, type ReferencePlan } from './references';
 
+import { checkImport, readRules, ruleLimit, type RulePlan, type Template } from './importRules';
+
 let sheets: Sheet[] = [];
-self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; template?: boolean; references?: ReferencePlan; changes?: ChangePlan; list?: ListPlan; plan?: Plan; options?: Options; clear?: boolean }>) => {
+self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; template?: boolean; savedRules?:boolean; rules?:RulePlan; references?: ReferencePlan; changes?: ChangePlan; list?: ListPlan; plan?: Plan; options?: Options; clear?: boolean }>) => {
   if (data.clear) { sheets = []; return; }
   try {
     if (data.files) {
       sheets = [];
       const files = data.files;
       if (files.length > 20 || files.reduce((n,f)=>n+f.size,0) > maxInput) throw Error('Choose up to 20 CSV files totaling at most 50 MiB.');
+      let saved:Template|undefined;
       const budget = { rows:0, cells:0 };
       for (const file of files) {
+        if (data.savedRules && sheets.length===1 && /\.json$/i.test(file.name)) {
+          if (file.size>ruleLimit) throw Error('Choose a rules file under 256 KiB.');
+          try {
+            const {headers,rules}=readRules(await file.text());
+            saved=rules;
+            sheets.push({name:file.name,headers,rows:[]});
+          } catch { throw Error('Choose a valid FOVIQ template rules file (version 1).'); }
+          continue;
+        }
         if (!/\.csv$/i.test(file.name)) throw Error('Choose files ending in .csv.');
         self.postMessage({ status:'Reading file ' + (sheets.length+1) + ' of ' + files.length });
         try {
@@ -27,7 +39,10 @@ self.onmessage = async ({ data }: MessageEvent<{ files?: File[]; template?: bool
           throw Error(file.name + ' — ' + (error instanceof TypeError ? 'Save as UTF-8 CSV.' : error instanceof Error ? error.message : 'Could not read CSV.'));
         }
       }
-      self.postMessage({ files:sheets.map(({ name,headers,rows })=>({name,headers,count:rows.length})) });
+      self.postMessage({ saved, files:sheets.map(({ name,headers,rows })=>({name,headers,count:rows.length})) });
+    } else if (data.rules) {
+      const result=checkImport(sheets,data.rules,ratio=>self.postMessage({status:'Validating rows · '+Math.round(100*ratio)+'%'}));
+      self.postMessage({result});
     } else if (data.references) {
       const result = checkReferences(sheets,data.references,ratio=>self.postMessage({status:'Checking links · '+Math.round(100*ratio)+'%'}));
       self.postMessage({ result });

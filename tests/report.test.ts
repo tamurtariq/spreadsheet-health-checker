@@ -1,3 +1,4 @@
+import './importRules.test';
 import './references.test';
 import './recordChanges.test';
 import './lists.test';

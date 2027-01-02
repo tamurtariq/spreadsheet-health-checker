@@ -12,6 +12,8 @@ test('network retry covers public documents and built assets only',()=>{
   assert.ok(testRequest('/examples/update.zip'));
   assert.ok(testRequest('/examples/foreign.zip'));
   assert.ok(testRequest('/examples/remap.zip'));
+  assert.ok(testRequest('/examples/template.zip'));
+  assert.ok(testRequest('/examples/picklist.zip'));
   assert.equal(testRequest('/examples/unlisted.zip'),false);
   assert.equal(testRequest('/examples/subtract.zip',{method:'POST'}),false);
   assert.ok(testRequest('/diff?utm_source=docs'));
@@ -90,4 +92,25 @@ test('large unknown-length transfers keep streaming beyond the retry budget',asy
   assert.equal(await recover(req,async()=>response),response);
   finish();
   assert.equal((await response.arrayBuffer()).byteLength,524290);
+});
+
+test('interrupted public HTML is retried and a failed document has an uncached recovery page',async()=>{
+  const req={mode:'navigate',destination:'document',method:'GET',signal:new AbortController().signal,
+    url:'https://tools.foviq.com/csv-template-validator?secret=private'};
+  let calls=0;
+  const interrupted=async()=>{
+    calls++;
+    return new Response(new ReadableStream({start(c){c.error(new TypeError('reset'));}}),
+      {headers:{'content-type':'text/html; charset=utf-8'}});
+  };
+  const response=await recover(req,interrupted,async()=>{});
+  assert.equal(calls,3);
+  assert.equal(response.status,503);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  const body=await response.text();
+  assert.match(body,/offline CSV tools/);
+  assert.doesNotMatch(body,/secret|private/);
+  await assert.rejects(recover({...req,destination:'iframe'},interrupted,async()=>{}),/reset/);
+  const upstream=new Response('busy',{status:503});
+  assert.equal(await recover(req,async()=>upstream,()=>assert.fail()),upstream);
 });

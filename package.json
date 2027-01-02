@@ -1,7 +1,7 @@
 {
   "name": "spreadsheet-health-checker",
   "type": "module",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "license": "MIT",
   "description": "Browser-based CSV comparison, import verification, column mapping and spreadsheet health checks.",

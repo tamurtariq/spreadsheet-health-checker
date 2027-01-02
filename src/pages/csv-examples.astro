@@ -3,6 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import ToolsNav from '../components/ToolsNav.astro';
 import { guideTools } from '../lib/publicPages.mjs';
 const cases = [
+  {slug:'',pack:'template',title:'Can I reuse the same checks next week?',
+    files:'Weekly export and header template',metric:'3 held',result:'Hold both copies of ID 002 and a record with no owner. Save the rules and rerun the check against the next export.',
+    tool:{name:'CSV Template Validator',href:'/csv-template-validator'}},
+  {slug:'',pack:'picklist',title:'Will my CRM accept these deal stages?',
+    files:'Four deals and a list of options',metric:'1 mapped',result:'Change Won to Closed won. Keep Open as it is. Flag Pending and the empty stage for review.',
+    tool:{name:'CSV Picklist Mapper',href:'/csv-picklist-mapper'}},
   {slug:'',pack:'foreign',title:'Which deals have a missing or ambiguous company?',
     files:'Four deals and four company rows',metric:'2 verified',result:'Keep both deals linked to 001. Hold the missing reference to 003 and the duplicate match for 002.',
     tool:{name:'CSV Foreign Key Checker',href:'/csv-foreign-key-checker'}},
@@ -30,7 +36,7 @@ const cases = [
 ];
 ---
 <Layout title="Free CSV Sample Files with Expected Results | FOVIQ Tools"
-  description="Download nine CSV examples for links, ID mapping, updates, rollbacks, imports, joins, mapping and list cleanup. Each ZIP contains synthetic inputs and an expected result."
+  description="Download eleven CSV examples for import checks, dropdowns, ID mapping, updates, joins and list cleanup. Each ZIP contains sample inputs and an expected result."
   schema={{'@type':'CollectionPage',name:'CSV examples with expected results',mainEntity:{'@type':'ItemList',
     itemListElement:cases.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.title,url:new URL(c.tool?.href ?? '/blog/'+c.slug,Astro.site).href}))}}}>
   <ToolsNav />

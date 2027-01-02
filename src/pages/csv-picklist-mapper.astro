@@ -1,0 +1,16 @@
+---
+import SellerPage from '../components/SellerPage.astro';
+import ImportRules from '../components/ImportRules';
+---
+<SellerPage kind="picklist" title="CSV Picklist Mapper | Validate and Replace Dropdown Values"
+  headline="Map CSV values to approved dropdown options"
+  intro="Check a deal stage, region or status against a list from your CRM. Replace known spellings and set unknown options aside for review.">
+  <ImportRules mode="picklist" slot="checker" client:load />
+  <h2>How do I validate a CSV picklist?</h2>
+  <p>Prepare a second CSV with one allowed value per row. Use the exact destination values for this import. To accept another spelling, put it in a separate alias column. Repeat the allowed value on another row to add another alias. Save that CSV to reuse your mappings.</p>
+  <h2>Which values change?</h2>
+  <p>In the <a href="/examples/picklist.zip" download>four-deal example</a>, Won is an alias for Closed won. Open is already valid. Pending has no match and one stage is blank. Two rows pass and the other two stay in the held file. The exception report lists each unresolved value and source row.</p>
+  <h2>Can one alias point to two stages?</h2>
+  <p>No. A conflicting alias stops the run. Matching respects case and spaces. The options file must use unpadded values without formula-like text. Allow empty cells only if the destination supports them. A space alone still needs review.</p>
+  <p>Use one single-select field per run. Confirm that the options apply to the intended record type. For a recurring import, <a href="/csv-template-validator">check the required fields</a> and <a href="/hubspot-import-checker">review contact records</a> before uploading.</p>
+</SellerPage>
