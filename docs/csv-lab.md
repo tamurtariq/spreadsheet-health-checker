@@ -48,6 +48,22 @@ In Power Query, start from the original orders for each merge. Choose Left Outer
 
 Two orders for 001 each match two prices on SKU alone. The extra copies contribute 2 + 3 = 5 additional units. One order for 002 matches once. The order for 003 stays in the output with a missing price. Investigate it before computing revenue. The expected.csv in the download shows the separate single-key **lookup** behavior, which holds ambiguous matches instead of multiplying rows.
 
+### What if the row count and total both pass?
+
+Run the [read-only SQL exercise](join-regression.sql) in SQLite. It includes a third attempt. Someone groups prices by SKU and chooses the highest price to prevent duplicate matches. That gives four rows, ten units and the same one missing match. All three checks pass. The East order for 001 now gets the West price of 14 instead of 12.
+
+| Method | Rows | Units | Unmatched | Rows with the wrong price |
+| --- | ---: | ---: | ---: | ---: |
+| SKU | 6 | 15 | 1 | 2 |
+| Highest price per SKU | 4 | 10 | 1 | 1 |
+| SKU and Store | 4 | 10 | 1 | 0 |
+
+The expected price for each order was specified separately. The SQL compares each result with that small answer key using SQLite’s null-safe `IS NOT` operator. An expected missing price still counts as unmatched. The wrong-price count is a separate test.
+
+For a real pipeline, check uniqueness on the full lookup key before expanding, verify each order ID appears once afterward and keep a few known orders from different stores as regression cases. Record the count of unmatched keys separately. A correct total can hide a bad assignment.
+
+Run `python3 scripts/check-join-lab.py` from the repository to check the SQL results and the examples on this page.
+
 ### Cross-check with Python
 
 Run this in the extracted folder with Python 3. It uses only the standard library.
