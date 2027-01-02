@@ -50,6 +50,8 @@ Two orders for 001 each match two prices on SKU alone. The extra copies contribu
 
 ### What if the row count and total both pass?
 
+[Read the SQLite case study and test strategy](join-contract.md)
+
 Run the [read-only SQL exercise](join-regression.sql) in SQLite. It includes a third attempt. Someone groups prices by SKU and chooses the highest price to prevent duplicate matches. That gives four rows, ten units and the same one missing match. All three checks pass. The East order for 001 now gets the West price of 14 instead of 12.
 
 | Method | Rows | Units | Unmatched | Rows with the wrong price |
